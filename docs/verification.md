@@ -1,6 +1,6 @@
 # Reproducing the proof
 
-[Project home](../README.md) · [Proof guide](proof-guide.md) · [Recorded Lean output](../logs/verification.txt)
+[Project home](../README.md) · [Paper](../paper/README.md) · [Proof guide](proof-guide.md) · [Recorded Lean output](../logs/verification.txt)
 
 Use a clean checkout. The commands below start at the root of the repository unless a directory change is shown. The wrapper requires Python 3.10 or later. The formal proof itself requires only Lean 4.19.0 and Lake.
 
@@ -100,7 +100,7 @@ Use a full TeX Live installation with AMS and Latin Modern fonts. The bibliograp
 )
 ```
 
-Compare `paper/main.pdf` with the [published PDF](../Queen75.pdf). Timestamps and local TeX versions may affect PDF bytes.
+Compare `paper/main.pdf` with the [preprint PDF](../Queen75.pdf). Timestamps and local TeX versions may affect PDF bytes.
 
 ## Report a discrepancy
 

@@ -1,6 +1,6 @@
 # From 38 queens to a contradiction
 
-[Project home](../README.md) · [Paper](../Queen75.pdf) · [Verification](verification.md)
+[Project home](../README.md) · [Paper](../paper/README.md) · [PDF](../Queen75.pdf) · [Verification](verification.md)
 
 The order of the quantifiers is central. For **each** placement of 38 queens there is **some** uncovered square. The square may depend on the placement. Checking the two gaps of one construction alone would give no lower bound.
 
@@ -22,14 +22,14 @@ Separate the vacant columns by parity, then sort their two counts in descending 
 
 | Paper | What to check | Lean entry points |
 | --- | --- | --- |
-| §2 | Bound the perimeter and extract coefficients from a diagonal cover. | [Frame](../lean/Queen75/Frame.lean), [Unpaired](../lean/Queen75/Unpaired.lean), [TwoWeighted](../lean/Queen75/TwoWeighted.lean) |
-| §3 | Force 19 queens of each colour and reduce to nine profiles. | [ColourBalance](../lean/Queen75/ColourBalance.lean), [NineCases](../lean/Queen75/NineCases.lean) |
-| §4 | Eliminate profiles with a class of size 20 on each axis and cases with two excess occurrences. | [SixCases](../lean/Queen75/SixCases.lean), [Rect39End](../lean/Queen75/Rect39End.lean), [Eq19End](../lean/Queen75/Eq19End.lean) |
-| §5 | Exclude the remaining profiles with a 20 by 19 rectangle. | [ThirdMEnd](../lean/Queen75/ThirdMEnd.lean), [TwoCases](../lean/Queen75/TwoCases.lean) |
-| §6 | Select a product, split modulo four and treat the equal counts. | [FinalProfiles](../lean/Queen75/FinalProfiles.lean), [FourSplit](../lean/Queen75/FourSplit.lean), [LargeSquare](../lean/Queen75/LargeSquare.lean) |
-| §7 | Restrict the axes and labels in the unequal case. | [UnequalBounds](../lean/Queen75/UnequalBounds.lean), [UnequalRestricted](../lean/Queen75/UnequalRestricted.lean) |
-| §8 | Check all three families of integer inequalities. | [FourthABCComplete](../lean/Queen75/FourthABCComplete.lean), [UnequalABCComplete](../lean/Queen75/UnequalABCComplete.lean), [OddComplete](../lean/Queen75/OddComplete.lean) |
-| §9 | Assemble the lower bound, then combine it with the construction. | [Finish](../lean/Queen75/Finish.lean), [Exact](../lean/Queen75/Exact.lean), [Problem](../lean/Queen75/Problem.lean) |
+| [§2](../paper/interpolation.md) | Bound the perimeter and extract coefficients from a diagonal cover. | [Frame](../lean/Queen75/Frame.lean), [Unpaired](../lean/Queen75/Unpaired.lean), [TwoWeighted](../lean/Queen75/TwoWeighted.lean) |
+| [§3](../paper/nine-profiles.md) | Force 19 queens of each colour and reduce to nine profiles. | [ColourBalance](../lean/Queen75/ColourBalance.lean), [NineCases](../lean/Queen75/NineCases.lean) |
+| [§4](../paper/excess-occurrences.md) | Eliminate profiles with a class of size 20 on each axis and cases with two excess occurrences. | [SixCases](../lean/Queen75/SixCases.lean), [Rect39End](../lean/Queen75/Rect39End.lean), [Eq19End](../lean/Queen75/Eq19End.lean) |
+| [§5](../paper/twenty-by-nineteen.md) | Exclude the remaining profiles with a 20 by 19 rectangle. | [ThirdMEnd](../lean/Queen75/ThirdMEnd.lean), [TwoCases](../lean/Queen75/TwoCases.lean) |
+| [§6](../paper/equal-counts.md) | Select a product, split modulo four and treat the equal counts. | [FinalProfiles](../lean/Queen75/FinalProfiles.lean), [FourSplit](../lean/Queen75/FourSplit.lean), [LargeSquare](../lean/Queen75/LargeSquare.lean) |
+| [§7](../paper/unequal-counts.md) | Restrict the axes and labels in the unequal case. | [UnequalBounds](../lean/Queen75/UnequalBounds.lean), [UnequalRestricted](../lean/Queen75/UnequalRestricted.lean) |
+| [§8](../paper/integer-inequalities.md) | Check all three families of integer inequalities. | [FourthABCComplete](../lean/Queen75/FourthABCComplete.lean), [UnequalABCComplete](../lean/Queen75/UnequalABCComplete.lean), [OddComplete](../lean/Queen75/OddComplete.lean) |
+| [§9](../paper/formal-proof.md) | Assemble the lower bound, then combine it with the construction. | [Finish](../lean/Queen75/Finish.lean), [Exact](../lean/Queen75/Exact.lean), [Problem](../lean/Queen75/Problem.lean) |
 
 After §5 the two remaining profiles, up to transposition, are $((19,19),(19,18))$ and $((19,18),(19,18))$. The subsequent split concerns diagonal counts inside a selected product. This is why the last **two profiles** lead to **three families of checks**.
 
