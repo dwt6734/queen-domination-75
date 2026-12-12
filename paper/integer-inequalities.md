@@ -24,83 +24,91 @@ On each selected axis one of $A,A-2$ and one of $-A,-A+2$ survive. The whole tra
 
 ## 8.2 A necessary inequality
 
-For a price function $f$ on nonnegative integers put $`f[U]=\sum_{u\in U} f(\vert u\vert )`$, with multiplicities. Fix a nonnegative coordinate price $F\le H$ and two label prices $U,V$ which may take either sign. Require
+For a price function $f$ on nonnegative integers put $`f[U]=\sum_{u\in U} f(\vert u\vert )`$, with multiplicities. Fix a nonnegative coordinate price $F\le H$ and two label prices $U,V$ which may take either sign. At each possible queen position $(x,y)$ require the first inequality for the first colour and the second inequality for the other colour.
 
-<a name="eq-charge"></a>
+<a name="eq-charge"></a>**(8.1)** *Prices at a queen position*
 
 ```math
 \begin{aligned}
-U(|y-x|)+U(|y+x|)&\le F(|x|)+F(|y|) &&\text{for the first colour},\\
-V(|y-x|)+V(|y+x|)&\le F(|x|)+F(|y|) &&\text{for the other colour}
+U(|y-x|)+U(|y+x|)&\le F(|x|)+F(|y|),\\
+V(|y-x|)+V(|y+x|)&\le F(|x|)+F(|y|).
 \end{aligned}
-\tag{8.1}
 ```
 
-at every possible queen of the indicated colour. It suffices to test ordered magnitudes $`0\le l\le r\le M_A`$, since the unordered label magnitudes are $r-l,r+l$. The second inequality only requires $l,r$ of opposite parity.
+It suffices to test ordered magnitudes $`0\le l\le r\le M_A`$, since the unordered label magnitudes are $r-l,r+l$. The second inequality only requires $l,r$ of opposite parity.
 
-Choose finitely supported weights $`w_{tz}\ge0`$, with $t\ge0$ and $`z\in[A-18,A]_2`$. Define
+Choose finitely supported weights $`w_{tz}\ge0`$, with $t\ge0$ and $`z\in[A-18,A]_2`$. For a constant $C$ define
 
-<a name="eq-price"></a>
+<a name="eq-price"></a>**(8.2)** *The three weighted sums*
 
 ```math
-W(t)=\sum_z w_{tz},\quad J(z)=\sum_t w_{tz},\quad
-V(b)=\sum_{\substack{t,z\\ b\in\{|t-z|,t+z\}}}w_{tz}-C
-\tag{8.2}
+\begin{aligned}
+W(t)&=\sum_z w_{tz},\\
+J(z)&=\sum_t w_{tz},\\
+V(b)&=\sum_{\substack{t,z\\ b\in\{|t-z|,t+z\}}}w_{tz}-C.
+\end{aligned}
 ```
 
-for a constant $C$. Finally take $`h_T,h_R\ge H`$ and set
+Finally take $`h_T,h_R\ge H`$ and set
 
 ```math
-\Delta_T(t)=\max\{0,h_T-F(t)-W(t)\},
-\quad
-\Delta_R(t)=\max\{0,h_R-F(t)-W(t)\}.
+\begin{aligned}
+\Delta_T(t)&=\max\{0,h_T-F(t)-W(t)\},\\
+\Delta_R(t)&=\max\{0,h_R-F(t)-W(t)\}.
+\end{aligned}
 ```
 
 <a name="lem-dual"></a>
 
 **Lemma 8.1.** With $I=[-55,55]\cap\mathbb{Z}$, a certificate satisfying [(8.1)](#eq-charge)–[(8.2)](#eq-price) rules out the configuration if
 
-<a name="eq-target"></a>
+<a name="eq-target"></a>**(8.3)** *The strict inequality for exclusion*
 
 ```math
 \begin{aligned}
-U[D]+U[S]+2F[Z_A]+18(h_T+h_R)
-&> 2F[I]+38C+\Delta_T[T]+\Delta_R[R]\\
-&\quad+F(|m|)+J(|m|)+F(|n|)+J(|n|).
+&U[D]+U[S]+2F[Z_A]+18(h_T+h_R)\\
+&\quad> 2F[I]+38C+\Delta_T[T]+\Delta_R[R]\\
+&\qquad{}+F(|m|)+J(|m|)+F(|n|)+J(|n|).
 \end{aligned}
-\tag{8.3}
 ```
 
 **Proof.** Put $\rho=\vert T\vert +\vert R\vert -36$. On the first axis there are exactly $38-(75-19-\vert T\vert )=\vert T\vert -18$ occurrences of occupied coordinates beyond their first occurrences. Each costs at most $H$. The distinct occupied lines and the vacant lines give the full interval on that axis, which lies in $I$. Because $F$ is nonnegative we may extend the sum over that interval to $I$. Adding the analogous estimate for the second axis and summing [(8.1)](#eq-charge) over all queens gives
 
-<a name="eq-expense"></a>
+<a name="eq-expense"></a>**(8.4)** *Summing over all queens*
 
 ```math
 \begin{aligned}
-&U[D]+U[S]+V[D']+V[S']+F[T]+F[R]+2F[Z_A]\\
+&U[D]+U[S]+V[D']+V[S']\\
+&\quad{}+F[T]+F[R]+2F[Z_A]\\
 &\qquad \le 2F[I]+\rho H+F(|m|)+F(|n|).
 \end{aligned}
-\tag{8.4}
 ```
 
 Fix $t,z$ from [(8.2)](#eq-price). Let $`N_T(t)`$ count signed elements of $T$ of magnitude $t$, and let $b(t,z)$ count occurrences in $D',S'$ whose magnitude is in $`\{\vert t-z\vert ,t+z\}`$. At fixed magnitudes of opposite parity each signed label in a given direction covers at most one point. Indeed two distinct points on one diagonal would require both signs reversed and the two magnitudes equal. When $t=0$ the candidate label magnitudes coincide and are counted only once. Thus
 
 ```math
-2N_T(t)\le b(t,z)+2\mathbf{1}_{z=|n|},\qquad
-2N_R(t)\le b(t,z)+2\mathbf{1}_{z=|m|}.
+\begin{aligned}
+2N_T(t)&\le b(t,z)+2\mathbf{1}_{z=|n|},\\
+2N_R(t)&\le b(t,z)+2\mathbf{1}_{z=|m|}.
+\end{aligned}
 ```
 
 These estimates also hold trivially when $t$ has the wrong parity. The indicators allow for the deletion of one sign in $Y$ or $X$, which removes at most two points in either product. Average the two bounds before multiplying by $`w_{tz}`$ and summing. There are $38$ label occurrences of the other colour, so
 
 ```math
-V[D']+V[S']\ge W[T]+W[R]-J(|m|)-J(|n|)-38C .
+\begin{aligned}
+&V[D']+V[S']\ge W[T]+W[R]\\
+&\qquad {}-J(|m|)-J(|n|)-38C .
+\end{aligned}
 ```
 
 The threshold inequalities give
 
 ```math
-F[T]+W[T]+F[R]+W[R]
-\ge18(h_T+h_R)+\rho H-\Delta_T[T]-\Delta_R[R].
+\begin{aligned}
+&F[T]+W[T]+F[R]+W[R]\\
+&\quad\ge18(h_T+h_R)+\rho H-\Delta_T[T]-\Delta_R[R].
+\end{aligned}
 ```
 
 Substitution into [(8.4)](#eq-expense) cancels $\rho H$ and contradicts [(8.3)](#eq-target). ∎
@@ -108,8 +116,11 @@ Substitution into [(8.4)](#eq-expense) cancels $\rho H$ and contradicts [(8.3)](
 The proof is implemented in [`FourthLPCharge`](../lean/Queen75/FourthLPCharge.lean), [`FourthLPDual`](../lean/Queen75/FourthLPDual.lean), [`FourthLPSound`](../lean/Queen75/FourthLPSound.lean) and their variants for the exceptional entries. The certificates store three integers $`P_F,P_U,P_V`$ encoding arrays by $d(P,i)=\lfloor P/2^{32i}\rfloor\bmod 2^{32}$. The checker reads
 
 ```math
-F(i)=\min\{H,d(P_F,i)\},\qquad
-U(i)=d(P_U,i)-10^9,\qquad \widehat V(i)=d(P_V,i)-C.
+\begin{aligned}
+F(i)&=\min\{H,d(P_F,i)\},\\
+U(i)&=d(P_U,i)-10^9,\\
+\widehat V(i)&=d(P_V,i)-C.
+\end{aligned}
 ```
 
 It checks $V(i)\le\widehat V(i)$ for $`0\le i\le2M_A`$ and uses $\widehat V$ in the second inequality of [(8.1)](#eq-charge). This gives the required inequality for $V$. All computations use unbounded integers.
@@ -125,8 +136,8 @@ Put $`\mathcal O=\{t\in\mathbb{Z}:t\text{ odd},\ \vert t\vert \le75-A\}`$. Write
 ```math
 \begin{aligned}
 R^*&=\{r\in\mathcal O:a\sim r,\ b\sim r\},\\
-T^*&=\{t\in\mathcal O:a\le |t|\le b,\
-|\{r\in R^*:t\sim r\}|\ge18\}.
+T^*&=\{t\in\mathcal O:a\le |t|\le b,\\
+&\qquad |\{r\in R^*:t\sim r\}|\ge18\}.
 \end{aligned}
 ```
 
@@ -136,9 +147,9 @@ For each remaining pair of extrema the check finds a certificate with two lists 
 
 ```math
 \begin{aligned}
-2U[H_P]+2F[Z_A]+18(h_T+h_R)
-&>2F[I]+38C+2M\\
-&\quad+\Delta_T[T']+\Delta_R[R'] .
+&2U[H_P]+2F[Z_A]+18(h_T+h_R)\\
+&\quad >2F[I]+38C+2M\\
+&\qquad{}+\Delta_T[T']+\Delta_R[R'] .
 \end{aligned}
 ```
 
@@ -163,8 +174,11 @@ For all remaining cases reflect the two axes independently so that $`m=n=N>0`$. 
 **Lemma 8.2.** Choose $x\in T,y\in R$ of largest absolute value on each axis and order the axes so that $p=\vert x\vert \ge q=\vert y\vert$. Then
 
 ```math
-17\le q\le p\le q+4,\qquad
-|t|\ge p-24\ (t\in T),\qquad |r|\ge q-24\ (r\in R).
+\begin{gathered}
+17\le q\le p\le q+4,\\
+|t|\ge p-24\ (t\in T),\\
+|r|\ge q-24\ (r\in R).
+\end{gathered}
 ```
 
 If $p=q+4$, then $-y\in R$. This conclusion holds also in the unequal split with even $A$ if $p=q+2$ and $x\equiv y\pmod{4}$.
@@ -178,8 +192,10 @@ In the last case of the lemma, at least eight elements $r\in R$ are congruent to
 For fixed $A$, the finite index of a test is the triple $(N,x,y)$. Run over both choices of $N$ and both signs of all magnitudes of parity opposite to $A$ satisfying
 
 ```math
-17\le q\le p\le\min(q+4,75-A),\qquad
+\begin{gathered}
+17\le q\le p\le\min(q+4,75-A),\\
 N=A-18\ \Longrightarrow\ p\le73-A .
+\end{gathered}
 ```
 
 A triple can be tested with $-y$ replacing $y$ precisely in the two situations allowed by Lemma [8.2](#lem-tops) in our check. No claim about availability of a sign in other situations is needed.
@@ -189,15 +205,19 @@ A triple can be tested with $-y$ replacing $y$ precisely in the two situations a
 For fixed $x,y$ define
 
 ```math
-I_T=2\sum_{i\in[q-16,p]_2}\Delta_T(i),\qquad
-I_R=2\sum_{i\in[p-16,q]_2}\Delta_R(i).
+\begin{aligned}
+I_T&=2\sum_{i\in[q-16,p]_2}\Delta_T(i),\\
+I_R&=2\sum_{i\in[p-16,q]_2}\Delta_R(i).
+\end{aligned}
 ```
 
 The lower endpoints are positive. Let $`P_T(t)`$ equal $`\Delta_T(\vert t\vert )`$ when $`p-24\le\vert t\vert <q-16`$ and zero otherwise. Define $`P_R(r)`$ analogously with $p,q$ exchanged and $`\Delta_R`$ in place of $`\Delta_T`$. Put
 
 ```math
-d(z)=U(|z|)-P_T(y-z)-P_R(x+z),\qquad
-s(z)=U(|z|)-P_T(z-y)-P_R(z-x).
+\begin{aligned}
+d(z)&=U(|z|)-P_T(y-z)-P_R(x+z),\\
+s(z)&=U(|z|)-P_T(z-y)-P_R(z-x).
+\end{aligned}
 ```
 
 Indeed a $t\in T$ missed by the inner sum must use an extra label at $(t,y)$, so $t=y-z$ for a difference or $t=z-y$ for a sum. At $(x,r)$ the corresponding possibilities are $r=x+z$ or $r=z-x$. Thus charging the two possible penalties to every extra entry accounts for all deficits outside the inner sums. Multiple charges only weaken the resulting lower bound.
@@ -206,8 +226,9 @@ Define the base value
 
 ```math
 \begin{aligned}
-b={}&2U[K]+2F[Z_A]+18(h_T+h_R)-2F[I]-38C\\
-&-2\bigl(F(N)+J(N)\bigr)-I_T-I_R.
+b={}&2U[K]+2F[Z_A]+18(h_T+h_R)\\
+&-2F[I]-38C-2\bigl(F(N)+J(N)\bigr)\\
+&-I_T-I_R.
 \end{aligned}
 ```
 
@@ -244,15 +265,21 @@ In Table [2](#tab-marks), triples are counted separately for each radius and spl
 For example, take $A=N=24$ and $(x,y)=(23,19)$ in the first row. The trial [`c24_0`](certificate.md) in [`FourthABCData24`](../lean/Queen75/FourthABCData24.lean) uses
 
 ```math
-(H,C,h_T,h_R)=(5\,000\,000,2\,500\,002,7\,332\,453,7\,622\,829).
+\begin{gathered}
+(H,C,h_T,h_R)=\\
+(5\,000\,000,2\,500\,002,7\,332\,453,7\,622\,829).
+\end{gathered}
 ```
 
 In the order of the terms defining $b$ we obtain
 
 ```math
 \begin{aligned}
-b={}&169999948+192152116+269195076-431932412-95000076\\
-&-2(3038029+1259154)-20589920-9973020=65257346 .
+b={}&169999948+192152116+269195076\\
+&-431932412-95000076\\
+&-2(3038029+1259154)\\
+&-20589920-9973020\\
+={}&65257346 .
 \end{aligned}
 ```
 

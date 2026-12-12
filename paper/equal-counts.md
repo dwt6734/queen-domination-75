@@ -17,8 +17,10 @@ Write the numbers of queens by column and row parity, in that order, as the entr
 There are 38 even and 37 odd lines on either axis. At least 19 even and 18 odd lines are occupied. Hence each of $`a_0+b_0`$ and $`a_0+19-b_0`$ lies between 19 and 20. Adding gives $`a_0=10`$ and then $`b_0\in\{9,10\}`$. Choose the off-diagonal position $(i,j)$ with entry 9. The numbers of queens on the two corresponding classes of lines are precisely $19-i$ and $19-j$. Each attains the lower bound on the number of distinct occupied lines in its class. Consequently
 
 ```math
-|X_i|=|Y_j|=19,\qquad
+\begin{gathered}
+|X_i|=|Y_j|=19,\\
 (|X_j|,|Y_i|)\in\{(18,18),(18,19),(19,18)\}.
+\end{gathered}
 ```
 
 The nine queens of type $(i,j)$ have distinct columns and distinct rows. We call them the matching queens. Both $`X_i\times Y_j`$ and $`X_j\times Y_i`$ use colour one.
@@ -46,7 +48,10 @@ Choose $a,b$ to be residues of the larger parts of $`X_i,Y_j`$ and write $x,y$ f
 The equality test is the top coefficient of the vanishing polynomial. Let $Q(x,y,t,r;d,s)$ be the conjunction of $P$ on $(x,y),(t,r)$ with counts $(d,s)$ and on $(t,y),(x,r)$ with counts $(19-d,19-s)$. For $10\le x,y\le18$ and $0\le d,s\le19$, retain
 
 ```math
-Q(x,y,19-x,19-y;d,s),\qquad d+s\equiv0\pmod{2},\qquad |d-s|\le3.
+\begin{gathered}
+Q(x,y,19-x,19-y;d,s),\\
+d+s\equiv0\pmod{2},\qquad |d-s|\le3.
+\end{gathered}
 ```
 
 The first two columns below list the surviving tuples. To compute the last columns put $`M=\vert X_j\vert`$, $`N=\vert Y_i\vert`$, and let $k,l$ count their parts in residues $a+1,b+1$. For $`1\le k<M`$, $`1\le l<N`$, $0\le u,v\le19$ impose
@@ -131,8 +136,10 @@ The first test is necessary for $d=10$ and the second for $d=9$. The table follo
 For any integer $`A>18`$ set
 
 ```math
-Z_A=\{\pm(A-2j):0\le j\le9\},\qquad
-K=\{-16,-14,\ldots,16\}.
+\begin{aligned}
+Z_A&=\{\pm(A-2j):0\le j\le9\},\\
+K&=\{-16,-14,\ldots,16\}.
+\end{aligned}
 ```
 
 Write $\sqcup$ for concatenation with multiplicities, disregarding order.
@@ -179,11 +186,10 @@ Put $B=A-18$, $L=A+B=2A-18$. Denote the two extra pairs by $`E_D=\{e,f\}`$ and $
 
 **Lemma 6.5.** Suppose the two extra pairs do not both agree, up to independent overall signs, with the same member of
 
-<a name="eq-common4"></a>
+<a name="eq-common4"></a>**(common)** *Common pairs of extra labels*
 
 ```math
 \big\{\{18,-18\},\{L,-L\},\{18,L\},\{18,-L\}\big\}.
-\tag{common}
 ```
 
 Then $`\vert m\vert =\vert n\vert \in\{A,B\}`$. After reflecting each axis whose deletion is negative, write $`m=n=t>0`$ and put
@@ -204,8 +210,10 @@ At least one row of the following table applies to the resulting extra pairs. Ea
 **Proof.** Here is a direct truth table calculation for [`FourthChart`](../lean/Queen75/FourthChart.lean). Each deletion has five possible states, namely the four signed endpoints and a symbol for any other value. Intersect each extra pair with $`\{\pm18,\pm L\}`$, forgetting multiplicity. There are $1+4+6=11$ choices for each support. For each of the $5^2\cdot11^2$ tuples require
 
 ```math
-x=m\quad\text{or}\quad y=n\quad\text{or}\quad
-y-x\in E_D\quad\text{or}\quad y+x\in E_S
+\begin{aligned}
+&x=m\quad\text{or}\quad y=n\\
+&\quad\text{or}\quad y-x\in E_D\quad\text{or}\quad y+x\in E_S
+\end{aligned}
 ```
 
 at $(x,y)=(\pm A,\pm B),(\pm B,\pm A)$ with independent signs. Exactly 194 tuples pass. Of these, 90 satisfy [(common)](#eq-common4). In the remaining 104 the omissions have equal endpoint magnitude. Reflecting the first coordinate swaps the lists, and reflecting both negates both lists. After these operations, testing the rows in order gives 72, 16 and 16 tuples respectively. The calculation uses only the four distinct symbols $\pm18,\pm L$. The independent script [`four_audit.py`](../lean/tools/four_audit.py) regenerates this table and the earlier residue, matching and degree counts from their definitions. ∎

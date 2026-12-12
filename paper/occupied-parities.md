@@ -6,33 +6,30 @@
 
 Suppose that 38 queens dominate the board. Put $`x_i=\vert X_i\vert`$, $`y_j=\vert Y_j\vert`$, $`m=x_0+x_1`$ and $`n=y_0+y_1`$. Unless indicated otherwise, parity subscripts refer to the original coordinates $0,\ldots,74$. We use $`P(U)=\sum_{u\in U}u`$ and $`N(U)=\sum_{u\in U}u^2`$ with multiplicity. Let $`g_{ij}`$ count queens of column parity $i$ and row parity $j$, and $`g_c`$ those of colour $c$. Subscripts on colours are read modulo two. With $`b_0=38`$, $`b_1=37`$, we have
 
-<a name="eq-prof-whole"></a>
+<a name="eq-prof-whole"></a>**(3.1)** *Total vacancy counts*
 
 ```math
 m,n\ge 37,\qquad m+n\le78,
-\tag{3.1}
 ```
 
-<a name="eq-prof-count"></a>
+<a name="eq-prof-count"></a>**(3.2)** *Vacancy counts by parity*
 
 ```math
 \begin{aligned}
-x_i&\ge b_i-\sum_jg_{ij},\quad
-y_j\ge b_j-\sum_i g_{ij},\\
+x_i&\ge b_i-\sum_jg_{ij},\\
+y_j&\ge b_j-\sum_i g_{ij},\\
 x_i+y_j&\le 2g_{i+j}+2\quad(x_i y_j>0).
 \end{aligned}
-\tag{3.2}
 ```
 
 The last bound follows from Lemma [2.1](interpolation.md#lem-perimeter) applied to the two lists $`D_{i+j},S_{i+j}`$ on $`X_i\times Y_j`$.
 
 We recall two consequences of [(2.2)](interpolation.md#eq-interpolation) from Section [2](interpolation.md#sec-tools). For $k$ queens covering a rectangle of side counts $a,b$ diagonally, equality $a+b=2k+2$ requires both counts even. Indeed the top coefficient is $`[t^{a-1}](1-t^2)^k=0`$. Each label list is then repetition-free by the perimeter bound. Also, when $a,b\ge2$ and $a+b\ge 2k+1$,
 
-<a name="eq-prof-cov"></a>
+<a name="eq-prof-cov"></a>**(3.3)** *The mixed moment*
 
 ```math
 k\sum uv=\Big(\sum u\Big)\Big(\sum v\Big)
-\tag{3.3}
 ```
 
 for the supplying queens $(u,v)$. This is immediate for $k=1$. Otherwise in a tight rectangle remove one point from the longer axis, which has at least four points by tight parity. The resulting side sum is $2k+1$ and both counts are at least two. Take the even side first, say $a$. Centre the columns at their mean. In the order-one equation the row term vanishes by parity and the column term by centring. The label term gives $P(D)=P(S)$ since its coefficient is, up to sign, $\binom{k-1}{(a-2)/2}$. Thus the translated queen columns sum to zero. At order two use the test monomial $y$. Only the coefficient of $x^{a-1}$ in the degree $2k-2$ part of the product remains. The term using one label of each kind is even in $x$, and the other two coefficients are opposite, of magnitude $2\binom{k-2}{(a-2)/2}$. Hence $N(D)=N(S)$ in this frame, which gives [(3.3)](#eq-prof-cov).
@@ -58,8 +55,11 @@ Define $`E_i=\{4j:\vert j\vert \le i\}`$ and $`O_i=\{\pm(4j+2):0\le j<18-i\}`$ f
 Each axis is a permutation of the odd coordinates. The two label sums vanish and their combined square sum is $73112$. For all even labels $u\equiv v\pmod{4}$ with $\vert u\vert +\vert v\vert \le72$, either $u\in D'$ or $v\in S'$, by considering the cell with these labels. Neither list contains $`E_{18}`$, since its remaining entry would be zero and omission of $2$ forces $`O_0`$ into the other list, costing $67488+62160$. Thus both contain zero. At the first missing sign of $4(k+1)$ in $D'$, we get $`E_k\subseteq D'`$ and $`E_{17-k}\subseteq S'`$. Similarly there is a $j$ with $`O_j\subseteq D'`$, $`O_{18-j}\subseteq S'`$ by taking the first missing sign among $2,6,\ldots,70$ (take $j=0$ if none is missing). These forced lengths are odd, sum to 72, and are at most 38. After interchanging lists they are 37 and 35, whence $j=k$. The single spare entry is zero and the other three sum to zero. For $0\le k\le17$, substitution gives
 
 ```math
-73112-N(E_k)-N(O_k)-N(E_{17-k})-N(O_{18-k})
-\ \in\ \{3944,10280,16040\}
+\begin{aligned}
+&73112-N(E_k)-N(O_k)\\
+&\qquad {}-N(E_{17-k})-N(O_{18-k})\\
+&\quad\in\{3944,10280,16040\}
+\end{aligned}
 ```
 
 whenever the result lies in $[0,3\cdot74^2]$. None equals $2(a^2+ab+b^2)$. Indeed a prime $p=5$ or $17$ dividing this form divides $a,b$ since $`\mathbb F_p^\times`$ has no element of order three. Each displayed candidate is divisible by one of those primes to exponent one.
@@ -69,10 +69,11 @@ whenever the result lies in $[0,3\cdot74^2]$. None equals $2(a^2+ab+b^2)$. Indee
 Transposition covers the other orientation. Either a column $r$ is repeated, or we discard the unique queen $(r,t)$ in an odd column. Set $(\epsilon,u,T)=(0,1,r)$ or $(1,-1,t)$, respectively. For the retained queens the two label sums are $T,uT$, and the total square sum is $70300+2uT^2$. Put $`z_i=(-1)^i(2i+1)`$ for $i\ge0$. In each sign $\delta=\pm1$ we must have
 
 ```math
-\delta z_i\in D'\quad\text{or}\quad \delta z_j\in S'
-\quad\text{or}\quad
-(\epsilon=1\ \text{and}\ \delta(z_i+z_j)=2r)
-\qquad (i+j\le36).
+\begin{aligned}
+&\delta z_i\in D'\quad\text{or}\quad \delta z_j\in S'\\
+&\quad\text{or}\quad (\epsilon=1\ \text{and}\ \delta(z_i+z_j)=2r)\\
+&\qquad (i+j\le36).
+\end{aligned}
 ```
 
 These pairs represent cells in odd columns and even rows. Split each list by the two residues $\delta\bmod4$. Each queen supplies opposite residues. The four lengths in order $`D'_+,S'_+,D'_-,S'_-`$ are $p+1,q+1,q+1,p+1$, with $p+q=36-\epsilon$. Indeed, if one length vanishes, so does its equal partner. Each surviving list must then contain the first 37 terms of its sign except possibly one, costing at least $67525-75^2$ apiece. In a list of length $k+1$ the first $k$ terms are forced, since missing index $`i<k`$ would require at least $37-i-\epsilon$ entries opposite it.
@@ -80,14 +81,19 @@ These pairs represent cells in odd columns and even rows. Split each list by the
 Here are the complete small arithmetic tests for the four remaining entries $a,b,c,d'$ in the indicated order. Put $`B=\sum_{i<p}z_i-\sum_{i<q}z_i`$ and $`E=2(\sum_{i<p}z_i^2+\sum_{i<q}z_i^2)`$. Require
 
 ```math
-B+a+c=T,\qquad -B+b+d'=uT,\qquad
+\begin{gathered}
+B+a+c=T,\qquad -B+b+d'=uT,\\
 E+a^2+b^2+c^2+(d')^2=70300+2uT^2.
+\end{gathered}
 ```
 
 For $\epsilon=0$, the two remaining pairs of indices are $(p,q)$ and $(q,p)$ in their respective signs. Up to exchanging directions this forces $`(a,c)=(z_p,-z_q)`$ or $`(a,d')=(z_p,-z_p)`$. For $\epsilon=1$ each pair has two additional neighbours obtained by increasing one index by one. Their label sums are $74,-74$ in some order, whereas the original sum has smaller magnitude. If $\vert r\vert =37$ the two original pairs each require a label, and the two surviving neighbours force the same direction in both signs. Otherwise both neighbours must be met in each sign, forcing
 
 ```math
-(a,b,c,d')=(z_{p+i},z_{q+i},-z_{q+j},-z_{p+j}),\qquad i,j\in\{0,1\}.
+\begin{gathered}
+(a,b,c,d')=(z_{p+i},z_{q+i},-z_{q+j},-z_{p+j}),\\
+i,j\in\{0,1\}.
+\end{gathered}
 ```
 
 To reproduce the arithmetic, run $p=0,\ldots,36-\epsilon$. In the same-direction test set $`T=B+z_p-z_q`$, $M=uT+B$, $`H=70300+2uT^2-E-z_p^2-z_q^2`$. The value $2H-M^2$ is negative, exceeds $(146-\vert M\vert )^2$, or is one of $3268,15364,4132$, all nonsquares. It should equal $(b-d')^2$ with $\vert b\vert ,\vert d'\vert \le73$. In the opposite-direction test $`E+2z_p^2+2(B+z_p)^2\ne70300`$. For the four prescribed entries, substituting $T=B+a+c$ always fails the square sum. These are the one-parameter tables in [`CrossArithmetic`](../lean/Queen75/CrossArithmetic.lean).
@@ -102,12 +108,13 @@ If the last queen has just one odd coordinate, take this to be its column $r$. R
 
 It remains to treat an odd–odd last queen. Reflect and transpose so its half-labels $(D'/2,S'/2)=(e,f)$ have $`e>0`$ odd, $f\ge0$ even and $e+f\le37$. The core axes now permute all even coordinates. Write $U,T$ for its even and odd difference half-labels, $V,W$ for its odd and even sum half-labels. Put $L=\vert U\vert -1$, $K=35-L$. The corresponding lengths are $L+1,K+1,K+1,L+1$, since the two half-labels of each queen have the same parity. The odd half-labels sum to an even integer in each direction, so $L$ is even. We have
 
-<a name="eq-profile-core"></a>
+<a name="eq-profile-core"></a>**(3.4)** *Sums and square sums of the four lists*
 
 ```math
-P(U)+P(T)=P(V)+P(W)=0,\qquad
+\begin{gathered}
+P(U)+P(T)=P(V)+P(W)=0,\\
 N(U)+N(T)+N(V)+N(W)=16872 .
-\tag{3.4}
+\end{gathered}
 ```
 
 The pairs of lists to test are $(U,V)$ and $`(T^+,W^+)=(T\sqcup\{e\},W\sqcup\{f\})`$. In either pair, missing values $a,b$ of the prescribed parities with $\vert a\vert +\vert b\vert \le37$ must satisfy $\vert a-e\vert =\vert b-f\vert$. This is precisely the row or column exception at the last queen.
@@ -117,7 +124,11 @@ Let $`I_J=\{-J,-J+2,\ldots,J\}`$ for $J\ge0$ and $`I_J=\varnothing`$ otherwise. 
 The excess over the four references is
 
 ```math
-G=16872-2N(I_L)-2N(I_K)=-148(2a^2-39a+133),\qquad a=L/2+1.
+\begin{aligned}
+G&=16872-2N(I_L)-2N(I_K)\\
+&=-148(2a^2-39a+133),\\
+a&=L/2+1.
+\end{aligned}
 ```
 
 It is nonzero. A single core list cannot account for $G$ by changing at most two entries at fixed sum. The change would be $2(g^2-h^2)$ for half-differences $0\le g,h\le36$. Squares in this interval are distinct modulo 74, by reduction modulo 37 and parity. This also explains why multiplicities matter.

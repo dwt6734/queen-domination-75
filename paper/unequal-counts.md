@@ -8,16 +8,13 @@ The remaining alternative of Lemma [6.1](equal-counts.md#lem-split4) has diagona
 
 ## 7.1 The two rectangular covers
 
-In this section use $r,x$ for the two parts of the selected vacant columns and $u,y$ for those of the selected vacant rows. Their sizes are respectively $10,9$ and $10,9$. Let $a,b$ be the residues of $r,u$ modulo four, so that $x,y$ have residues $a+2,b+2$. If necessary, negate the first coordinate, replacing $a$ by $-a$ and interchanging the two diagonal directions. We can thus write the four covers as
+In this section use $r,x$ for the two parts of the selected vacant columns and $u,y$ for those of the selected vacant rows. Their sizes are respectively $10,9$ and $10,9$. Let $a,b$ be the residues of $r,u$ modulo four, so that $x,y$ have residues $a+2,b+2$. If necessary, negate the first coordinate, replacing $a$ by $-a$ and interchanging the two diagonal directions. The table pairs rectangles with the same two lists. In each pair we give the differences first and the sums second. Residues are taken modulo four.
 
-```math
-\begin{array}{c|cc|cc}
-\text{rectangles}&\text{differences}&\text{sums}
-&\text{lengths}&\text{residues modulo four}\\ \hline
-r\times u,\ x\times y & d&s &(9,11)&(b-a,b+a)\\
-r\times y,\ x\times u & f&g &(10,8)&(b+2-a,b+2+a).
-\end{array}
-```
+| | $r\times u$, $x\times y$ | $r\times y$, $x\times u$ |
+| :--- | :---: | :---: |
+| Lists | $d,s$ | $f,g$ |
+| Lengths | $9,11$ | $10,8$ |
+| Residues | $b-a,b+a$ | $b+2-a,b+2+a$ |
 
 For a list $v$, write $`v_j=\sum_{z\in v}z^j`$, counting all occurrences. In particular the order-one interpolation equation on $r\times y$ is
 
@@ -28,19 +25,20 @@ For a list $v$, write $`v_j=\sum_{z\in v}z^j`$, counting all occurrences. In par
 Transposing $x\times u$ gives the same equation on $u\times x$ with labels $-f,g$. Hence the two means are
 
 ```math
-p=r_1/10=y_1-(f_1+g_1)/2,\qquad
-q=u_1/10=x_1-(-f_1+g_1)/2 .
+\begin{aligned}
+p&=r_1/10=y_1-(f_1+g_1)/2,\\
+q&=u_1/10=x_1-(-f_1+g_1)/2 .
+\end{aligned}
 ```
 
 Both are integers. Indeed $`f_1\equiv 2(b+2-a)`$ and $`g_1\equiv0`$ modulo four. Consequently $p\equiv a$, $q\equiv b$ modulo two and $`p-q=y_1-x_1-f_1\equiv a-b\pmod{4}`$.
 
 Replace the coordinates $(v,w)$ by $((v-p)/2,(w-q)/2)$ and transform differences and sums accordingly, subtracting $q-p$ and $q+p$, respectively, before division by two. Retain the letters for the transformed lists. Now $`r_1=u_1=0`$, both $r,u$ have a common parity $\rho$, and $x,y$ have parity $1-\rho$. The lists $d,s$ are even and $f,g$ are odd. Both $r\cup x$ and $u\cup y$ have diameter at most $37$, so $r,u$ separately have diameter at most $36$. The mean of each large part lies in its convex hull. Thus the smaller parts lie in $[-37,37]$ and
 
-<a name="eq-unequal-h"></a>
+<a name="eq-unequal-h"></a>**(7.1)** *Bounds on the first moments*
 
 ```math
 |x_1|,\ |y_1|\le 333 .
-\tag{7.1}
 ```
 
 ## 7.2 Elimination through order four
@@ -55,75 +53,77 @@ u_2=Q,\qquad r_3=u_3=0,\qquad r_4=u_4=:J .
 
 At least one of the following two rows applies. The final column is the required value of $`245y_3`$.
 
-```math
-\begin{array}{c|rrr|r}
-\nu & f_1 & g_1 & x_1 &245 y_3\\ \hline
-0 &2t&0&-t&245t^3\\
-1 &0&2t&t&785t^3-30tW-42tQ
-\end{array}
-```
+| $\nu$ | $`(f_1,g_1,x_1)`$ | $`245y_3`$ |
+| :---: | :---: | ---: |
+| 0 | $(2t,0,-t)$ | $245t^3$ |
+| 1 | $(0,2t,t)$ | $785t^3-30tW-42tQ$ |
 
 In row $\nu$, set $\eta=2\nu-1$. Then $`x_j=\eta^j y_j`$ for $1\le j\le4$ and
 
-<a name="eq-unequal-mom"></a>
+<a name="eq-unequal-mom"></a>**(7.2)** *The second and fourth moments*
 
 ```math
 \begin{aligned}
-367500 J &= a_1z^2-a_2zW-a_3zQ-275W^2+42280WQ+43806Q^2,\\
-140 y_2 &= a_4z-20W+112Q,\\
-1470000 y_4 &= a_5z^2-a_6zW-a_7zQ-38100W^2+79520WQ+122304Q^2 .
+367500 J &{}= a_1z^2-a_2zW-a_3zQ\\
+&\quad{}-275W^2+42280WQ\\
+&\quad{}+43806Q^2,\\
+140 y_2 &{}= a_4z-20W+112Q,\\
+1470000 y_4 &{}= a_5z^2-a_6zW-a_7zQ\\
+&\quad{}-38100W^2+79520WQ\\
+&\quad{}+122304Q^2 .
 \end{aligned}
-\tag{7.2}
 ```
 
-Here the coefficients depend only on the row.
+Here the coefficients depend only on $\nu$.
 
-```math
-\begin{array}{c|rrrrrrr}
-\nu & a_1&a_2&a_3&a_4&a_5&a_6&a_7\\ \hline
-0 &44100&35700&35280&35&121275&23800&23520\\
-1 &176275&56650&107660&55&583975&53600&251440
-\end{array}
-```
+| Coefficient | $\nu=0$ | $\nu=1$ |
+| :---: | ---: | ---: |
+| $`a_1`$ | 44100 | 176275 |
+| $`a_2`$ | 35700 | 56650 |
+| $`a_3`$ | 35280 | 107660 |
+| $`a_4`$ | 35 | 55 |
+| $`a_5`$ | 121275 | 583975 |
+| $`a_6`$ | 23800 | 53600 |
+| $`a_7`$ | 23520 | 251440 |
 
 **Proof.** We specify the small linear eliminations, including the two unused rows at order four. Denote by $`H_j(v)`$ and $`E_j(v)`$ the coefficients of $T^j$ in $`\prod_{w\in v}(1-wT)^{-1}`$ and $`\prod_{w\in v}(1-wT)`$, respectively. For direct calculation start with $`H_0=E_0=1`$ and use
 
 ```math
-jH_j(v)=\sum_{i=1}^j v_iH_{j-i}(v),\qquad
-jE_j(v)=-\sum_{i=1}^j v_iE_{j-i}(v).
+\begin{aligned}
+jH_j(v)&=\sum_{i=1}^j v_iH_{j-i}(v),\\
+jE_j(v)&=-\sum_{i=1}^j v_iE_{j-i}(v).
+\end{aligned}
 ```
 
 In particular $`E_1(v)=-v_1`$. For $1\le l\le4$, take first $(v,w,\epsilon)=(r,y,1)$ and then $(u,x,-1)$. For each triple use $k=10-l,\ldots,9$ in increasing order. The resulting $2l$ rows are
 
-<a name="eq-unequal-row"></a>
+<a name="eq-unequal-row"></a>**(7.3)** *Interpolation on the two rectangles*
 
 ```math
-\sum_{i+j+c+e=l}
-\epsilon^i E_i(f)E_j(g)H_c(v)H_e(w)
-[T^{k+c}](1-T)^{10-i}(1+T)^{8-j}=0 .
-\tag{7.3}
+\begin{aligned}
+&\sum_{i+j+c+e=l}\Bigl(\epsilon^i E_i(f)E_j(g)H_c(v)H_e(w)\\
+&\quad{}\cdot[T^{k+c}](1-T)^{10-i}(1+T)^{8-j}\Bigr)=0 .
+\end{aligned}
 ```
 
 Indeed multiply the vanishing polynomial on the rectangle by $V^{9-k}U^{l+k-10}$, with $V$ the first coordinate and $U$ the second. In the interpolation sum a monomial of bidegree $(9+c,8+e)$ contributes $`H_c(v)H_e(w)`$, which gives [(7.3)](#eq-unequal-row). This also yields the uncentred order-one equation above.
 
 After substitution from preceding orders each row is linear in the power sums of the current order. The following table gives the columns to solve for, the row numbers counted from one, and the determinants in the stated order.
 
-```math
-\begin{array}{c|l|c|r}
-l&\text{columns}&\text{rows}&\det\\ \hline
-1&x_1,y_1&1,2&-19600\\
-2&u_2,x_2,y_2,f_2&1,\ldots,4&2160900\\
-3&r_3,u_3,x_3,y_3,f_3,g_3&1,\ldots,6&-94119200/9\\
-4&r_4,u_4,x_4,y_4,f_4,g_4&1,\ldots,6&3241350
-\end{array}
-```
+| $l$ | Columns | Rows | Determinant |
+| ---: | :--- | :--- | ---: |
+| 1 | $`x_1,y_1`$ | $1,2$ | $-19600$ |
+| 2 | $`u_2,x_2`$, $`y_2,f_2`$ | $1,\ldots,4$ | $2160900$ |
+| 3 | $`r_3,u_3`$, $`x_3,y_3`$, $`f_3,g_3`$ | $1,\ldots,6$ | $-94119200/9$ |
+| 4 | $`r_4,u_4`$, $`x_4,y_4`$, $`f_4,g_4`$ | $1,\ldots,6$ | $3241350$ |
 
 For clarity, a direct way to evaluate the table is to form the left sides $P$ of the indicated rows, put $b=P(0)$ with the listed columns zero, and form column $i$ of $M$ as $`P(e_i)-b`$. Substitute $-M^{-1}b$ into all subsequent rows. With $`F=f_1`$ and $`G=g_1`$ the first two orders give
 
 ```math
 \begin{aligned}
-2y_1&=F+G,\qquad 2x_1=G-F,\qquad u_2=Q,\\
-140 y_2&=35F^2-70FG+55G^2-20W+112Q,\\
+2y_1&=F+G,\quad 2x_1=G-F,\quad u_2=Q,\\
+140 y_2&=35F^2-70FG+55G^2\\
+&\quad{}-20W+112Q,\\
 350 f_2&=35F^2-55G^2+440W+126Q .
 \end{aligned}
 ```
@@ -157,11 +157,13 @@ For each pair draw the bipartite graph with one edge $(w-v,w+v)$ per $(v,w)\in r
 *Recovering the moments of a small part.* For each of these 25 pairs, take both rows $\nu$ and each $h=0,\ldots,333$ as a possible $\vert t\vert$ by [(7.1)](#eq-unequal-h). With $z=4h^2$, put
 
 ```math
-b'=42280Q-a_2z,\qquad
-c'=a_1z^2-a_3zQ+43806Q^2-367500J .
+\begin{aligned}
+b'&=42280Q-a_2z,\\
+c'&=a_1z^2-a_3zQ+43806Q^2-367500J .
+\end{aligned}
 ```
 
-The first line of [(7.2)](#eq-unequal-mom) gives
+The first equation of [(7.2)](#eq-unequal-mom) gives
 
 ```math
 (550W-b')^2=(b')^2+1100c'.
@@ -199,24 +201,22 @@ All intervals in this subsection contain every integer between their endpoints.
 
 **Lemma 7.3.** After an optional simultaneous negation of both coordinates there are $2\le k\le8$ and $`c\in\{k+1,-k-10\}`$ such that
 
-<a name="eq-unequal-strip"></a>
+<a name="eq-unequal-strip"></a>**(7.4)** *The two coordinate sets*
 
 ```math
 \begin{aligned}
-r\cup x &= B_k\setminus\{c\},&
+r\cup x &= B_k\setminus\{c\},\\
 u\cup y &= B_k\setminus\{-c\},
 \end{aligned}
-\tag{7.4}
 ```
 
-<a name="eq-unequal-forced"></a>
+<a name="eq-unequal-forced"></a>**(7.5)** *Forced diagonal labels*
 
 ```math
 \begin{aligned}
-[-9,7]\cup\{2c+9\}&\subseteq\mathcal D,&
+[-9,7]\cup\{2c+9\}&\subseteq\mathcal D,\\
 [-8,8]&\subseteq\mathcal S.
 \end{aligned}
-\tag{7.5}
 ```
 
 Moreover, if $8\notin\mathcal D$, both $2c+10$ and $-(2c+10)$ belong to $\mathcal S$.
@@ -224,8 +224,10 @@ Moreover, if $8\notin\mathcal D$, both $2c+10$ and $-(2c+10)$ belong to $\mathca
 **Proof.** Apply the following rule to the bipartite graph of $(r\times u)\cup(x\times y)$ with capacities $(9,11)$, and separately to that of $(r\times y)\cup(x\times u)$ with capacities $(10,8)$. Start with empty sets of forced vertices $I,J$ in the two directions. For capacities $(a',b')$ repeat the updates
 
 ```math
-I\gets I\cup\{v:|N(v)\cup J|>b'\},\qquad
-J\gets J\cup\{w:|N(w)\cup I|>a'\}
+\begin{aligned}
+I&\gets I\cup\{v:|N(v)\cup J|>b'\},\\
+J&\gets J\cup\{w:|N(w)\cup I|>a'\}
+\end{aligned}
 ```
 
 until neither changes. Here $N$ denotes neighbours in the graph and each update ranges over the corresponding vertex class. If $v$ were absent, every neighbour would be required along with all of $J$. This proves the first rule by induction, and the second is identical with the directions exchanged. The process terminates because both graphs are finite. For each update the formal certificate gives a subset exceeding the opposite capacity by one.
@@ -236,15 +238,15 @@ Combine the two forced difference sets and the two forced sum sets. For each qua
 2. Test that $[-9,9]\cap(r\cup x)\cap(u\cup y)$ contains at least 18 integers and that at least 34 forced labels lie in $[-9,9]$.
 3. Test that at least 34 forced labels are divisible by three.
 
-The counts, with both simultaneous signs tested on each input, are
+Testing both simultaneous signs on each input gives the following counts.
 
-```math
-\begin{array}{c|rrrr|r}
-&\text{first, }0\le k\le8 &\text{first, }k=9
-&\text{second}&\text{third}&\text{unclassified}\\ \hline
-\text{quadruples}& 9\cdot4 &2&3&16&0 .
-\end{array}
-```
+| First successful test | Quadruples |
+| :--- | ---: |
+| 1 with $0\le k\le8$ | $9\cdot4$ |
+| 1 with $k=9$ | 2 |
+| 2 | 3 |
+| 3 | 16 |
+| Unclassified | 0 |
 
 The third test contradicts Lemma [5.2](twenty-by-nineteen.md#lem-modthree). Doubling recovers the labels in an integral translate, and the optional reflections only exchange directions or change signs.
 
@@ -261,21 +263,20 @@ Return to board units. As in Proposition [6.4](equal-counts.md#prop-band4) let $
 **Proposition 7.4.** In the unequal case an integral translation and choices of coordinate signs give
 
 ```math
-X=Z_A\setminus\{m\},\quad Y=Z_A\setminus\{n\},\quad
-D=K\sqcup D',\quad S=K\sqcup S',
+\begin{aligned}
+X&=Z_A\setminus\{m\},& Y&=Z_A\setminus\{n\},\\
+D&=K\sqcup D',& S&=K\sqcup S',
+\end{aligned}
 ```
 
-where $D',S'$ are two-entry lists. With $B=A-18$, $L=2A-18$ we may take $`m=n\in\{A,B\}`$. The possibilities in this orientation are
+where $D',S'$ are two-entry lists. With $B=A-18$, $L=2A-18$ we may take $`m=n\in\{A,B\}`$. The two columns below give the possibilities in this orientation.
 
-```math
-\begin{array}{c|c|c|c}
-A & D' & S' & \text{residue conditions}\\ \hline
-24,26,\ldots,36 &\{v,w\}&\{\delta,-L\}
-&v,w\equiv0\pmod{4}\\
-23,25,\ldots,37 &\{L,-L\}&\{v,-L\}
-&v\equiv2\pmod{4}
-\end{array}
-```
+| | Even | Odd |
+| :--- | :---: | :---: |
+| $A$ | $24,26,\ldots,36$ | $23,25,\ldots,37$ |
+| $D'$ | $`\{v,w\}`$ | $`\{L,-L\}`$ |
+| $S'$ | $`\{\delta,-L\}`$ | $`\{v,-L\}`$ |
+| Modulo four | $v,w\equiv0$ | $v\equiv2$ |
 
 Here $\delta=-18$ for $n=A$ and $\delta=18$ for $n=B$. In the even case the origin has original parities $(i,j)$, in the odd case $(j,i)$. The complementary sets $T,R$ each have size 18, are of parity opposite to $A$, and have between eight and ten entries in each of their two residue classes modulo four. All translated board coordinates have absolute value at most $76-A$.
 

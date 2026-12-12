@@ -9,8 +9,11 @@
 **Lemma 3.2.** Suppose $U\times V$ is covered by two lists $D,S$ of length $k$. For each of the following triples $(k,\vert U\vert ,\vert V\vert )$, translating $U$ to mean zero makes $U=-U$ and makes the two shifted label lists equal as multisets.
 
 ```math
-(k,k+2,k)\quad(k=8,10,18,38),\qquad (38,40,37),\qquad
+\begin{gathered}
+(k,k+2,k)\quad(k=8,10,18,38),\\
+(38,40,37),\\
 (k,k+1,b)\quad(k=9,19,\ b=k,k+1).
+\end{gathered}
 ```
 
 For the squares, centring both axes makes them equal and the common labels symmetric.
@@ -18,11 +21,13 @@ For the squares, centring both axes makes them equal and the common labels symme
 **Proof.** For $a=\vert U\vert$, $b=\vert V\vert$, compare [(2.2)](interpolation.md#eq-interpolation) on $(U,V,D,S)$ and $(-U,V,S,D)$ after centring $U$. At the first possibly unequal order $r$, put $`M=E_r(-U)-E_r(U)`$, $`T=E_r(D)-E_r(S)`$. The reciprocal series reverses the sign of the first differing coefficient. Thus $`P_iM+Q_iT=0`$ for $0\le i\le a+b+r-2-2k$, where
 
 ```math
-P_i=C_{k,k}(a-1-i+r),\qquad
-Q_i=C_{k-r,k}(a-1-i)-C_{k,k-r}(a-1-i).
+\begin{aligned}
+P_i&=C_{k,k}(a-1-i+r),\\
+Q_i&=C_{k-r,k}(a-1-i)-C_{k,k-r}(a-1-i).
+\end{aligned}
 ```
 
-Omit the second term for $`r>k`$. The rank test in [`ReflectRank`](../lean/Queen75/ReflectRank.lean) runs over $`1\le r<a`$. When $`r>k`$ one has $`P_2\ne0`$. For $r\le k$ equal to one or even, $M=0$ and $`Q_0\ne0`$ (use $`Q_2`$ at $r=k$). Otherwise $`P_0Q_2-P_2Q_0\ne0`$. These integer checks use just $(k,a)=(8,10),(10,12),(18,20),(38,40),(9,10),(19,20)$. This proves equality by induction, since $a$ is even at the last order. At $r=a$ the axis coefficient is unchanged by reflection since $a$ is even, and the two label polynomials have degree at most $`k<a`$. Equality of lengths restores any zero entries in the lists. For integral $U$, twice the centre is integral, and the centre itself is integral for a one-parity axis.
+Omit the second term for $`r>k`$. The rank test in [`ReflectRank`](../lean/Queen75/ReflectRank.lean) runs over $`1\le r<a`$. When $`r>k`$ one has $`P_2\ne0`$. For $r\le k$ equal to one or even, $M=0$ and $`Q_0\ne0`$ (use $`Q_2`$ at $r=k$). Otherwise $`P_0Q_2-P_2Q_0\ne0`$. The six pairs $(k,a)$ used in these integer checks are $(8,10)$, $(10,12)$, $(18,20)$, $(38,40)$, $(9,10)$ and $(19,20)$. This proves equality by induction, since $a$ is even at the last order. At $r=a$ the axis coefficient is unchanged by reflection since $a$ is even, and the two label polynomials have degree at most $`k<a`$. Equality of lengths restores any zero entries in the lists. For integral $U$, twice the centre is integral, and the centre itself is integral for a one-parity axis.
 
 In a square apply the result on both axes. Tightness precludes repetitions by Lemma [2.1](interpolation.md#lem-perimeter). The common label set is symmetric of odd size $k$ and contains zero. If $A$ is the larger of the two positive axis maxima, pairing it with the opposite positive radii $y$ requires a label of magnitude $A-y$ or $A+y$. These pairs are disjoint, so the opposite maximum must also be $A$. The $(k-1)/2$ positive labels now recover the smaller radii on *both* axes by $\ell\mapsto \vert A-\ell\vert$. ∎
 
@@ -34,12 +39,14 @@ In a square apply the result on both axes. Tightness precludes repetitions by Le
 
 We also need the symmetric rectangle of dimensions $(k+2)\times k$ with even $k$ and a common symmetric set of $k$ labels. Let $A,B$ be the respective maxima. If $A\le B$, the positive labels project to at most $k$ columns on the top edge, impossible. Write $`g=A-B>0`$. For positive labels $p$ the $k$ projections $\pm(p-A)$ on the right edge are exactly the rows, so $p\ge g$. Then the projections $\pm(p-B)$ exhaust the open top edge, with no collisions. In particular $p=B$ would project twice to zero. There is no room for $A+B$, which would project to the endpoints, so $g$ is forced at the corner. For $`p>g`$, the cell $(g-B,p-A)$ requires $p-2g$ or $p-2B$. The latter would make $`2B-p>-g`$ a label, hence positive, colliding with $p$ on the top edge. Thus $p-2g$ is a positive label. This proves the [`WideSymm`](../lean/Queen75/WideSymm.lean) formula
 
-<a name="eq-profile-wide"></a>
+<a name="eq-profile-wide"></a>**(3.5)** *The symmetric rectangle*
 
 ```math
-p=g,3g,\ldots,(k-1)g,\quad
-U=\{\pm A\}\cup\{\pm(p-B)\},\qquad V=\{\pm(p-A)\}.
-\tag{3.5}
+\begin{aligned}
+p&=g,3g,\ldots,(k-1)g,\\
+U&=\{\pm A\}\cup\{\pm(p-B)\},\\
+V&=\{\pm(p-A)\}.
+\end{aligned}
 ```
 
 ## 3.3 Exclusion of the split into 18 and 20 queens
@@ -51,8 +58,10 @@ U=\{\pm A\}\cup\{\pm(p-B)\},\qquad V=\{\pm(p-A)\}.
 **Proof.** All four classes are nonempty by Lemma [3.1](occupied-parities.md#lem-profile-orthodox). Summing [(3.2)](occupied-parities.md#eq-prof-count) for one colour gives $`74\le4g_c+4`$, so $`18\le g_c\le20`$. Summing over the other axis gives $`16\le x_i,y_j\le21`$. If a colour occurs 18 times, at least one of its two rectangles has side sum at least 37. Thus its two parity groups cannot each have nine queens, for both coordinate sums would be odd in [(3.3)](occupied-parities.md#eq-prof-cov). For colour 1, the lower and upper bounds on $`x_0+y_1`$ and $`x_1+y_0`$ would require $`g_{01},g_{10}\ge9`$, a contradiction. For colour 0 they give $`g_{00}\ge9`$, $`g_{11}\ge8`$, forcing $`(g_{00},g_{11})=(10,8)`$. Then $`x_1+y_1=38`$, so both are even. After transposition the only possibility is
 
 ```math
-(x_1,y_1)=(20,18),\quad (g_{10},g_{01})=(9,11),\quad
+\begin{gathered}
+(x_1,y_1)=(20,18),\quad (g_{10},g_{01})=(9,11),\\
 17\le x_0\le18,\quad 19\le y_0\le20 .
+\end{gathered}
 ```
 
 Call colours 0 and 1 red and blue, respectively.
@@ -79,21 +88,29 @@ The two vacancy axes lie in $B(A,F)$ and $B(F,A)$, respectively. Indeed [(3.5)](
 Let $`p_{A,F}(s)`$ equal zero in the band and $\min(s^2,400)$ outside. Write $`C_R,C_B`$ for sums over the two colours of $`p_{A,F}(s)+p_{F,A}(t)`$ at $(s,t)$, and $`I=\mathbf{1}_{A=27}`$. The capped square sum on 75 consecutive integers is at least 19340. Each band removes at most $38\cdot400$. At $A=27$ the column band contains $\pm9,\pm11,\pm13$. These six entries alone reduce its upper allowance by $`2(319+279+231)=1658>1600`$. All lines outside the bands are occupied. Thus
 
 ```math
-C_R+C_B\ge8280+1600I,\qquad C_R\le2\sum_{j=1}^9(2j-1)^2=1938 .
+\begin{aligned}
+C_R+C_B&\ge8280+1600I,\\
+C_R&\le2\sum_{j=1}^9(2j-1)^2=1938 .
+\end{aligned}
 ```
 
 Let $\mu(l)$ count intervals of radius 18 containing $l$, with centres $\pm(A-F),\pm(A+F-18)$ counted with multiplicity. On the four sign products of $`X_1\times Y_0`$ the possible labels in each direction lie in these intervals. Summing the perimeter bounds therefore requires $\sum\mu(l)\ge70$, counting distinct blue labels once per direction. Set
 
 ```math
-c(l)=l^2\mathbf{1}_{|l|\le18}+800I\mathbf{1}_{|l|=18+|A-F|},
-\qquad e(l)=\max(0,800\mu(l)-c(l)).
+\begin{aligned}
+c(l)&=l^2\mathbf{1}_{|l|\le18}+800I\mathbf{1}_{|l|=18+|A-F|},\\
+e(l)&=\max(0,800\mu(l)-c(l)).
+\end{aligned}
 ```
 
 The pointwise estimate in [`ExPoint`](../lean/Queen75/ExPoint.lean) is
 
 ```math
-2(p_{A,F}(s)+p_{F,A}(t))+e(t-s)+e(t+s)\le3200
-\qquad(s\equiv t\pmod{2}).
+\begin{aligned}
+&2(p_{A,F}(s)+p_{F,A}(t))\\
+&\quad{}+e(t-s)+e(t+s)\le3200\\
+&\qquad(s\equiv t\pmod{2}).
+\end{aligned}
 ```
 
 One direct finite verification loops over the indicated ranges of $A,F$ with matching parity, and $-74\le s,t\le74$ of matching parity, sufficient for actual queens since the centres lie within the board. The formal proof uses interval inequalities for all integers. The credit sum over distinct even labels in one direction is at most $2280+1600I$. Keeping just one occurrence per label in the nonnegative terms gives $`2C_B+800\cdot70\le20\cdot3200+2(2280+1600I)`$. Thus $`C_R+C_B\le8218+1600I`$, a contradiction.

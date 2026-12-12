@@ -3,8 +3,10 @@
 Let $X,Y$ be finite sets of real numbers. A *difference diagonal* has equation $y-x=d$ and a *sum diagonal* has equation $y+x=s$. Let $D,S$ be finite sets of labels such that each $(x,y)\in X\times Y$ satisfies $y-x\in D$ or $y+x\in S$. We prove
 
 ```math
-|X|=n+1,\quad |Y|=n,\quad n\ge1
-\quad\Longrightarrow\quad |D|+|S|\ge2n.
+\begin{gathered}
+|X|=n+1,\quad |Y|=n,\quad n\ge1\\
+\Longrightarrow\quad |D|+|S|\ge2n.
+\end{gathered}
 ```
 
 The spacings on the two axes are arbitrary. If both sets consist of consecutive integers, the $2n$ difference diagonals alone suffice.

@@ -6,12 +6,14 @@
 
 Return to centred coordinates and take all parities in this frame unless otherwise specified. For each axis record the occurrences after the first on every occupied line, in a list $r$. If the vacant set $U$ on that axis is enlarged by reflection, append each new point to $r$ once. With $Q$ the list of queen coordinates on that axis, multiset addition gives
 
-<a name="eq-profile-book"></a>
+<a name="eq-profile-book"></a>**(3.6)** *Coordinate sums with repetitions*
 
 ```math
-|r|=|U|-37,\quad P(Q)+P(U)=P(r),\quad
-N(Q)+N(U)=35150+N(r).
-\tag{3.6}
+\begin{aligned}
+|r|&=|U|-37,\\
+P(Q)+P(U)&=P(r),\\
+N(Q)+N(U)&=35150+N(r).
+\end{aligned}
 ```
 
 An adjoined point need not lie on the board. If $U$ is symmetric about $t$ and the corresponding reflection interchanges the labels, then $P(Q)=38t$ and $P(r)=(38+\vert U\vert )t$. We use two consequences.
@@ -27,48 +29,59 @@ Second, suppose the rows split $19+19$ and one column class has size 20. Reflect
 **Proof.** Write $`U_i,V_j`$ for the column and row classes after translating columns by $-t$, retaining parity indices from before translation. Let $`L_{i+j}`$ be the common list covering $`U_i\times V_j`$. Both column sizes are 20 by perimeter on the parity rectangles and tight parity. Put
 
 ```math
-(a,b,c,d)=(P(V_0),P(V_1),P(L_0),P(L_1)),\quad
-z=a-b,\quad w=c-d,\quad q=19N(V_0)-a^2 .
+\begin{gathered}
+(a,b,c,d)=(P(V_0),P(V_1),P(L_0),P(L_1)),\\
+z=a-b,\quad w=c-d,\\
+q=19N(V_0)-a^2 .
+\end{gathered}
 ```
 
 The first-order identity on the tight full rectangle gives $a+b=c+d=v$, say. The repeated row is $2v$, so $\vert v\vert \le18$, and $v$ is odd from the row split. The three entries of $r$ have sum $78t$. By the board bounds on each entry or its preimage, $\vert t\vert \le1$ and $0\le R=N(r)-78t^2\le4300$. For instance at $t=1$ they lie in $[0,39]$ and their squares sum to at most $39\cdot78$.
 
 For each small rectangle, [(2.2)](interpolation.md#eq-interpolation) at order two gives
 
-<a name="eq-prof-local"></a>
+<a name="eq-prof-local"></a>**(3.7)** *The second moment on a small rectangle*
 
 ```math
-19N(U_i)=19N(V_j)-P(V_j)^2+20(P(L_{i+j})-P(V_j))^2 .
-\tag{3.7}
+\begin{aligned}
+19N(U_i)={}&19N(V_j)-P(V_j)^2\\
+&+20(P(L_{i+j})-P(V_j))^2 .
+\end{aligned}
 ```
 
 Thus $`19N(V_1)-b^2=q`$, giving $19\mid zv$ and $19\mid z$. The same identity modulo 19 gives $19\mid cd$. Write $`X=\sum N(U_i)`$, $`Y=\sum N(V_j)`$, $`L=\sum N(L_i)`$. Summing and using the full order-two identity and [(3.6)](#eq-profile-book) gives
 
 ```math
 \begin{aligned}
-19X&=2q+10(w^2+z^2),&38Y&=4q+v^2+z^2,\\
-20L&=703X-740Y+20v^2,& X+Y+L&=70300+R+4v^2 .
+19X&=2q+10(w^2+z^2),\\
+38Y&=4q+v^2+z^2,\\
+20L&=703X-740Y+20v^2,\\
+X+Y+L&=70300+R+4v^2 .
 \end{aligned}
 ```
 
 Elimination yields
 
-<a name="eq-profile-aggregate"></a>
+<a name="eq-profile-aggregate"></a>**(3.8)** *The aggregate relation*
 
 ```math
-6q+7230w^2+6870z^2=380(70300+R)+1500v^2 .
-\tag{3.8}
+\begin{aligned}
+&6q+7230w^2+6870z^2\\
+&\qquad=380(70300+R)+1500v^2 .
+\end{aligned}
 ```
 
 Since $`0\le q\le19^2\cdot37^2<500000`$, these identities give $5\mid q$, $`\vert z\vert \in\{19,57\}`$, $\vert w\vert \le73$, $v\equiv\pm w\pmod{38}$ and $4q+w^2\equiv0\pmod{19}$.
 
 The fourth-order relation is
 
-<a name="eq-profile-quartic"></a>
+<a name="eq-profile-quartic"></a>**(3.9)** *The fourth-order relation*
 
 ```math
-14300h^2=3(-q+30w^2+90z^2)(331q-55530w^2+15810z^2),
-\tag{3.9}
+\begin{aligned}
+&14300h^2=3(-q+30w^2+90z^2)\\
+&\qquad{}\times(331q-55530w^2+15810z^2),
+\end{aligned}
 ```
 
 where $`h=19(N(L_0)-N(L_1))-vw`$. We specify the elimination for reproducibility. Rescale by $x\mapsto38x$, $y\mapsto38y-v$, $\ell\mapsto38\ell-v$. The column square sums are $76q+380(w\mp z)^2$ and both row square sums are $76q+19z^2$. The label square sums $u,p$ satisfy $5(u+p)=-1406q+133570w^2+126540z^2$ and $u-p=76h$. In [(2.2)](interpolation.md#eq-interpolation) use the pairs $(r,\vert U\vert -1-i)=(3,18),(4,16),(4,18)$ on each small product and $(4,36),(4,38)$ on the full product. Substitute the displayed moments, zero odd column moments and the scaled first moments $\pm19z,\pm19w$ for rows and labels. These 14 equations are linear in the remaining third and fourth power sums. Eliminating them gives [(3.9)](#eq-profile-quartic). The coefficient expansion is checked in [`HighMoments`](../lean/Queen75/HighMoments.lean), the polynomial cancellation in [`Eliminate`](../lean/Queen75/Eliminate.lean), and its application to extended products in [`AbstractQuartic`](../lean/Queen75/AbstractQuartic.lean).
@@ -76,11 +89,13 @@ where $`h=19(N(L_0)-N(L_1))-vw`$. We specify the elimination for reproducibility
 For completeness, [`QuarticEnd`](../lean/Queen75/QuarticEnd.lean) first bounds the left side of [(3.8)](#eq-profile-aggregate) between $380\cdot70300$ and $380\cdot76300$. With $w$ odd and $19\nmid w$, the pairs $(\vert z\vert ,\vert w\vert )$ are confined to
 
 ```math
-(19,55),(19,59),\qquad (57,j)\quad
-(j=15,17,21,23,25,27,29).
+\begin{gathered}
+(19,55),(19,59),\\
+(57,j)\quad (j=15,17,21,23,25,27,29).
+\end{gathered}
 ```
 
-Modulo 11 and 13 at least one of the two factors in [(3.9)](#eq-profile-quartic) must vanish. Together with the congruences modulo 5 and 19 this gives at most four classes of $q$ modulo 13585. For each, test its least nonnegative representative plus $13585i$, $0\le i\le36$, against the preceding bounds and require the right side divided by 14300 to be a nonnegative integer and a square modulo $81,143,31$. The only possible triples $(\vert w\vert ,q,\vert v\vert )$ are $(23,145080,15),(25,153720,13),(27,163080,11)$, all at $\vert z\vert =57$. Equation [(3.8)](#eq-profile-aggregate) gives $R=-94,2090,4406$, respectively. In the middle case subtract $26t$ from each entry of $r$. The resulting zero-sum triple has square sum $2090-1950t^2\equiv15\pmod{25}$, impossible by the same argument modulo 5 as in Lemma [3.1](occupied-parities.md#lem-profile-orthodox). ∎
+Modulo 11 and 13 at least one of the two factors in [(3.9)](#eq-profile-quartic) must vanish. Together with the congruences modulo 5 and 19 this gives at most four classes of $q$ modulo 13585. For each, test its least nonnegative representative plus $13585i$, $0\le i\le36$, against the preceding bounds and require the right side divided by 14300 to be a nonnegative integer and a square modulo $81,143,31$. The only possible triples $(\vert w\vert ,q,\vert v\vert )$ are $(23,145080,15)$, $(25,153720,13)$ and $(27,163080,11)$, all at $\vert z\vert =57$. Equation [(3.8)](#eq-profile-aggregate) gives $R=-94,2090,4406$, respectively. In the middle case subtract $26t$ from each entry of $r$. The resulting zero-sum triple has square sum $2090-1950t^2\equiv15\pmod{25}$, impossible by the same argument modulo 5 as in Lemma [3.1](occupied-parities.md#lem-profile-orthodox). ∎
 
 ## 3.5 Deleting one row from a square
 
@@ -108,17 +123,19 @@ For the repeated row $r$ put $s=p+q$. Summing the row and label sums gives $r$. 
 
 ```math
 \begin{aligned}
-70300\le{}&3N(Z)+N(W)+N(H)+N(J)-h^2-k^2\\
-&+19d^2+d\big((P(J)-k)-(P(H)-h)\big).
+&70300\le 3N(Z)+N(W)+N(H)+N(J)\\
+&\qquad{}-h^2-k^2+19d^2\\
+&\qquad{}+d\big((P(J)-k)-(P(H)-h)\big).
 \end{aligned}
 ```
 
 For each positive radius $w$ of $W$ the two cross products require
 
 ```math
-\{z+d\pm w\}\cap H\ne\varnothing\quad(z\in Z\setminus\{k\}),
-\qquad
-\{z-d\pm w\}\cap J\ne\varnothing\quad(z\in Z\setminus\{h\}).
+\begin{aligned}
+\{z+d\pm w\}\cap H&\ne\varnothing\quad(z\in Z\setminus\{k\}),\\
+\{z-d\pm w\}\cap J&\ne\varnothing\quad(z\in Z\setminus\{h\}).
+\end{aligned}
 ```
 
 For each pair of triples sharing $Z$ and each odd $d$ in the range, retain the passing odd $w$ from 1 to 37. Reject fewer than nine radii, or any two surviving rows more than 74 apart. Twice the sum of the nine largest remaining squares bounds $N(W)$. Every remaining choice fails the displayed inequality. The check in [`LiftTest`](../lean/Queen75/LiftTest.lean) groups equal label sets, first permitting one unspecified failure in each test and replacing $-h^2-k^2+d(h-k)$ by $d^2$. Only failures of this weaker exclusion require the specified deletions. The implications for the actual radii and energy are proved in [`LiftMasks`](../lean/Queen75/LiftMasks.lean) and [`LiftMass`](../lean/Queen75/LiftMass.lean), and [`LiftBoth`](../lean/Queen75/LiftBoth.lean) checks all grouped pairs. ∎
@@ -132,23 +149,28 @@ We state one exclusion for abstract sets, since it will also apply to a product 
 **Lemma 3.8.** Let $Z,W,R,T$ be sets in $[-37,37]$ of respective sizes $20,20,19,18$ and parities even, odd, odd, even, with $Z,W$ symmetric. Let $H,J$ be sets of 19 odd and 19 even labels, respectively, in $[-75,75]$. Suppose $H$ covers $Z\times R$ and $W\times T$, and $J$ covers $W\times R$ and $Z\times T$, each using the same set in both directions. Then one cannot have both
 
 ```math
-P(R)+P(T)+P(H)+P(J)=0,\qquad
+\begin{gathered}
+P(R)+P(T)+P(H)+P(J)=0,\\
 \sum_{U\in(Z,W,R,T,H,J)}N(U)\ge70300 .
+\end{gathered}
 ```
 
 **Proof.** Translate $R,T,H,J$ by $-q$ using the deletion argument on $Z\times R$, and keep their names for the translated sets. Now $q$ is odd, $`R=Z\setminus\{h\}`$ and $(Z,h,H)$ is on the 528-entry list. The square-sum lower bound increases by $75q^2$. Put $u=P(J)+h$ and $s=P(H)$, $t=P(T)$. The local equation [(3.7)](#eq-prof-local) on $W\times R$ and the sum condition give
 
 ```math
-19N(W)=19N(Z)+20(u^2-h^2),\qquad 75q=2h-s-u-t .
+\begin{aligned}
+19N(W)&=19N(Z)+20(u^2-h^2),\\
+75q&=2h-s-u-t .
+\end{aligned}
 ```
 
 The order-two equation on the entire $40$ by $37$ product eliminates $N(J)$ from the lower bound. In the normalization of [`FortyMoment`](../lean/Queen75/FortyMoment.lean) and [`FortyK`](../lean/Queen75/FortyK.lean), the result is
 
 ```math
 \begin{aligned}
-20(70300+75q^2)\le{}&
-3N(Z)+723N(W)+720h^2-720N(T)\\
-&-740(s+u-t)^2+20(s+u-h)^2 .
+&20(70300+75q^2)\\
+&\quad\le 3N(Z)+723N(W)+720h^2-720N(T)\\
+&\qquad{}-740(s+u-t)^2+20(s+u-h)^2 .
 \end{aligned}
 ```
 

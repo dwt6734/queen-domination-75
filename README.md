@@ -46,7 +46,7 @@ Two short notes give details of individual steps.
 The [Lean 4 statement](lean/Queen75/Problem.lean) uses only bounded coordinates and integer differences. The [lower bound](lean/Queen75/Exact.lean#L58) permits repeated squares. For [placements on distinct squares](lean/Distinct.lean), a cover of size $k$ exists exactly when $39\le k\le5625$.
 
 ```sh
-git clone https://github.com/leejunseo6734/queen-domination-75.git
+git clone https://github.com/dwt6734/queen-domination-75.git
 cd queen-domination-75
 python3 verify.py witness
 python3 verify.py formal

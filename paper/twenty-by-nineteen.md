@@ -31,8 +31,10 @@ Choose $i,j$ with $`\vert X_i\vert =20`$ and $`\vert Y_j\vert =19`$. Translate c
 Put $`p=g_{ij}`$. All queen rows are distinct. In the order $i,1-i$ for column parity and $j,1-j$ for row parity, the counts are
 
 ```math
-\begin{pmatrix}p&p+j\\19-p-j&19-p\end{pmatrix},
-\qquad 18-i\le 2p+j\le18-i+(|T|-17).
+\begin{aligned}
+&\begin{pmatrix}p&p+j\\19-p-j&19-p\end{pmatrix},\\
+&18-i\le 2p+j\le18-i+(|T|-17).
+\end{aligned}
 ```
 
 The bounds count occupied columns, allowing one repetition if $\vert T\vert =18$. Thus $p=8$ or $9$. Reducing the mean-column identity modulo two gives the parity of $X$ as $1-p\bmod 2$. For even $X$ we have $p=9$. For odd $X$ we have $p=8$ and $i=j=1$.
@@ -40,7 +42,10 @@ The bounds count occupied columns, allowing one repetition if $\vert T\vert =18$
 For later use, a $10$ by $9$, $10$ by $11$, or $11$ by $9$ rectangle requires at least $18,20,19$ labels, respectively. Also, on a $10$ by $10$ rectangle covered by 18 labels, the two direction counts must be odd. Indeed equality in the elementary bound for side lengths $a,b$ and direction counts $l,m$ requires
 
 ```math
-[t^{a-1}](1-t)^l(1+t)^m=0,\qquad l+m=a+b-2.
+\begin{aligned}
+[t^{a-1}](1-t)^l(1+t)^m&=0,\\
+l+m&=a+b-2.
+\end{aligned}
 ```
 
 For the first three pairs substitution of $l=0,\ldots,a+b-2$ gives no zeros, and for the square the coefficient is nonzero at every even $l$. These short tests are in [`ThirdOdd`](../lean/Queen75/ThirdOdd.lean).
@@ -69,12 +74,13 @@ This union has size ten plus the number of $w\in W$ with $w+4g\notin W$. Hence $
 
 If $g=3$, the ten elements of $W$ cannot all be multiples of three, since they would lie in one residue modulo 12 in $[-34,34]$. Symmetry then supplies progressions in both nonzero residues, leaving no multiple. The same holds for $X$, contrary to the restriction modulo three. For $g=1$, the five positive elements of $W$ are consecutive at step four. A gap between consecutive positive elements $w,w'$ with $`w'>w+4`$ would give three distinct ends $w,-w',\max W$. Hence
 
-<a name="eq-third-band"></a>
+<a name="eq-third-band"></a>**(5.1)** *The symmetric band*
 
 ```math
-X=B_A:=\{\pm(A-2i):0\le i\le9\},
-\qquad 19\le A\le37,\quad A\ \text{odd}.
-\tag{5.1}
+\begin{aligned}
+&X=B_A:=\{\pm(A-2i):0\le i\le9\},\\
+&19\le A\le37,\quad A\ \text{odd}.
+\end{aligned}
 ```
 
 Here $A=1+\max W$, and $`\min(W\cap\mathbb{Z}_{>0})\ge2`$.
@@ -86,41 +92,51 @@ Negating the columns on both products exchanges the directions, so take $\vert L
 Write $`x_r,y_r,t_r`$ for the complete homogeneous polynomials of degree $r$ in $Z,J,K$, respectively. Write $`d_r,s_r`$ for the coefficients of $z^r$ in $`\prod_{\ell\in L}(1-\ell z)`$ and $`\prod_{\ell\in M}(1-\ell z)`$. For $1\le r\le4$ and $10-r\le k\le9$, the two interpolation equations are $`P_{rk}=Q_{rk}=0`$, where
 
 ```math
-P_{rk}=\sum_{m+n+i+j=r}d_m s_n x_i y_j
-[z^{k+i}](1-z)^{10-m}(1+z)^{8-n}
+\begin{aligned}
+P_{rk}={}&\sum_{m+n+i+j=r}\Bigl(d_m s_n x_i y_j\\
+&{}\cdot[z^{k+i}](1-z)^{10-m}(1+z)^{8-n}\Bigr)
+\end{aligned}
 ```
 
 and $`Q_{rk}`$ replaces $`x_i,y_j`$ by $`(-1)^i x_i,t_j`$. The test monomials are $x^{9-k}y^{r+k-10}$. At order one,
 
 ```math
-x_1-10y_1=5(d_1+s_1),\qquad -x_1-10t_1=5(d_1+s_1).
+\begin{aligned}
+x_1-10y_1&=5(d_1+s_1),\\
+-x_1-10t_1&=5(d_1+s_1).
+\end{aligned}
 ```
 
 Thus $`x_1=10g`$ with $`g=(y_1-t_1)/2`$ integral, since the rows are even. The residue of $`x_1`$ modulo four makes $g$ odd. Put $`B=4d_1-5s_1`$, $`h=x_2`$, $`k_4=x_4`$. We claim
 
-<a name="eq-third-cubic"></a>
+<a name="eq-third-cubic"></a>**(5.2)** *The centred third moment*
 
 ```math
 \sum_{z\in Z}(z-g)^3=0,
-\tag{5.2}
 ```
 
-<a name="eq-third-four"></a>
+<a name="eq-third-four"></a>**(5.3)** *The fourth-order constraint*
 
 ```math
-(3300g^2-15h)B^2=-9424800g^4+85420g^2h-177h^2-25k_4.
-\tag{5.3}
+\begin{aligned}
+&(3300g^2-15h)B^2\\
+&\quad=-9424800g^4+85420g^2h\\
+&\qquad{}-177h^2-25k_4.
+\end{aligned}
 ```
 
-To verify the arithmetic, add $`(d_1+s_1)/18`$ to all rows and labels, using the pre-translation values. The interpolation identities over $\mathbb Q$ are unchanged in form. Now $`d_1=-s_1=b=B/9`$, $`y_1=g`$, $`t_1=-g`$. In the following array solve each equation for the indicated variable and substitute in every remaining equation. The third line gives the coefficient at the time of elimination.
+To verify the arithmetic, add $`(d_1+s_1)/18`$ to all rows and labels, using the pre-translation values. The interpolation identities over $\mathbb Q$ are unchanged in form. Now $`d_1=-s_1=b=B/9`$, $`y_1=g`$, $`t_1=-g`$. Read the table from top to bottom. Solve each equation for the indicated variable and substitute in every remaining equation. The last column gives the coefficient at the time of elimination.
 
-```math
-\begin{array}{c|rrrrrrrr}
-&P_{29}&Q_{29}&P_{28}&P_{37}&Q_{37}&P_{38}&Q_{38}&P_{39}\\
-\text{variable}&y_2&t_2&d_2&y_3&t_3&d_3&x_3&s_2\\
-\text{coefficient}&-140&-140&70&112&112&315/8&-441/2&4g/7
-\end{array}
-```
+| Equation | Variable | Coefficient |
+| :--- | :--- | ---: |
+| $`P_{29}`$ | $`y_2`$ | $-140$ |
+| $`Q_{29}`$ | $`t_2`$ | $-140$ |
+| $`P_{28}`$ | $`d_2`$ | $70$ |
+| $`P_{37}`$ | $`y_3`$ | $112$ |
+| $`Q_{37}`$ | $`t_3`$ | $112$ |
+| $`P_{38}`$ | $`d_3`$ | $315/8$ |
+| $`Q_{38}`$ | $`x_3`$ | $-441/2$ |
+| $`P_{39}`$ | $`s_2`$ | $4g/7$ |
 
 The last two substitutions give $`10s_2=7(-455b^2-15960g^2+72h)`$ and $`x_3=12gh-440g^3`$, the latter equivalent to [(5.2)](#eq-third-cubic) by Newton's identities. Now $`P_{47}-Q_{47}+4(P_{46}-Q_{46})`$ reduces to
 
@@ -142,11 +158,10 @@ The finite check in [`ThirdMCheck`](../lean/Queen75/ThirdMCheck.lean)–[`ThirdM
 
 We show in both parity cases that for some integer $q$ and $h\in X$,
 
-<a name="eq-third-lift"></a>
+<a name="eq-third-lift"></a>**(5.4)** *Translation of the nineteen rows*
 
 ```math
 Y-q=X\setminus\{h\}.
-\tag{5.4}
 ```
 
 For even $X$, the two classes modulo four are symmetric of positive even size, since $0\notin X$ and one residue contains at most 19 possible coordinates. Against any one nonempty row class the two column classes use complementary parts of $H$, the same part in both directions on each product. If that row class had size at least 11, the two bounds would demand at least 40 labels in total by rounding each requirement for 11 rows up to an even number. Hence $Y$ splits as $10+9$. Choose a part of $H$ of size at most nine. It serves the ten-row class and the nine-row class against opposite parts of $X$. Their sizes are at most ten and eleven, respectively, hence both ten by evenness. The chosen part of $H$ has exactly nine labels.
@@ -158,13 +173,19 @@ For odd $`X=B_A`$, let $\alpha=\min Y$ and $\beta=\max Y$. Every row $y$ needs a
 Otherwise choose for each $y$ a covering label $y-A$ or $y+A$. These two ranges are disjoint and the 19 chosen labels exhaust $H$. The 18 columns other than $\pm A$ at row $\alpha$ can only use the lower range, and at row $\beta$ only the upper. Each range therefore has at least nine labels, giving $P(H)-P(Y)=\pm A$. The order-two interpolation equation on $X\times Y$ with test monomial $x$ and $P(X)=0$ gives
 
 ```math
-19N(X)=19N(Y)-P(Y)^2+20(P(H)-P(Y))^2.
+\begin{aligned}
+19N(X)={}&19N(Y)-P(Y)^2\\
+&{}+20(P(H)-P(Y))^2.
+\end{aligned}
 ```
 
 Translate $Y$ to the even set $V=Y-\alpha+1-A\subset[1-A,A-1]$. Put $r=A-19$ and $`E=\{\pm(r+2i):1\le i\le9\}`$. By the identity and direct summation,
 
 ```math
-19N(V)\ \ge\ 19N(B_A)-20A^2=19N(E)+18r^2.
+\begin{aligned}
+19N(V)&\ge 19N(B_A)-20A^2\\
+&=19N(E)+18r^2.
+\end{aligned}
 ```
 
 The largest possible $N(V)$ is $N(E)+r^2$. Omitting one element of $E$ loses at least $(r+2)^2-r^2$, and using an extra point strictly inside $[-r,r]$ loses at least $r^2-(r-2)^2$ when $`r>0`$. Both exceed the allowance $r^2/19$ for even $0\le r\le18$ where applicable. Thus $`V=E\cup\{\epsilon r\}`$ for some $\epsilon=\pm1$ and $`V+\epsilon\subset B_A`$. This establishes [(5.4)](#eq-third-lift) also in the narrow case.
@@ -184,8 +205,11 @@ Neither $\lambda$ nor $\mu$ is in $C$, so both lie in $H\setminus C$. They are d
 Let
 
 ```math
-C_0=\{0,\pm2,\ldots,\pm16\},\qquad
-L_A=2A-18,\qquad I_A=C_0\cup\{\pm18,\pm L_A\}.
+\begin{aligned}
+C_0&=\{0,\pm2,\ldots,\pm16\},\\
+L_A&=2A-18,\\
+I_A&=C_0\cup\{\pm18,\pm L_A\}.
+\end{aligned}
 ```
 
 The following are the precise table tests on the symmetric square covers $(X,H')$ in Lemma [3.3](colour-balance.md#lem-profile-radii).
@@ -206,16 +230,20 @@ We now have $`X=B_A`$, $`Y=B_A\setminus\{h\}`$ and $`C_0\subseteq H\subseteq I_A
 A certificate specifies supersets $T',R'$ of the possible $T,R$, integers $`F,e,c,h_T,h_R`$ with $`h_T\le F`$, even functions $f,u$ on signed integers, and finitely many nonnegative weights $`w_{az}`$ at $a\ge0$, $`z\in B_A`$ positive. Here an even function has equal values at opposite arguments. Require $0\le f\le F$ everywhere and $f(z)\le e$ on $`B_A`$. Set
 
 ```math
-W(a)=\sum_z w_{az},\qquad
-v(l)=-c+\sum_{\substack{a,z\\|l|\in\{a+z,|a-z|\}}} w_{az}.
+\begin{aligned}
+W(a)&=\sum_z w_{az},\\
+v(l)&=-c+\sum_{\substack{a,z\\|l|\in\{a+z,|a-z|\}}} w_{az}.
+\end{aligned}
 ```
 
 For $0\le x\le y\le n$, except when both are in $`B_A`$, verify
 
 ```math
 \begin{aligned}
-u(y-x)+u(y+x)&\le f(x)+f(y) &&(y-x,y+x\in I_A),\\
-v(y-x)+v(y+x)&\le f(x)+f(y) &&(x+y\text{ odd}).
+&u(y-x)+u(y+x)\le f(x)+f(y)\\
+&\qquad (y-x,y+x\in I_A),\\
+&v(y-x)+v(y+x)\le f(x)+f(y)\\
+&\qquad (x+y\text{ odd}).
 \end{aligned}
 ```
 
@@ -223,8 +251,9 @@ Changing signs or interchanging coordinates preserves these tests. The exception
 
 ```math
 \begin{aligned}
-2u[H]+v[D]+v[S]+f[T]+f[R]+2f[B_A]
-\ \le\ 2f[I]+(|T|-17)F+e .
+&2u[H]+v[D]+v[S]\\
+&\quad{}+f[T]+f[R]+2f[B_A]\\
+&\qquad\le 2f[I]+(|T|-17)F+e .
 \end{aligned}
 ```
 
@@ -233,21 +262,23 @@ The last term pays for the missing row $h$.
 For each $a,z$, the rows of $R$ of magnitude $a$ against the columns $\pm z$ give two cells per row. A given signed label in one direction reaches at most one such cell, since $a,z$ have opposite parity whenever such a row exists. Multiplying these counts by $`w_{az}`$ and summing gives $`v[D]+v[S]+38c\ge2\sum_{r\in R}W(\vert r\vert )`$. Set
 
 ```math
-b=u[C_0]+2\min(u(18),u(L_A)),\quad
-\delta_T(t)=(h_T-f(t))_+,\quad
-\delta_R(r)=(h_R-f(r)-2W(|r|))_+,
+\begin{aligned}
+b&=u[C_0]+2\min(u(18),u(L_A)),\\
+\delta_T(t)&=(h_T-f(t))_+,\\
+\delta_R(r)&=(h_R-f(r)-2W(|r|))_+,
+\end{aligned}
 ```
 
 where $`a_+=\max(a,0)`$. Since $u[H]\ge b$, $\vert R\vert =18$ and $`\vert T\vert \in\{17,18\}`$, a contradiction follows if
 
-<a name="eq-third-margin"></a>
+<a name="eq-third-margin"></a>**(5.5)** *The exclusion inequality*
 
 ```math
 \begin{aligned}
-2b+2f[B_A]+18(h_T+h_R)-\delta_T[T']-\delta_R[R']\\
-{}>2f[I]+38c+F+e .
+&2b+2f[B_A]+18(h_T+h_R)\\
+&\quad{}-\delta_T[T']-\delta_R[R']\\
+&\qquad>2f[I]+38c+F+e .
 \end{aligned}
-\tag{5.5}
 ```
 
 Indeed $`\vert T\vert h_T-(\vert T\vert -17)F\ge18h_T-F`$.

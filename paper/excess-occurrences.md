@@ -16,13 +16,18 @@ Here we exclude five profiles. Three contain a $20\times20$ vacancy rectangle. I
 
 ### Bounding the possible vacant coordinates
 
-Let $M$ be the largest magnitude in $T\cup R$, transposing if necessary so that $T$ attains it. Transposition negates the difference labels and preserves the sum labels. We have $16\le M\le55$ by parity and size. For each $z\in P$, $z+M\le74$ since both signs of $z$ occur. Put $`Q_0=Q\cup\{0\}`$ and form the sets
+Let $M$ be the largest magnitude in $T\cup R$, transposing if necessary so that $T$ attains it. Transposition negates the difference labels and preserves the sum labels. We have $16\le M\le55$ by parity and size. For each $z\in P$, $z+M\le74$ since both signs of $z$ occur. Put $`Q_0=Q\cup\{0\}`$ and define
+
+```math
+C_M=\{\,|M-k|: k\in Q_0,\ |M-k|\le M\,\}.
+```
+
+For each nonnegative integer $b$, let $`n_M(b)`$ count the elements $`r\in C_M`$ for which at least one of $\vert b-r\vert$ and $b+r$ lies in $`Q_0`$. Set
 
 ```math
 \begin{aligned}
-C_M&=\{\,|M-k|: k\in Q_0,\ |M-k|\le M\,\},\\
-B_M&=\{\,0\le b\le M: b\equiv M\pmod{2},\
-\#\{r\in C_M: |b-r|\in Q_0\ \text{or}\ b+r\in Q_0\}\ge9\,\}.
+B_M=\{\,0\le b\le M:{}& b\equiv M\pmod{2},\\
+& n_M(b)\ge9\,\}.
 \end{aligned}
 ```
 
@@ -33,8 +38,10 @@ For every $r\in R$ the cell at the extremal column forces either $M-\vert r\vert
 For a function $f$ on magnitudes put $`f[L]=\sum_{\ell\in L}f(\vert \ell\vert )`$. Give nonnegative integral weights $`w_{bz}`$ to finitely many pairs $b\ge0$, $z\in P$, and put
 
 ```math
-w(b)=\sum_z w_{bz}, \qquad
-B(l)=\sum_{b,z:\ l\in\{|b-z|,b+z\}}w_{bz}.
+\begin{aligned}
+w(b)&=\sum_z w_{bz},\\
+B(l)&=\sum_{\substack{b,z\\ l\in\{|b-z|,b+z\}}}w_{bz}.
+\end{aligned}
 ```
 
 Fix such a pair. Each column of $T$ of magnitude $b$ requires both cells at rows $\pm z$ to be covered. A signed label in a fixed direction can cover at most one of these cells over all such columns. Indeed, two different cells on the same diagonal would require $b=z$, contrary to parity. There are at most as many hits as entries of $D,S$ with magnitude $\vert b-z\vert$ or $b+z$. The same estimate applies to the other rectangle. Adding the bounds, dividing by two and weighting gives
@@ -45,20 +52,22 @@ w[T]+w[R]\le B[D]+B[S].
 
 ### Charging the queens
 
-Choose integer functions $f,u$ with $0\le f\le F$, and a constant $c$. For $0\le x\le y\le55$ with $x,y\notin P$, impose
+Choose integer functions $f,u$ with $0\le f\le F$, and a constant $c$. For $0\le x\le y\le55$ with $x,y\notin P$, consider the inequalities
 
 ```math
 \begin{aligned}
-u(y-x)+u(y+x)&\le f(x)+f(y) &&(y-x,y+x\in Q_0),\\
-B(y-x)+B(y+x)-2c&\le f(x)+f(y) &&(x\not\equiv y\pmod{2}).
+u(y-x)+u(y+x)&\le f(x)+f(y),\\
+B(y-x)+B(y+x)-2c&\le f(x)+f(y).
 \end{aligned}
 ```
 
-The ordered coordinate magnitudes of a queen avoid $P$ and its label magnitudes are $y-x,y+x$ in some order. Thus the first inequality applies to the first colour, and the second to the other colour. In summing the right sides over queens we can count each occupied line once, plus $\vert T\vert -17$ extra column occurrences and $\vert R\vert -17$ extra row occurrences, each of weight at most $F$. Nonnegativity allows us to extend the board intervals to $I$. The cross-rectangle inequality now gives
+Impose the first inequality when $`y-x,y+x\in Q_0`$ and the second when $x\not\equiv y\pmod{2}$. The ordered coordinate magnitudes of a queen avoid $P$ and its label magnitudes are $y-x,y+x$ in some order. Thus the first inequality applies to the first colour, and the second to the other colour. In summing the right sides over queens we can count each occupied line once, plus $\vert T\vert -17$ extra column occurrences and $\vert R\vert -17$ extra row occurrences, each of weight at most $F$. Nonnegativity allows us to extend the board intervals to $I$. The cross-rectangle inequality now gives
 
 ```math
-2u[K]+2f[Z]+(f+w)[T]+(f+w)[R]
-\le 2f[I]+38c+(|T|+|R|-34)F.
+\begin{aligned}
+&2u[K]+2f[Z]+(f+w)[T]+(f+w)[R]\\
+&\quad\le 2f[I]+38c+(|T|+|R|-34)F.
+\end{aligned}
 ```
 
 For $h\ge F$ put $`\delta_h(b)=\max(0,h-f(b)-w(b))`$. If a list $L$ contains $T$, then
@@ -69,12 +78,13 @@ For $h\ge F$ put $`\delta_h(b)=\max(0,h-f(b)-w(b))`$. If a list $L$ contains $T$
 
 This uses distinctness of $T$ and remains valid with repetitions in $L$. Applying the same argument to $R$ yields the necessary inequality
 
-<a name="eq-middle-dual"></a>
+<a name="eq-middle-dual"></a>**(4.1)** *A necessary inequality for the cross rectangles*
 
 ```math
-2u[K]+2f[Z]+17(h+k)-\delta_h[L]-\delta_k[N]
-\le 2f[I]+38c
-\tag{4.1}
+\begin{aligned}
+&2u[K]+2f[Z]+17(h+k)\\
+&\quad{}-\delta_h[L]-\delta_k[N]\le 2f[I]+38c
+\end{aligned}
 ```
 
 for $h,k\ge F$, $`\pm B_M\subseteq L`$ and $`\pm C_M\subseteq N`$.
@@ -102,17 +112,22 @@ T &(J,K)&(H,H)
 The entries of $H$ are distinct by the perimeter bound on $X\times Y$. Use the scalar notation
 
 ```math
-A=T_1,\quad S=Y_1,\quad B=R_1,\quad D=H_1,\quad
-J_1=V-U,\quad K_1=V+U,\quad C=D-S.
+\begin{aligned}
+&A=T_1,\quad S=Y_1,\quad B=R_1,\quad D=H_1,\\
+&J_1=V-U,\quad K_1=V+U,\quad C=D-S.
+\end{aligned}
 ```
 
 Here $U,V$ are the coordinate sums of the second colour. The corresponding sums of the first colour are $0,D$. Let $p,q$ be the two extra column occurrences measured from the board centre, allowing $p=q$. The rows have no repetitions. Consequently
 
-<a name="eq-middle-sums"></a>
+<a name="eq-middle-sums"></a>**(4.2)** *Coordinate sums*
 
 ```math
-S+B+D+V=0,\qquad p+q=77a+A+U,\qquad |p|,|q|\le37.
-\tag{4.2}
+\begin{aligned}
+S+B+D+V&=0,\\
+p+q&=77a+A+U,\\
+|p|,|q|&\le37.
+\end{aligned}
 ```
 
 The parities give $D-V+U$ odd and $U\equiv j\pmod{2}$, the latter by the row sum. Also $`19H_2-D^2\equiv0\pmod{4}`$, by summing the squared pairwise differences in $H$.
@@ -138,8 +153,10 @@ Write $`XY_{ri}`$ for the left side of [(2.2)](interpolation.md#eq-interpolation
 Reflecting $X$ exchanges $J,K$ on $X\times R$. Their first sums agree. Comparing the two tests at orders $r=2,\ldots,19$ with horizontal multiplier degree zero now shows by induction that all their elementary symmetric functions agree. The coefficients of the differences are
 
 ```math
-[z^{19}]\big((1-z)^{19-r}(1+z)^{19}
--(1-z)^{19}(1+z)^{19-r}\big)\ne0
+\begin{aligned}
+[z^{19}]\big(& (1-z)^{19-r}(1+z)^{19}\\
+&{}-(1-z)^{19}(1+z)^{19-r}\big)\ne0
+\end{aligned}
 ```
 
 by binomial expansion for these $18$ values. Hence $J=K$.
@@ -147,21 +164,29 @@ by binomial expansion for these $18$ values. Hence $J=K$.
 If $0\in T$, the zero column gives $J=Y$ and $`H=R\sqcup\{e\}`$. For clarity, translate the rows and labels temporarily by $-S/19$, so that $`Y_1=0`$ and $`H_1=C`$ in this computation. Set $`x=X_2`$, $`t=T_2+A^2`$, $`y=Y_2`$, $`h=H_2`$, and take $e$ in the same translated frame. The rows $`XY_{21},TY_{20},F_{20}`$ give
 
 ```math
-19x=20C^2+19y,\qquad t=y,\qquad
-703(x+t)+20C^2=760(h+y).
+\begin{aligned}
+&19x=20C^2+19y,\qquad t=y,\\
+&703(x+t)+20C^2=760(h+y).
+\end{aligned}
 ```
 
 The three cubic rows $`XY_{31},TY_{30},F_{30}`$ are linear in $`H_3,Y_3`$. The second gives $`Y_3=0`$. In this frame the preceding equations and $`XY_{31}`$ now give
 
 ```math
-H_2=C^2+17y/20,\qquad H_3=-557C^3/361+153Cy/380 .
+\begin{aligned}
+H_2&=C^2+17y/20,\\
+H_3&=-557C^3/361+153Cy/380 .
+\end{aligned}
 ```
 
 Substitution into the third cubic row gives $C(19y-120C^2)=0$ (the terms in $e$ cancel). Thus, returning to the original row origin,
 
 ```math
-19X_2=140C^2,\qquad
-19Y_2=S^2+120C^2,\qquad 19H_2=D^2+120C^2 .
+\begin{aligned}
+19X_2&=140C^2,\\
+19Y_2&=S^2+120C^2,\\
+19H_2&=D^2+120C^2 .
+\end{aligned}
 ```
 
 Here $X$ is odd because $0\in T$, hence $C$ is odd. Since $19\mid C$ and $\vert C\vert \le37$, $\vert C\vert =19$. Measured from $S/19$, the squared sums of $Y,H$ are therefore $2280,2299$. The two queen row energies are bounded by the corresponding label energies, by the parallelogram identity. Together with $J=Y$ and $R\subset H$ this bounds the squared sum of all $75$ rows about $S/19$ by $2(2280+2299)=9158$, below its minimum $35150$.
@@ -179,32 +204,43 @@ Indeed $`H_2+J_2`$ is the total queen coordinate energy, and adjoining the refle
 The following small linear algebra calculation isolates the possible row means. Put
 
 ```math
-f=19B-18D,\quad g=19B-18V,\quad l=19B+18D-36S.
+\begin{aligned}
+f&=19B-18D,\\
+g&=19B-18V,\\
+l&=19B+18D-36S.
+\end{aligned}
 ```
 
 The equations imply
 
-<a name="eq-middle-factors"></a>
+<a name="eq-middle-factors"></a>**(4.3)** *Vanishing products*
 
 ```math
-Ufgl=0,\qquad Ug\big((A-U)^2-(V-S)^2\big)=0.
-\tag{4.3}
+\begin{aligned}
+&Ufgl=0,\\
+&Ug\big((A-U)^2-(V-S)^2\big)=0.
+\end{aligned}
 ```
 
 For $g=0$ two further consequences are
 
 ```math
 \begin{aligned}
-0={}&U\big(1009D^2-2664DS+612DV+323H_2-380K_2\\
-&\qquad {}+2664SV+380U^2+40UV-1618V^2\big),\\
-0={}&Uf(D-V)\big(19A^2-2AU+U^2-19(V-S)^2\big).
+0={}&U\big(1009D^2-2664DS+612DV\\
+&\quad{}+323H_2-380K_2+2664SV\\
+&\quad{}+380U^2+40UV-1618V^2\big),\\
+0={}&Uf(D-V)\big(19A^2-2AU\\
+&\quad{}+U^2-19(V-S)^2\big).
 \end{aligned}
 ```
 
 For $l=0$ and $A=U+\epsilon(V-S)$, $\epsilon=\pm1$, one obtains
 
 ```math
-Uf(D-S)(D-\epsilon U-V)(D-2S+\epsilon U+V)=0.
+\begin{aligned}
+&Uf(D-S)(D-\epsilon U-V)\\
+&\quad{}\cdot(D-2S+\epsilon U+V)=0.
+\end{aligned}
 ```
 
 Here are reproducible row operations for these assertions and the two calculations below. We use three sets of interpolation rows.
@@ -212,7 +248,8 @@ Here are reproducible row operations for these assertions and the two calculatio
 ```math
 \begin{aligned}
 \mathcal Q&=\{XY_{21},XR_{20},TY_{20},F_{20}\},\\
-\mathcal C&=\{XR_{30},XR_{31},TY_{31},F_{31},TR_{30},TY_{30},XY_{31}\},\\
+\mathcal C&=\{XR_{30},XR_{31},TY_{31},F_{31},\\
+&\qquad TR_{30},TY_{30},XY_{31}\},\\
 \mathcal P&=\mathcal Q\cup\mathcal C\cup\{XR_{42},TR_{41},TY_{41}\}.
 \end{aligned}
 ```
@@ -239,28 +276,34 @@ Hence $B=18t$, $D=19t$ for some integer $t$. If $D=V$ then [(4.2)](#eq-middle-su
 Subtract $t$ from the rows and all labels, reusing the same symbols for the translated data. Now
 
 ```math
-B=D=0,\qquad S=-C,\qquad V=A-C-U=C-75t\ne0,
+\begin{aligned}
+&B=D=0,\qquad S=-C,\\
+&V=A-C-U=C-75t\ne0,
+\end{aligned}
 ```
 
 where the second expression for $V$ follows from row accounting. These are the aligned substitutions in the table, with independent first-order variables $A,C,U$. The two cubic consequences are
 
-<a name="eq-middle-cubics"></a>
+<a name="eq-middle-cubics"></a>**(4.4)** *Two cubic relations*
 
 ```math
 \begin{aligned}
 0&=U\big(20(A-C)^2+17H_2-20K_2\big),\\
-0&=V\big(-6184A^2+380AC-6850C^2+190H_2+190K_2+703R_2\big).
+0&=V\big(-6184A^2+380AC-6850C^2\\
+&\qquad{}+190H_2+190K_2+703R_2\big).
 \end{aligned}
-\tag{4.4}
 ```
 
 Cancel $U,V$ and solve with $\mathcal Q$. Writing $`h=H_2`$, we get
 
 ```math
 \begin{aligned}
-380X_2&=3600A^2+4000C^2-190h,& 380T_2&=3620A^2+3600C^2-190h,\\
-380Y_2&=3600A^2+3620C^2-190h,& 380R_2&=3240A^2+3600C^2-190h,\\
-380J_2&=380(A-C-2U)^2+323h,& 380K_2&=380(A-C)^2+323h .
+380X_2&=3600A^2+4000C^2-190h,\\
+380T_2&=3620A^2+3600C^2-190h,\\
+380Y_2&=3600A^2+3620C^2-190h,\\
+380R_2&=3240A^2+3600C^2-190h,\\
+380J_2&=380(A-C-2U)^2+323h,\\
+380K_2&=380(A-C)^2+323h .
 \end{aligned}
 ```
 
@@ -268,18 +311,22 @@ Finally substitute these expressions in
 
 ```math
 \begin{aligned}
-\mathcal P'=\{&XY_{31},TR_{30},XR_{30},XR_{31},TY_{31},F_{30},\\
-&XY_{41},XY_{43},TR_{40},XR_{41},TY_{40},F_{40},F_{42}\}.
+\mathcal P'=\{&XY_{31},TR_{30},XR_{30},\\
+&XR_{31},TY_{31},F_{30},\\
+&XY_{41},XY_{43},TR_{40},XR_{41},\\
+&TY_{40},F_{40},F_{42}\}.
 \end{aligned}
 ```
 
 The last test in the table multiplies the six cubic rows by $A,C,U$ and uses the seven quartic rows unchanged. It yields
 
-<a name="eq-middle-quartic"></a>
+<a name="eq-middle-quartic"></a>**(4.5)** *The quartic factorization*
 
 ```math
-\big(19h-120(A-C)^2\big)\big(19h-120(A+C)^2\big)=0 .
-\tag{4.5}
+\begin{aligned}
+&\big(19h-120(A-C)^2\big)\\
+&\quad{}\cdot\big(19h-120(A+C)^2\big)=0 .
+\end{aligned}
 ```
 
 Thus $A=19d\pm C$, $h=2280d^2$ for an integer $d\ne0$ by primality of $19$ and distinctness of $H$. These are moment constraints only.
@@ -288,18 +335,34 @@ Adding the vacancy and queen energies, using the two extra coordinates with thei
 
 ```math
 \begin{aligned}
-E&=X_2+T_2+Y_2+R_2+H_2+(J_2+K_2)/2\\
-&=37A^2+39C^2-342d^2+U^2+(C-75t)^2\\
-&=70300+75(a^2+t^2)+(p-a)^2+(q-a)^2.
+E&=X_2+T_2+Y_2+R_2+H_2\\
+&\quad{}+(J_2+K_2)/2\\
+&=37A^2+39C^2-342d^2\\
+&\quad{}+U^2+(C-75t)^2\\
+&=70300+75(a^2+t^2)\\
+&\quad{}+(p-a)^2+(q-a)^2.
 \end{aligned}
 ```
 
-Use $342d^2\le2A^2+2C^2$ and $39C^2+(C-75t)^2=15C^2+(5C-15t)^2+5400t^2$. Since $\vert a\vert \le18$, $\vert p-a\vert ,\vert q-a\vert \le55$, it follows that $35A^2+5325t^2\le100650$, so $\vert A\vert \le53$, $\vert t\vert \le4$ and $\vert d\vert \le4$. Simultaneous sign reversal lets us take $`d>0`$.
+Use $342d^2\le2A^2+2C^2$ and the identity
+
+```math
+\begin{aligned}
+&39C^2+(C-75t)^2\\
+&\quad=15C^2+(5C-15t)^2+5400t^2.
+\end{aligned}
+```
+
+Since $\vert a\vert \le18$, $\vert p-a\vert ,\vert q-a\vert \le55$, it follows that $35A^2+5325t^2\le100650$, so $\vert A\vert \le53$, $\vert t\vert \le4$ and $\vert d\vert \le4$. Simultaneous sign reversal lets us take $`d>0`$.
 
 For $1\le d\le4$, $-37\le C\le37$, $-4\le t\le4$ and both choices of $A$, put $U=A-2C+75t$. Let $s=77a+A+U=p+q$. Since $\vert s\vert \le74$, try only $\lfloor-(A+U)/77\rfloor$ and the next integer for $a$. Compute $E$ from its second expression and set
 
 ```math
-\Delta=2\big(E-70300-75(a^2+t^2)\big)-(s-2a)^2=(p-q)^2.
+\begin{aligned}
+\Delta&=2\big(E-70300-75(a^2+t^2)\big)\\
+&\quad{}-(s-2a)^2\\
+&=(p-q)^2.
+\end{aligned}
 ```
 
 Of the $10800$ tests, counting repeated choices, $18$ satisfy both $\vert s\vert \le74$ and $0\le\Delta\le(74-\vert s\vert )^2$. None has $\Delta$ in $`\{j^2:0\le j\le74\}`$. These are precisely the rejections of [`Rect39Check`](../lean/Queen75/Rect39Check.lean). The argument also allows the two extra occurrences to lie in one column. ∎
@@ -324,11 +387,10 @@ We use the local geometric arguments of Section [6](equal-counts.md#sec-four), s
 
 Apply the completion argument of Lemma [6.2](equal-counts.md#lem-complete4). The centre $`p_i`$ of the ten columns has parity $i$, and the centre $q$ of the ten rows is odd. Both applications use the unique ten-element residue class $Y^+$ of the same set $`Y_1`$, so $q=P(Y^+)/10$ in both. The mean of all nineteen rows need not equal $q$. In centred coordinates there are integers $`d_i,e`$ such that
 
-<a name="eq-middle-completion"></a>
+<a name="eq-middle-completion"></a>**(4.6)** *Completion of a translated list*
 
 ```math
 \{d_i\}\sqcup(X_i-p_i)=\{e\}\sqcup(Y_1-q)
-\tag{4.6}
 ```
 
 as symmetric multisets. In fact the major and completed minor parts on the two axes agree in the same or the opposite order. In the central case both minor parts are the common nine-label set and one adds a second zero to each. In all cases symmetry fixes the added row entry as $`e=-\sum_{y\in Y_1}(y-q)`$. This proves that all three completions agree even before the central case is excluded.
@@ -337,10 +399,10 @@ as symmetric multisets. In fact the major and completed minor parts on the two a
 
 For any integral change of origin, colour one has at most $33$ entries divisible by three among its two lists. To prove this, suppose it has at least $34$. No vacancy coordinate is zero modulo three, since fixing one would require at least $19-13=6$ nonzero labels on the opposite axis. The two colours together have at most $38+26=64$ zero entries. Indeed a queen with two such entries must have row zero modulo three, and the $37$ distinct occupied rows give at most $25$ such rows, plus one repetition.
 
-For colour zero let $`p_r,q_r`$ be the two label counts in residue $r$ and let $`c_u,r_v`$ count columns and rows in nonzero residues on one of its products. The four inequalities
+For colour zero let $`p_r,q_r`$ be the two label counts in residue $r$ and let $`c_u,r_v`$ count columns and rows in nonzero residues on one of its products. The four inequalities for $`u,v\in\{1,2\}`$
 
 ```math
-c_u+r_v\le p_{v-u}+q_{v+u}+2 \qquad (u,v\in\{1,2\})
+c_u+r_v\le p_{v-u}+q_{v+u}+2
 ```
 
 give $`38\le 2p_0-q_0+23`$ and $`38\le 2q_0-p_0+23`$. Since $`p_0+q_0\le30`$, we get $`p_0=q_0=15`$ and equality throughout. For $6\le x,y\le13$, $0\le j\le4$ and $x+y=17+j$, binomial expansion shows that
@@ -362,7 +424,10 @@ Z=\{\pm(2n+2j):0\le j\le9\}.
 For $`X_1\times Y_1`$ the column repetition may affect the occupancy argument. Instead use [(4.6)](#eq-middle-completion). Since $0\notin Z$, the central case is already excluded. The two completed squares satisfy the diameter and common-label tests of Lemma [6.3](equal-counts.md#lem-paired4). One can check the transfer on the full table of $86$ triples using the invariant $`\sum_{z\in Z}(z^2+\vert z\vert )`$. Keeping the values
 
 ```math
-4300,\ 5460,\ 6780,\ 8260,\ 9900,\ 11700,\ 13660,\ 15780
+\begin{aligned}
+&4300,\ 5460,\ 6780,\ 8260,\\
+&9900,\ 11700,\ 13660,\ 15780
+\end{aligned}
 ```
 
 leaves precisely the $16$ ordered regular triples with positive labels $4,8,12,16$ ([`Eq19Core`](../lean/Queen75/Eq19Core.lean)). The forcing argument for the other ten labels in each direction uses only the covered rectangles with their possible omissions. Thus for each $i$ the two lists of colour $i+1$ in the frame $`(p_i,q)`$ both contain
@@ -388,8 +453,10 @@ at least one survives the omission. After adding $t$, each pair has magnitude di
 Assign to each column and row occurrence the respective costs
 
 ```math
-P(x)=\min\{196,(x-p_0)^2,(x-p_1)^2\},\qquad
-Q(y)=\min\{196,(y-q)^2\}.
+\begin{aligned}
+P(x)&=\min\{196,(x-p_0)^2,(x-p_1)^2\},\\
+Q(y)&=\min\{196,(y-q)^2\}.
+\end{aligned}
 ```
 
 For a queen with translated labels $d,s$ in its own colour frame,
@@ -403,8 +470,11 @@ If either square reaches the cap it alone suffices. Otherwise the parallelogram 
 On the other hand the deficit from $196$ on distinct columns sums to at most
 
 ```math
-\max_{|t|\le3}\sum_{j=-16}^{16}
-\big(196-\min\{196,j^2,(j-t)^2\}\big)=4240 .
+\begin{aligned}
+&\max_{|t|\le3}\sum_{j=-16}^{16}
+\big(196-\min\{196,j^2,(j-t)^2\}\big)\\
+&\quad=4240.
+\end{aligned}
 ```
 
 The interval displayed contains the entire support. For rows the same sum at $t=0$ is $3654$. Allowing the maximum further deficit of $196$ for the extra occurrence on each axis gives a total cost at least $74\cdot196-4240-3654=6610$. This contradiction completes the proof. ∎

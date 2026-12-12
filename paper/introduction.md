@@ -13,9 +13,11 @@ The case $n=75$ illustrates how little a near cover reveals about the lower boun
 **Theorem 1.1.** We have $`\gamma(Q_{75})=39`$. More explicitly, let $`B=\{0,\dots,74\}^2`$. For every integer $k\ge0$ there exists a map $`i\mapsto (x_i,y_i)`$ from $`\{1,\dots,k\}`$ to $B$ satisfying
 
 ```math
-\forall (a,b)\in B\quad\exists i\quad
-\bigl(x_i=a\quad\text{or}\quad y_i=b\quad\text{or}\quad
-|x_i-a|=|y_i-b|\bigr)
+\begin{aligned}
+&\forall (a,b)\in B\quad\exists i\\
+&\quad\bigl(x_i=a\quad\text{or}\quad y_i=b\\
+&\qquad\text{or}\quad |x_i-a|=|y_i-b|\bigr)
+\end{aligned}
 ```
 
 if and only if $k\ge39$. If injectivity is required, the range is exactly $39\le k\le 5\,625$.
@@ -28,7 +30,7 @@ The bounds $`38\le\gamma(Q_{75})\le39`$ and the near cover come from Östergård
 
 In coordinates starting at zero, the placement of [[5, p. 12]](README.md#ref-5) in the paragraph on $`i(Q_{74})`$, translated by $(37,37)$, and one additional queen are
 
-<a name="eq-witness"></a>
+<a name="eq-witness"></a>**(1.1)** *A cover by 39 queens*
 
 ```math
 \begin{array}{rrrrr}
@@ -41,14 +43,15 @@ In coordinates starting at zero, the placement of [[5, p. 12]](README.md#ref-5) 
 (59,65)&(61,11)&(63,29)&(65,19)&(67,53)\\
 (69,47)&(71,73)&(73,35)&\mathbf{(37,0)}&
 \end{array}
-\tag{1.1}
 ```
 
 The first coordinate is the column. The first $38$ pairs occupy every odd column and row, and also column $54$ and row $58$. To check their diagonal coverage it suffices to consider $(2u,2v)$ with $0\le u,v\le37$. Write $d=v-u$ and $s=u+v$, so $d\equiv s\pmod{2}$ and $\vert d\vert \le\min(s,74-s)$. Direct subtraction and addition in [(1.1)](#eq-witness) show that the half-differences and half-sums of the first $38$ pairs contain, respectively,
 
 ```math
-[-27,27]_2\cup[-6,8]_2,\qquad
+\begin{gathered}
+[-27,27]_2\cup[-6,8]_2,\\
 [10,64]_2\cup[31,45]_2 .
+\end{gathered}
 ```
 
 If $s$ is even and absent then $\vert d\vert \le8$, so only $d=-8$ can be missing, at $s=8$ or $66$. If $s$ is odd and absent then $\vert d\vert \le29$, so only $d=\pm29$ can be missing, at $s=29$. In either case the stated extreme labels are indeed absent. The four candidate pairs $(u,v)$ are $(8,0),(37,29),(0,29),(29,0)$. Row $58$ accounts for the two with $v=29$. This leaves exactly $(16,0)$ and $(58,0)$ on the board.

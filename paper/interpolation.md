@@ -6,12 +6,13 @@
 
 The colour of $(x,y)$ is $x+y\bmod 2$. Its two diagonal labels are $d=y-x$ and $s=y+x$. For colour $c$, let $`D_c,S_c`$ list these labels over all queens of that colour, with multiplicity. A point of $`X_i\times Y_j`$ cannot be covered horizontally or vertically. Its attacker must have colour $i+j\bmod 2$. Consequently
 
-<a name="eq-vacancy"></a>
+<a name="eq-vacancy"></a>**(2.1)** *Coverage of vacant intersections*
 
 ```math
-(x,y)\in X_i\times Y_j
-\ \Longrightarrow\quad y-x\in D_{i+j}\quad\text{or}\quad y+x\in S_{i+j}.
-\tag{2.1}
+\begin{aligned}
+&(x,y)\in X_i\times Y_j\\
+&\quad\Longrightarrow\quad y-x\in D_{i+j}\quad\text{or}\quad y+x\in S_{i+j}.
+\end{aligned}
 ```
 
 This condition on the four rectangles is also sufficient for domination, since any square off their union lies in an occupied row or column.
@@ -23,8 +24,10 @@ More generally, a pair of lists $D,S$ *covers* a product $X\times Y$ if the anal
 **Lemma 2.1 (Perimeter bound).** If $X,Y$ are nonempty and $D,S$ cover $X\times Y$, then
 
 ```math
-|X|+|Y|\le |\mathrm{supp}\,D|+|\mathrm{supp}\,S|+2
-\le |D|+|S|+2 .
+\begin{aligned}
+|X|+|Y|&\le |\mathrm{supp}\,D|+|\mathrm{supp}\,S|+2\\
+&\le |D|+|S|+2 .
+\end{aligned}
 ```
 
 **Proof.** For both sizes at least two, the extreme rows and columns contain $2(\vert X\vert +\vert Y\vert -2)$ points of the product. A straight line of either diagonal direction intersects the boundary of the enclosing rectangle in at most two points. For a single row or column each label covers at most one point, giving the stronger bound with $1$ in place of $2$. ∎
@@ -34,29 +37,33 @@ More generally, a pair of lists $D,S$ *covers* a product $X\times Y$ if the anal
 The following form of the interpolation argument of [[3]](README.md#ref-3) will be useful even when the two directions supply different numbers of labels. Set
 
 ```math
-E_j(U)=[t^j]\prod_{u\in U}(1-ut),\qquad
-H_j(U)=[t^j]\prod_{u\in U}(1-ut)^{-1},\qquad
-C_{a,b}(k)=[t^k](1-t)^a(1+t)^b.
+\begin{aligned}
+E_j(U)&=[t^j]\prod_{u\in U}(1-ut),\\
+H_j(U)&=[t^j]\prod_{u\in U}(1-ut)^{-1},\\
+C_{a,b}(k)&=[t^k](1-t)^a(1+t)^b.
+\end{aligned}
 ```
 
 The sign in $`E_j`$ is included. A coefficient with a negative index is zero. For a list $U$ put $`p_j(U)=\sum_{u\in U}u^j`$. Logarithmic differentiation gives, for $j\ge1$,
 
 ```math
-j E_j=-\sum_{\ell=1}^j p_\ell E_{j-\ell},
-\qquad j H_j=\sum_{\ell=1}^j p_\ell H_{j-\ell}.
+\begin{aligned}
+j E_j&=-\sum_{\ell=1}^j p_\ell E_{j-\ell},\\
+j H_j&=\sum_{\ell=1}^j p_\ell H_{j-\ell}.
+\end{aligned}
 ```
 
 <a name="lem-interpolation"></a>
 
-**Lemma 2.2.** Suppose $D,S$ of lengths $a,b$ cover the nonempty product $X\times Y$. Let $i,j\ge0$, $k=\vert X\vert -1-i$, $r=a+b+i+j+2-\vert X\vert -\vert Y\vert$. For $r\ge0$,
+**Lemma 2.2.** Suppose $D,S$ of lengths $a,b$ cover the nonempty product $X\times Y$. Let $i,j\ge0$, $k=\vert X\vert -1-i$, $r=a+b+i+j+2-\vert X\vert -\vert Y\vert$. For $r\ge0$ sum over nonnegative integers $\alpha,\beta,u,v$ with $\alpha\le a$ and $\beta\le b$. Then
 
-<a name="eq-interpolation"></a>
+<a name="eq-interpolation"></a>**(2.2)** *The interpolation identity*
 
 ```math
-\sum_{\substack{\alpha+\beta+u+v=r\\0\le\alpha\le a,\ 0\le\beta\le b\\u,v\ge0}}
-E_\alpha(D)E_\beta(S) H_u(X)H_v(Y)
-C_{a-\alpha,b-\beta}(k+u)=0 .
-\tag{2.2}
+\begin{aligned}
+&\sum_{\alpha+\beta+u+v=r}\Bigl(E_\alpha(D)E_\beta(S)H_u(X)H_v(Y)\\
+&\qquad{}\cdot C_{a-\alpha,b-\beta}(k+u)\Bigr)=0 .
+\end{aligned}
 ```
 
 **Proof.** Write $`V_X(z)=\prod_{x\in X}(z-x)`$ and $`\mathcal{L}_X(f)=\sum_{x\in X}f(x)/V_X'(x)`$. The partial fraction decomposition of $`1/V_X(z)`$ at infinity gives $`\mathcal{L}_X(z^\ell)=H_{\ell+1-\vert X\vert }(X)`$ for $\ell\ge0$. Apply $`\mathcal{L}_X\mathcal{L}_Y`$ to
