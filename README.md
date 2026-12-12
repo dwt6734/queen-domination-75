@@ -1,5 +1,7 @@
 # The domination number of the 75 × 75 queen graph
 
+Junseo Lee · [Zenodo archive, v1.0](https://doi.org/10.5281/zenodo.25116371)
+
 [Read the paper](paper/README.md) · [PDF](Queen75.pdf) · [Lean theorem](lean/Queen75/Problem.lean) · [Verification](docs/verification.md) · [한국어](docs/README.ko.md)
 
 A queen covers its own square and every square in its row, column or either diagonal. What is the minimum number of queens needed to cover all 5,625 squares?
@@ -56,6 +58,13 @@ The first check uses Python 3.10 or later. The second also needs Lean 4.19.0 and
 
 ### Provenance
 
-[Jason Davies](https://hexagonmath.org/2612.00146v2) reported the values through order 74. The [paper](paper/README.md#references) gives the preceding results and methods used here.
+[Jason Davies](https://hexagonmath.org/2612.00146v2) reported the values through order 74. [Sławomir Dubiel](https://doi.org/10.5281/zenodo.25033183) also reported 39 for order 75 using reductions and a SAT computation. The Lean proof here does not rely on that computation. See the [references](paper/README.md#references) for the preceding results and methods.
 
 This repository accompanies a preprint. OpenAI's ChatGPT and Codex were used extensively in developing the mathematical arguments, writing the formal proofs, preparing the computational checks and drafting the exposition. Independent builds and mathematical comments are welcome.
+
+### Licenses
+
+- The [paper](Queen75.pdf), its [LaTeX and Markdown sources](paper/), the Markdown documentation and the original figures are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0.txt).
+- The Lean proofs and all other Lean and Python source files are licensed under the [MIT License](LICENSE-MIT.txt).
+
+Third-party material remains subject to its original terms.

@@ -1,5 +1,7 @@
 # The domination number of the 75 × 75 queen graph
 
+Junseo Lee · [Zenodo archive, v1.0](https://doi.org/10.5281/zenodo.25116371)
+
 [PDF, 42 pages](../Queen75.pdf) · [LaTeX](main.tex) · [Lean 4](../lean/Queen75/Problem.lean) · [Reproduction guide](../docs/verification.md)
 
 **Abstract.** We determine the domination number of the queen graph on the 75 × 75 board. If 38 queens covered the board, the intersections of their vacant rows and columns would have to be covered by diagonals alone. Splitting the vacant lines by parity gives four rectangles, with opposite rectangles sharing both lists of diagonal labels. Perimeter bounds and polynomial interpolation reduce their dimensions to nine possibilities up to transposition. In the last two cases, a second split modulo four forces the vacant coordinates on two axes to lie in signed arithmetic progressions with one deletion on each axis. Integer inequalities accounting for both deletions and repeated labels exclude the remaining configurations. Together with the construction of Östergård and Weakley this gives $\gamma(Q_{75})=39$. The proof, including the finite checks, is formalized in Lean 4.
@@ -74,6 +76,10 @@ Since diagonals preserve colour, $P_0$ vanishes on both $X_0\times Y_0$ and $X_1
 <a name="ref-5"></a>
 
 **[5]** P. R. J. Östergård and W. D. Weakley. [Values of domination numbers of the queen’s graph](https://doi.org/10.37236/1573). *Electronic Journal of Combinatorics* **8** (2001), R29.
+
+<a name="ref-6"></a>
+
+**[6]** S. Dubiel. [Reproducibility artifacts for the queen domination number of the 75 × 75 chessboard](https://doi.org/10.5281/zenodo.25033183). Zenodo, 2026.
 
 ### Scope and provenance
 

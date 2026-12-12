@@ -80,6 +80,8 @@ The counts refer to different tests and include no enumeration of placements of 
 
 The formal result is the board theorem. The exposition sometimes combines deductions or uses a stronger intermediate lemma in place of two special cases, as indicated in Section [5](twenty-by-nineteen.md#sec-third). The finite proof terms and data are part of the supplementary material. The result concerns ordinary domination. The construction uses two queens in the same column and gives no matching upper bound for independent domination.
 
+Dubiel [6](README.md#ref-6) also reports $\gamma(Q_{75})=39$ using reductions and a SAT computation. The Lean proof here does not rely on that computation.
+
 OpenAI's ChatGPT and Codex were used extensively in developing the mathematical arguments, writing the formal proofs, preparing the arithmetic checks and drafting the manuscript.
 
 [References](README.md#references) · [Detailed instructions for a local build](../docs/verification.md)

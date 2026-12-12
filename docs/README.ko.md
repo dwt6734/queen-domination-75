@@ -1,5 +1,7 @@
 # 75 × 75 퀸 그래프의 지배수
 
+Junseo Lee · [Zenodo 보관본 v1.0](https://doi.org/10.5281/zenodo.25116371)
+
 **체스판의 모든 칸을 덮으려면 퀸이 최소 39개 필요하다.**
 
 [영문 논문](../paper/README.md) · [PDF](../Queen75.pdf) · [핵심 정리](../lean/Queen75/Problem.lean) · [절별 증명 안내](proof-guide.md) · [검증 방법](verification.md) · [English](../README.md)
@@ -43,6 +45,13 @@ python3 verify.py formal
 
 ## 선행 연구와 AI 사용
 
-[Jason Davies의 연구](https://hexagonmath.org/2612.00146v2)는 크기 74까지의 결과를 정리하고, 당시 다음 미해결 크기로 75를 제시했다. 기존 배치와 증명 방법에 관한 출처는 [참고문헌](../paper/references.tex)에 정리했다.
+[Jason Davies의 연구](https://hexagonmath.org/2612.00146v2)는 크기 74까지의 결과를 정리하고, 당시 다음 미해결 크기로 75를 제시했다. [Sławomir Dubiel](https://doi.org/10.5281/zenodo.25033183)도 경우의 수를 줄인 뒤 SAT 계산으로 크기 75에서 지배수가 39라고 보고했다. 이 저장소의 Lean 증명은 그 계산에 의존하지 않는다. 기존 배치와 증명 방법에 관한 출처는 [참고문헌](../paper/README.md#references)에 정리했다.
 
 수학적 논증 개발, Lean 형식 증명 작성, 보조 계산 검증 및 논문 집필에 OpenAI의 ChatGPT와 Codex를 폭넓게 사용했다. 논문은 프리프린트이며 Lean이 검증하는 대상은 코드에 명시한 수학적 명제다.
+
+## 라이선스
+
+- [논문 PDF](../Queen75.pdf), [LaTeX 및 Markdown 원고](../paper/), Markdown 문서와 직접 제작한 그림에는 [크리에이티브 커먼즈 저작자표시 4.0 국제 라이선스(CC BY 4.0)](../LICENSE-CC-BY-4.0.txt)를 적용한다.
+- 형식 증명을 포함한 모든 Lean 및 Python 소스 파일에는 [MIT 라이선스](../LICENSE-MIT.txt)를 적용한다.
+
+제3자의 저작물에는 해당 저작물의 기존 이용 조건이 적용된다.

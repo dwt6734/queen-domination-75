@@ -63,6 +63,7 @@ Conclusion & \file{no38}, \file{exact39}, \file{Standard.every_38_misses}\\
 Use the Lean~4.19.0 toolchain specified in \file{lean-toolchain}.
 No additional Lean package is needed. From the \file{lean}
 directory of the distribution run
+\begingroup\small
 \begin{verbatim}
   LEAN_NUM_THREADS=2 lake build
   lake env lean Check.lean
@@ -72,6 +73,7 @@ directory of the distribution run
   lake env lean BoardCheck.lean
   lake env lean Distinct.lean
 \end{verbatim}
+\endgroup
 A lower thread count reduces peak memory use. The library build
 includes the integer data. Arithmetic certificates are verified by
 proof terms checked by the Lean kernel, including reductions of
@@ -96,11 +98,9 @@ the dependency closure of the indexed theorem. For example,
 lower bound.
 
 \subsection{Independent arithmetic checks}
-The supplementary programs under \file{tools/} permit smaller
-parts of the calculation to be reproduced without a Lean installation.
-They are arithmetic cross-checks. In particular the logical step
-from an arbitrary placement to the input of a finite test is part
-of the Lean proof. The programs do not establish that step on their own.
+The programs in \file{tools/} cross-check the arithmetic without Lean.
+The Lean proof establishes the reduction from an arbitrary placement
+to the input of each finite test.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -117,19 +117,23 @@ Program & Examples of checks\\
 \bottomrule
 \end{tabular}
 \end{center}
-The counts refer to different tests and include no enumeration of
-placements of $38$ queens. Some programs read the integer data from
-the source. Others regenerate finite sets directly. The run commands,
-dependencies and transcripts are included with the distribution.
+The counts refer to different tests. None enumerates placements of
+$38$ queens. Some programs read integer data from the source.
+Others regenerate finite sets directly. The Lean sources, verification
+scripts, build instructions and logs are available at\newline
+\url{https://github.com/dwt6734/queen-domination-75}.
 
 \subsection*{Scope and provenance}
-The formal result is the board theorem. The exposition sometimes
-combines deductions or uses a stronger intermediate lemma in place of
-two special cases, as indicated in Section~\ref{sec:third}. The
-finite proof terms and data are part of the supplementary material.
-The result concerns ordinary domination. The construction uses two
-queens in the same column and gives no matching upper bound for
-independent domination.
+The formal result concerns ordinary domination. Two queens in the
+construction share a column, so it gives no matching upper bound for
+independent domination. The exposition sometimes combines deductions
+or replaces two special cases with a stronger lemma
+(Section~\ref{sec:third}). The supplementary material includes the
+finite proof terms and data.
+
+Dubiel~\cite{Dubiel} also reports $\gamma(\Q)=39$ using reductions
+and a SAT computation. The Lean proof here does not rely on that
+computation.
 
 OpenAI's ChatGPT and Codex were used extensively in developing
 the mathematical arguments, writing the formal proofs, preparing
