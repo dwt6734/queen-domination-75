@@ -1,0 +1,58 @@
+\subsection{Common diagonal pairs}\label{sec:common4}
+
+First consider \eqref{eq:common4}, where the omissions $m,n$
+can be unrelated. Fix one of the four displayed pairs $P$. In the
+cover of $T\times R$ we may arrange that both lists equal
+$H_P=K\sqcup P$. Indeed transposition negates the differences
+alone, and negating both coordinates negates both lists. These
+operations allow all four choices of signs. The inequalities use
+magnitudes and permit the roles of the two axes to be exchanged.
+
+Put $\mathcal O=\{t\in\mathbb Z:t\text{ odd},\ |t|\le75-A\}$.
+Write $t\sim r$ if $r-t\in H_P$ or $r+t\in H_P$. This relation
+is invariant under $t\mapsto-t$, even when $P\ne-P$. Let $a,b$
+be the least and greatest magnitudes in $T$. Both are positive
+odd integers with $a+16\le b\le75-A$, since $T$ contains at least
+nine distinct magnitudes. Define
+\begin{align*}
+ R^*&=\{r\in\mathcal O:a\sim r,\ b\sim r\},\\
+ T^*&=\{t\in\mathcal O:a\le |t|\le b,\ 
+                  |\{r\in R^*:t\sim r\}|\ge18\}.
+\end{align*}
+The entire product is covered, so $R\subseteq R^*$ and then
+$T\subseteq T^*$. We discard $|R^*|<18$.
+
+For each remaining pair of extrema the check finds a certificate with
+two lists $T',R'$ containing $T^*,R^*$ respectively. The certificate
+checks \eqref{eq:charge} for the first colour whenever both label
+magnitudes lie in $\{|z|:z\in H_P\}$, and for the second colour on every
+opposite-parity pair of coordinates. Its integer $M$ satisfies
+$F(|z|)+J(|z|)\le M$ for all $z\in Z_A$. The strict inequality tested is
+\begin{align*}
+ 2U[H_P]+2F[Z_A]+18(h_T+h_R)
+ &>2F[I]+38C+2M\\
+ &\quad+\Delta_T[T']+\Delta_R[R'] .
+\end{align*}
+Since the deficits are nonnegative, this implies \eqref{eq:target}
+for the actual lists and every pair of omissions.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$P$ & Extrema cases & Certificates & Least surplus\\
+\midrule
+$\{18,-18\}$ & 294 & 60 & 179100\\
+$\{L,-L\}$ & 205 & 55 & 137748\\
+$\{18,L\}$ & 231 & 63 & 1273697\\
+$\{18,-L\}$ & 227 & 62 & 1273693\\
+\midrule
+Total & 957 & 240 & 137748\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts range over the seven even values $24\le A\le36$.
+A single certificate can contain the required lists for several
+pairs of extrema. The tests in \texttt{FourthLPCert} and
+\texttt{FourthLPSupport} are applied in \texttt{FourthLPApply}.
+The integer margins can also be recomputed directly from the 28
+data modules with \texttt{tools/fourth\_audit.py}.

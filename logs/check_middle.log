@@ -1,0 +1,11 @@
+Double    pairs, triples, witnesses, minimum surplus (80, 712, 221, 236416)
+Eq19      triples, retained triples, maximum and single-centre deficits (86, 16, 4240, 3654)
+Rect39    scalar trials, in bounds, squares (10800, 18, 0)
+Two factors              rows, rank, augmented rank (157, 151, 151)
+g = 0, weight 3          rows, rank, augmented rank (27, 27, 27)
+g = 0, weight 5          rows, rank, augmented rank (473, 405, 405)
+ell = 0, sign 1          rows, rank, augmented rank (347, 287, 287)
+ell = 0, sign -1         rows, rank, augmented rank (347, 287, 287)
+Aligned, weight 3        rows, rank, augmented rank (19, 19, 19)
+Aligned, weight 4        rows, rank, augmented rank (25, 25, 25)
+All checks passed.

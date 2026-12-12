@@ -1,0 +1,963 @@
+\section{Reduction to nine vacancy profiles}\label{sec:profiles}
+
+Suppose that 38 queens dominate the board. Put $x_i=|X_i|$,
+$y_j=|Y_j|$, $m=x_0+x_1$ and $n=y_0+y_1$. Unless indicated otherwise,
+parity subscripts refer to the original coordinates $0,\ldots,74$.
+We use $P(U)=\sum_{u\in U}u$ and $N(U)=\sum_{u\in U}u^2$ with
+multiplicity. Let $g_{ij}$ count queens of column parity $i$ and row
+parity $j$, and $g_c$ those of colour $c$. Subscripts on colours are
+read modulo two. With $b_0=38$, $b_1=37$, we have
+\begin{align}
+ m,n&\ge 37,\qquad m+n\le78, \label{eq:prof-whole}\\
+ x_i&\ge b_i-\sum_jg_{ij},\quad
+ y_j\ge b_j-\sum_i g_{ij},\notag\\
+ x_i+y_j&\le 2g_{i+j}+2\quad(x_i y_j>0).
+ \label{eq:prof-count}
+\end{align}
+The last bound follows from Lemma~\ref{lem:perimeter} applied to
+the two lists $D_{i+j},S_{i+j}$ on $X_i\times Y_j$.
+
+We recall two consequences of \eqref{eq:interpolation} from Section~\ref{sec:tools}. For $k$ queens covering
+a rectangle of side counts $a,b$ diagonally, equality $a+b=2k+2$
+requires both counts even. Indeed the top coefficient is
+$[t^{a-1}](1-t^2)^k=0$. Each label list is then repetition-free by
+the perimeter bound. Also, when $a,b\ge2$ and $a+b\ge 2k+1$,
+\begin{equation}\label{eq:prof-cov}
+ k\sum uv=\Big(\sum u\Big)\Big(\sum v\Big)
+\end{equation}
+for the supplying queens $(u,v)$. This is immediate for $k=1$.
+Otherwise in a tight rectangle remove one point from the longer
+axis, which has at least four points by tight parity. The resulting
+side sum is $2k+1$ and both counts are at least two. Take the even
+side first, say $a$. Centre the columns at their mean. In the order-one equation
+the row term vanishes by parity and the column term by centring.
+The label term gives $P(D)=P(S)$ since its coefficient is, up to sign,
+$\binom{k-1}{(a-2)/2}$. Thus the translated queen columns sum to zero.
+At order two use the test monomial $y$. Only the coefficient of
+$x^{a-1}$ in the degree $2k-2$ part of the product remains. The term
+using one label of each kind is even in $x$, and the other two
+coefficients are opposite, of magnitude
+$2\binom{k-2}{(a-2)/2}$. Hence $N(D)=N(S)$ in this frame, which gives
+\eqref{eq:prof-cov}.
+
+\subsection{The three fully occupied parity cases}
+
+Call a placement orthodox if a whole parity class is occupied on
+each axis. If $x_i=0$ and both $y_j$ are positive, summing the two
+bounds for $x_{1-i}$ in \eqref{eq:prof-count} gives
+$2m+n\le80$, impossible. The same argument interchanges the axes.
+
+\begin{lemma}\label{lem:profile-orthodox}
+No orthodox placement of 38 queens dominates the board.
+\end{lemma}
+
+\begin{proof}
+Use centred coordinates $-37,\ldots,37$ throughout this proof,
+including for parity names, and write $D'=x-y=-d$, $S'=x+y=s$
+for the two labels. The sum of the squares of all coordinates on one
+axis is $35150$, of which $16872$ comes from the even coordinates.
+For the labels of any list of queens,
+\[
+ N(D')+N(S')=2\sum(x^2+y^2).
+\]
+Define $E_i=\{4j:|j|\le i\}$ and
+$O_i=\{\pm(4j+2):0\le j<18-i\}$ for $0\le i\le18$.
+
+\smallskip\noindent\emph{Both odd classes occupied.}
+Each axis is a permutation of the odd coordinates. The two label
+sums vanish and their combined square sum is $73112$. For all even
+labels $u\equiv v\pmod4$ with $|u|+|v|\le72$, either $u\in D'$
+or $v\in S'$, by considering the cell with these labels.
+Neither list contains $E_{18}$, since its remaining entry would be
+zero and omission of $2$ forces $O_0$ into the other list, costing
+$67488+62160$. Thus both contain zero. At the first missing sign of
+$4(k+1)$ in $D'$, we get $E_k\subseteq D'$ and
+$E_{17-k}\subseteq S'$. Similarly there is a $j$ with
+$O_j\subseteq D'$, $O_{18-j}\subseteq S'$ by taking the first missing
+sign among $2,6,\ldots,70$ (take $j=0$ if none is missing).
+These forced lengths are odd, sum to 72, and are at most 38.
+After interchanging lists they are 37 and 35, whence $j=k$.
+The single spare entry is zero and the other three sum to zero.
+For $0\le k\le17$, substitution gives
+\[
+ 73112-N(E_k)-N(O_k)-N(E_{17-k})-N(O_{18-k})
+ \ \in\ \{3944,10280,16040\}
+\]
+whenever the result lies in $[0,3\cdot74^2]$. None equals
+$2(a^2+ab+b^2)$. Indeed a prime $p=5$ or $17$ dividing this form
+divides $a,b$ since $\mathbb F_p^\times$ has no element of order
+three. Each displayed candidate is divisible by one of those primes
+to exponent one.
+
+\smallskip\noindent\emph{Even columns and odd rows occupied.}
+Transposition covers the other orientation. Either a column $r$ is
+repeated, or we discard the unique queen $(r,t)$ in an odd column.
+Set $(\epsilon,u,T)=(0,1,r)$ or $(1,-1,t)$, respectively. For the
+retained queens the two label sums are $T,uT$, and the total square
+sum is $70300+2uT^2$. Put $z_i=(-1)^i(2i+1)$ for $i\ge0$. In
+each sign $\delta=\pm1$ we must have
+\[
+  \delta z_i\in D'\quad\text{or}\quad \delta z_j\in S'
+  \quad\text{or}\quad
+  (\epsilon=1\ \text{and}\ \delta(z_i+z_j)=2r)
+  \qquad (i+j\le36).
+\]
+These pairs represent cells in odd columns and even rows. Split each
+list by the two residues $\delta\bmod4$. Each queen supplies opposite
+residues. The four lengths in order $D'_+,S'_+,D'_-,S'_-$ are
+$p+1,q+1,q+1,p+1$, with $p+q=36-\epsilon$. Indeed, if one length
+vanishes, so does its equal partner. Each surviving list must then
+contain the first 37 terms of its sign except possibly one, costing at
+least $67525-75^2$ apiece. In a list of length $k+1$ the first $k$
+terms are forced, since missing index $i<k$ would require at least
+$37-i-\epsilon$ entries opposite it.
+
+Here are the complete small arithmetic tests for the four remaining
+entries $a,b,c,d'$ in the indicated order. Put
+$B=\sum_{i<p}z_i-\sum_{i<q}z_i$ and
+$E=2(\sum_{i<p}z_i^2+\sum_{i<q}z_i^2)$. Require
+\[
+ B+a+c=T,\qquad -B+b+d'=uT,\qquad
+ E+a^2+b^2+c^2+(d')^2=70300+2uT^2.
+\]
+For $\epsilon=0$, the two remaining pairs of indices are $(p,q)$ and
+$(q,p)$ in their respective signs. Up to exchanging directions this
+forces $(a,c)=(z_p,-z_q)$ or $(a,d')=(z_p,-z_p)$. For $\epsilon=1$
+each pair has two additional neighbours obtained by increasing one
+index by one. Their label sums are $74,-74$ in some order, whereas
+the original sum has smaller magnitude. If $|r|=37$ the two original
+pairs each require a label, and the two surviving neighbours force
+the same direction in both signs. Otherwise both neighbours must be
+met in each sign, forcing
+\[
+ (a,b,c,d')=(z_{p+i},z_{q+i},-z_{q+j},-z_{p+j}),\qquad i,j\in\{0,1\}.
+\]
+To reproduce the arithmetic, run $p=0,\ldots,36-\epsilon$.
+In the same-direction test set $T=B+z_p-z_q$,
+$M=uT+B$, $H=70300+2uT^2-E-z_p^2-z_q^2$.
+The value $2H-M^2$ is negative, exceeds $(146-|M|)^2$, or is one
+of $3268,15364,4132$, all nonsquares. It should equal $(b-d')^2$
+with $|b|,|d'|\le73$. In the opposite-direction test
+$E+2z_p^2+2(B+z_p)^2\ne70300$. For the four prescribed entries,
+substituting $T=B+a+c$ always fails the square sum.
+These are the one-parameter tables in \texttt{CrossArithmetic}.
+
+\smallskip\noindent\emph{Both even classes occupied.}
+There are at least 36 even--even queens. At equality the two other
+queens have opposite mixed types, leaving a $37$ by $37$ rectangle
+for 36 queens, contrary to tight parity. Choose 37 even--even queens
+as a core.
+
+First, even allowing the last queen's diagonals, the odd--odd cells
+cannot all be covered diagonally. In the cases needed here the last
+queen has at least one even coordinate, so labels $\pm74$ are absent
+and both lists contain zero by the corners. Take the largest $k,j$
+with $E_k\subseteq D'$, $E_j\subseteq S'$. The first missing signs
+force $O_k\subseteq S'$, $O_j\subseteq D'$ by testing opposite label
+residues with absolute values summing to at most 74. The two lengths
+$37\pm2(k-j)$ force $k=j$. Both lists therefore contain
+$E_k\cup O_k$ plus one entry fixed by their sums. The two axis lists
+also contain all even coordinates plus one entry each. Cancelling
+these spare entries by the parallelogram identity gives
+$N(E_k)+N(O_k)=33744$, which fails for $0\le k\le18$.
+
+If the last queen has just one odd coordinate, take this to be its
+column $r$. Repeat the argument for the core lists alone. Their
+entries have magnitude at most 72, so both contain zero by testing
+the two corners of each diagonal. The first missing signs
+$e=\pm4(k+1)$ and $f=\pm4(j+1)$ now force the opposite blocks with
+at most one exception, since the column $r$ may supply a cell.
+Thus $D'\sqcup\{2r-f\}$ and $S'\sqcup\{2r-e\}$ contain
+the same 37-entry reference as before. The core column sum is zero,
+so $P(D')+P(S')=0$. If both sums vanish, deleting the adjoined
+entries recovers the reference in both directions, giving the
+impossible diagonal cover. Otherwise $-e\in D'$ and $-f\in S'$,
+since two missing signs force the entire opposite reference.
+These must be the spare entries, so
+$P(D')+2r-f=-e$ and $P(S')+2r-e=-f$, forcing $r=0$.
+
+It remains to treat an odd--odd last queen. Reflect and transpose
+so its half-labels $(D'/2,S'/2)=(e,f)$ have $e>0$ odd, $f\ge0$
+even and $e+f\le37$. The core axes now permute all even coordinates.
+Write $U,T$ for its even and odd difference half-labels, $V,W$
+for its odd and even sum half-labels. Put $L=|U|-1$, $K=35-L$.
+The corresponding lengths are $L+1,K+1,K+1,L+1$, since the two
+half-labels of each queen have the same parity. The odd half-labels
+sum to an even integer in each direction, so $L$ is even.
+We have
+\begin{equation}\label{eq:profile-core}
+ P(U)+P(T)=P(V)+P(W)=0,\qquad
+ N(U)+N(T)+N(V)+N(W)=16872 .
+\end{equation}
+The pairs of lists to test are $(U,V)$ and
+$(T^+,W^+)=(T\sqcup\{e\},W\sqcup\{f\})$.
+In either pair, missing values $a,b$ of the prescribed parities with
+$|a|+|b|\le37$ must satisfy $|a-e|=|b-f|$. This is precisely the
+row or column exception at the last queen.
+
+Let $I_J=\{-J,-J+2,\ldots,J\}$ for $J\ge0$ and
+$I_J=\varnothing$ otherwise. Each list of reference radius
+$J=L$ or $K$ contains $I_{J-2}$, since a missing interior point
+would force $I_{39-J}$ into the opposite list with at most two
+exceptions, exceeding its capacity $37-J$. If $J\ge33$, the two
+such interiors cost at least $2\cdot10912-37^2>16872$ even after
+removing the extra label. Thus $4\le L\le32$. For a missing endpoint
+$\pm J$, the opposite list of radius $J'=35-J$ omits at least two
+values of $I_{J'+2}$ if unaugmented and at least one if augmented.
+All omissions belong to $\{\pm J',\pm(J'+2)\}$ and have the same
+distance from the opposite exceptional label. There are at most two.
+If its midpoint is positive, a pair of omissions has midpoint and
+distance $1,J'+1$ in some order. In particular, on a side whose own
+exceptional label is positive, both signs of its endpoint cannot be
+missing, since they would have different distances to that label
+and a common opposite omission. Thus when a side's exceptional
+label is positive, its augmented list contains all but at most one
+reference entry. Removing the extra occurrence leaves a core list
+differing in at most two entries, even with multiplicity. For an
+unaugmented list with this positivity property at most one entry changes.
+
+The excess over the four references is
+\[
+ G=16872-2N(I_L)-2N(I_K)=-148(2a^2-39a+133),\qquad a=L/2+1.
+\]
+It is nonzero. A single core list cannot account for $G$ by changing
+at most two entries at fixed sum. The change would be
+$2(g^2-h^2)$ for half-differences $0\le g,h\le36$.
+Squares in this interval are distinct modulo 74, by reduction
+modulo 37 and parity. This also explains why multiplicities matter.
+
+If $f>0$ and either $U$ or $V$ misses an endpoint, the two-hole
+rule forces omissions on both sides. It gives
+$P(U)=-2e$, $P(V)=-2f$ and $f=K+1$, since $f$ is even.
+The missing endpoint in $U$ is at distance one from $e$, so
+$e=L+1$ by the same rule. Write $H=\max(e,f)\ge19$, $h=37-H$.
+In the augmented pair the side with extra $H$ has radius $h-1$
+and core sum $2H$. It must omit an endpoint since $H$ is outside
+its reference. The replacement is at most 36, so the omission is
+$-(h-1)$, at distance 36. The opposite side of radius $H-1$ then
+has just one hole $h-36$ in $I_{H+1}$. Its sum $3h$ must equal
+$36-h$, whence $h=9$ and $H=28$. The proposed hole is $-27$.
+The replacement bound $-(h-1)+2H\le36$ fails.
+
+If $f>0$ and $U,V$ are complete, $T,W$ have zero sum. Each differs
+from its reference in at most two entries, so both energies must
+change. Each augmented list then misses an endpoint and its extra
+label lies in the reference. A single hole in the enlarged interval
+is the negative of the extra label by the sum, forcing that label
+to equal the radius. Two holes force the extra to be 1.
+Thus $f=L$ and the common distance is $2L$. Either $e=K$ and
+$2L=2K$, impossible, or $e=1$ and $2L=K+1$, giving $L=12$.
+Now $G=6216>4\cdot36^2$.
+
+Finally suppose $f=0$. Any omission at $\pm K$ in $V$ would give
+two holes on the $U$ side at distance $K$ from $e$, whereas the
+only possible distances are 1 and $L+1$. Thus $V=I_K$. The list
+$U$ is $I_L$ or replaces a single endpoint $m$ with $m+P(U)$,
+where $|m-e|=K+2$ and $P(U)\ne0$. In particular the proposed
+simultaneous replacement of both endpoints is excluded by the
+common opposite hole, independently of the value of $P(U)$.
+Equation \eqref{eq:profile-core} modulo eight gives
+$P(U)\equiv L\pmod4$ since $z^2\equiv2z\pmod8$ for even $z$.
+
+If $T^+$ contains $I_K$, then $W^+$ contains $I_L$ too. Otherwise
+the opposite hole in $T^+$ is a single $w=\pm(K+2)$, since two
+such holes would have midpoint zero. Hence $e-P(U)=-w$ and
+$|w-e|=L$, contradicting $P(U)\equiv L\pmod4$ as $e$ is odd.
+Now $N(W)=N(I_L)$. Either $G=0$ or the two replacements in
+$U,T$ have old entries $m,e$ at distance $K+2$.
+If instead $T^+$ misses $n=\pm K$, the holes in $W^+$ form
+a pair $\pm w$, since a single hole would be zero. Consequently
+$|n-e|=w\in\{L,L+2\}$ and
+$N(W)-N(I_L)=2((L+2)^2-w^2)$, by removing the holes from
+$I_{L+2}$ and restoring one zero. For $w=L$, $P(U)=0$ is impossible.
+Indeed the reverse test gives a single hole $-e$ at distance $L$
+(contrary to the congruence), or two holes at distance 1 or $K+1$
+(contrary to even $L$ and $4\mid L$ in the latter case, where
+$L=18$). When $P(U)\ne0$ we have
+\[
+ e\in\{37,|L-K-2|\}\cap\{35,|L-K|\},
+\]
+from $|m-e|=K+2$, $|n-e|=L$ and $L+K=35$. Hence $L=18$
+and then $G=8436>3\cdot36^2+2(20^2-18^2)$.
+For $w=L+2$ the energy of $W$ is unchanged. Either $T$ alone must
+supply $G$ at fixed sum, or
+$e\in\{37,|L-K-2|\}\cap\{37,|K-L-2|\}$.
+As $L-K$ is odd, this forces $e=37$, $m=L$, $n=K$. In the latter case $U,T$ each replace one entry.
+In both outstanding two-entry cases the new difference $p$ satisfies
+\[
+ p^2=2G+\Delta^2,\qquad
+ \Delta\in\{K+2,L-K\}.
+\]
+For $a=3,\ldots,17$ neither value is a square with $|p|\le72$,
+as checked by direct substitution in \texttt{AZero}. In this argument
+\texttt{AHoles} proves the common-omission rule, \texttt{AChanges}
+accounts for replacements with multiplicity, and \texttt{APos} and
+\texttt{AZero} treat the two cases for $f$. The board-level
+combination is in \texttt{FirstReduction}.
+\end{proof}
+
+\subsection{Reflection and the two extremal rectangles}
+
+\begin{lemma}\label{lem:profile-reflect}
+Suppose $U\times V$ is covered by two lists $D,S$ of length $k$.
+For each of the following triples $(k,|U|,|V|)$, translating $U$ to
+mean zero makes $U=-U$ and makes the two shifted label lists equal
+as multisets.
+\[
+ (k,k+2,k)\quad(k=8,10,18,38),\qquad (38,40,37),\qquad
+ (k,k+1,b)\quad(k=9,19,\ b=k,k+1).
+\]
+For the squares, centring both axes makes them equal and the common
+labels symmetric.
+\end{lemma}
+\begin{proof}
+For $a=|U|$, $b=|V|$, compare \eqref{eq:interpolation} on
+$(U,V,D,S)$ and $(-U,V,S,D)$ after centring $U$.
+At the first possibly unequal order $r$, put
+$M=E_r(-U)-E_r(U)$, $T=E_r(D)-E_r(S)$.
+The reciprocal series reverses the sign of the first differing
+coefficient. Thus $P_iM+Q_iT=0$ for $0\le i\le a+b+r-2-2k$, where
+\[
+ P_i=C_{k,k}(a-1-i+r),\qquad
+ Q_i=C_{k-r,k}(a-1-i)-C_{k,k-r}(a-1-i).
+\]
+Omit the second term for $r>k$. The rank test in
+\texttt{ReflectRank} runs over $1\le r<a$.
+When $r>k$ one has $P_2\ne0$. For $r\le k$ equal to one or even,
+$M=0$ and $Q_0\ne0$ (use $Q_2$ at $r=k$).
+Otherwise $P_0Q_2-P_2Q_0\ne0$. These integer checks use just
+$(k,a)=(8,10),(10,12),(18,20),(38,40),(9,10),(19,20)$.
+This proves equality by induction, since $a$ is even at the last
+order. At $r=a$ the axis coefficient is unchanged by reflection
+since $a$ is even, and the two label polynomials have degree at most
+$k<a$. Equality of lengths restores any zero entries in the lists.
+For integral $U$, twice the centre is integral, and the centre itself
+is integral for a one-parity axis.
+
+In a square apply the result on both axes. Tightness precludes
+repetitions by Lemma~\ref{lem:perimeter}. The common label set is
+symmetric of odd size $k$ and contains zero. If $A$ is the larger
+of the two positive axis maxima, pairing it with the opposite
+positive radii $y$ requires a label of magnitude $A-y$ or $A+y$.
+These pairs are disjoint, so the opposite maximum must also be $A$.
+The $(k-1)/2$ positive labels now recover the smaller radii on
+\emph{both} axes by $\ell\mapsto |A-\ell|$.
+\end{proof}
+
+\begin{lemma}\label{lem:profile-radii}
+There are exactly 88 pairs $(Z,K)$ consisting of a symmetric
+one-parity set $Z\subseteq[-37,37]\cap\mathbb Z$ of size 20 and
+a symmetric set $K$ of 19 even integers covering $Z\times Z$ in
+both directions with the same list.
+\end{lemma}
+\begin{proof}
+For $19\le A\le37$ take all nine-element subsets $B$ of the positive
+integers below $A$ congruent to $A$ modulo two. For $x>y$ in $B$,
+discard the subset if neither $|A-(x-y)|$ nor $|A-(x+y)|$
+belongs to $B$. For each surviving $B$ select exactly one of
+$A-y,A+y$ for each $y\in B$. Keep a selection precisely when it
+meets $\{x-y,x+y\}$ for all $x>y$ in $B$. The preceding proof
+establishes necessity, and adjoining both signs and the zero label
+gives sufficiency. The two stages in \texttt{RadiiBits} encode subsets
+and selections by bits. The theorem \texttt{Radii.classified} proves
+equivalence with the table, including the first discard test.
+\end{proof}
+
+We also need the symmetric rectangle of dimensions $(k+2)\times k$
+with even $k$ and a common symmetric set of $k$ labels. Let $A,B$
+be the respective maxima. If $A\le B$, the positive labels project
+to at most $k$ columns on the top edge, impossible. Write $g=A-B>0$.
+For positive labels $p$ the $k$ projections $\pm(p-A)$ on the right
+edge are exactly the rows, so $p\ge g$. Then the projections
+$\pm(p-B)$ exhaust the open top edge, with no collisions. In
+particular $p=B$ would project twice to zero. There is no room for
+$A+B$, which would project to the endpoints, so $g$ is forced at
+the corner. For $p>g$, the cell
+$(g-B,p-A)$ requires $p-2g$ or $p-2B$. The latter would make
+$2B-p>-g$ a label, hence positive, colliding with $p$ on the top
+edge. Thus $p-2g$ is a positive label. This proves the
+\texttt{WideSymm} formula
+\begin{equation}\label{eq:profile-wide}
+ p=g,3g,\ldots,(k-1)g,\quad
+ U=\{\pm A\}\cup\{\pm(p-B)\},\qquad V=\{\pm(p-A)\}.
+\end{equation}
+
+\subsection{Exclusion of the split into 18 and 20 queens}
+
+\begin{proposition}\label{prop:profile-balance}
+Both colours occur 19 times and $17\le x_i,y_j\le20$.
+\end{proposition}
+\begin{proof}
+All four classes are nonempty by Lemma~\ref{lem:profile-orthodox}.
+Summing \eqref{eq:prof-count} for one colour gives $74\le4g_c+4$,
+so $18\le g_c\le20$. Summing over the other axis gives
+$16\le x_i,y_j\le21$. If a colour occurs 18 times, at least one
+of its two rectangles has side sum at least 37. Thus its two
+parity groups cannot each have nine queens, for both coordinate
+sums would be odd in \eqref{eq:prof-cov}. For colour 1, the lower
+and upper bounds on $x_0+y_1$ and $x_1+y_0$ would require
+$g_{01},g_{10}\ge9$, a contradiction. For colour 0 they give
+$g_{00}\ge9$, $g_{11}\ge8$, forcing $(g_{00},g_{11})=(10,8)$.
+Then $x_1+y_1=38$, so both are even. After transposition the only
+possibility is
+\[
+ (x_1,y_1)=(20,18),\quad (g_{10},g_{01})=(9,11),\quad
+ 17\le x_0\le18,\quad 19\le y_0\le20 .
+\]
+Call colours 0 and 1 red and blue, respectively.
+
+Use Lemma~\ref{lem:profile-reflect} on $X_1\times Y_1$ and centre
+the columns. The two red label lists coincide in an 18-element set.
+Close $X_0$ under this same reflection. Zero is impossible there,
+as it would put $Y_0$ inside the 18 labels. The closure therefore
+has even size and by the perimeter bound has size 18.
+On the rectangle with even translated columns, separate the two
+residues on each axis modulo four. Both label residues occur, since
+some red queen has an odd translated column. If their sizes are
+$c,18-c$, the two opposite rectangles for each residue have side
+sums at most $2c+2$ and $2(18-c)+2$, respectively, whenever
+nonempty. Each axis has at least 18 elements and their sum is at
+least 37. If a residue part is empty the two surviving bounds with
+a shared full axis would give $2\cdot18+18\le40$, or a single
+rectangle would require $37\le2\cdot17+2$. Hence all parts are
+present and summing opposite bounds gives $c=9$.
+
+On the rectangle with odd translated columns choose nine or ten
+columns in one residue and ten rows in one residue. Negation
+exchanges the two column residues, so each has half the columns.
+The only possible difficulty is the $20$ by $18$ product with
+rows split $9+9$.
+In that event the same ten columns against each nine-row class
+give two reflections with the same column centre and the label
+classes interchanged. For the two classes $H_0,H_1$ and the
+column centre $c$ we get $H_0+2c=H_1$ and $H_1+2c=H_0$. This
+gives a period $4c$ of a finite nonempty set. Hence $c=0$, impossible
+for ten symmetric odd columns of one residue modulo four.
+Now reflect the selected rectangle after transposition. The reflection
+interchanges the two label classes, giving a common integral row
+centre of parity equal to the selected rows. The $18$ rows in
+$Y_1$ are closed under this reflection by tightness.
+This is the argument of \texttt{ExSplit} and \texttt{ExCentre}.
+
+The centred red labels are odd. Apply \eqref{eq:profile-wide} to
+$X_1\times Y_1$. Its spacing is odd and $17g<2A\le72$, so $g=1$
+or 3. The reflected closure of $Y_0$ cannot include zero, since
+then the 18 reflected columns from $X_0$ would equal the red label
+set. All ten red queens in that column parity would have columns
+in this set, by taking half-differences of two odd multiples of
+$g$ and using the column parity. This would account for at most
+$18+11$ of the 38 board columns of that parity. Hence this row
+closure has size 20 by parity and perimeter. Apply
+\eqref{eq:profile-wide} to the second product transposed, with
+maximum $F$ and the same spacing, the least positive label.
+
+For $g=3$ both red coordinates are divisible by three. No real vacancy
+can be a multiple of three, since then its opposite class must
+consist of multiples of three and fits at most 13 such coordinates
+of one parity. Split the blue rectangle $X_1\times Y_0$ into four
+products modulo three. Each part on each axis has size at least
+$19-13$. In the four perimeter inequalities each zero-residue
+label occurs twice and every other label once. Thus at least
+$2(20+19)-8-40=30$ blue labels are multiples of three.
+At least $75-25-38=12$ blue queens have column not divisible by
+three, allowing at most $40-12=28$ such labels.
+
+For $g=1$, write $B(A,F)$ for the integers $s$ satisfying
+\[
+ \begin{cases}
+ A-18\le |s|\le A & s\equiv A\pmod2,\\
+ F-17\le |s|\le F-1 & s\not\equiv A\pmod2 .
+ \end{cases}
+\]
+The two vacancy axes lie in $B(A,F)$ and $B(F,A)$, respectively.
+Indeed \eqref{eq:profile-wide} gives these bands, with $A,F\ge19$
+by the size-20 sets and $A\equiv F\pmod2$. We have $A\le36$.
+At most one reflected row was added, so the pairs $F,F-2$ and
+$-F,2-F$ each contain a real row and one extreme is real.
+Thus $2F-2\le74$.
+In the parity containing the 20 columns, the 37 board columns
+consist of at most 20 band columns, $A-19$ inner columns and nine
+blue columns, since red magnitudes are at most 17. The analogous
+row count has 38 board rows. Hence $A\ge27$, $F\ge28$.
+
+Let $p_{A,F}(s)$ equal zero in the band and $\min(s^2,400)$ outside.
+Write $C_R,C_B$ for sums over the two colours of
+$p_{A,F}(s)+p_{F,A}(t)$ at $(s,t)$, and $I=\mathbf1_{A=27}$.
+The capped square sum on 75 consecutive integers is at least 19340.
+Each band removes at most $38\cdot400$. At $A=27$ the column
+band contains $\pm9,\pm11,\pm13$. These six entries alone reduce
+its upper allowance by $2(319+279+231)=1658>1600$. All lines outside the
+bands are occupied. Thus
+\[
+ C_R+C_B\ge8280+1600I,\qquad C_R\le2\sum_{j=1}^9(2j-1)^2=1938 .
+\]
+Let $\mu(l)$ count intervals of radius 18 containing $l$, with
+centres $\pm(A-F),\pm(A+F-18)$ counted with multiplicity. On the
+four sign products of $X_1\times Y_0$ the possible labels in each
+direction lie in these intervals. Summing the perimeter bounds
+therefore requires $\sum\mu(l)\ge70$, counting distinct blue labels
+once per direction. Set
+\[
+ c(l)=l^2\mathbf1_{|l|\le18}+800I\mathbf1_{|l|=18+|A-F|},
+ \qquad e(l)=\max(0,800\mu(l)-c(l)).
+\]
+The pointwise estimate in \texttt{ExPoint} is
+\[
+ 2(p_{A,F}(s)+p_{F,A}(t))+e(t-s)+e(t+s)\le3200
+ \qquad(s\equiv t\pmod2).
+\]
+One direct finite verification loops over the indicated ranges of
+$A,F$ with matching parity, and $-74\le s,t\le74$ of matching
+parity, sufficient for actual queens since the centres lie within
+the board. The formal proof uses interval inequalities for all
+integers. The credit sum over distinct even labels in one direction
+is at most $2280+1600I$. Keeping just one occurrence per label in
+the nonnegative terms gives
+$2C_B+800\cdot70\le20\cdot3200+2(2280+1600I)$.
+Thus $C_R+C_B\le8218+1600I$, a contradiction.
+
+Both colours now have 19 queens. Each vacancy count is at most
+21, and equality would force a tight $21$ by $19$ rectangle since
+the other axis has at least 37 entries. This violates tight parity.
+The lower bound 17 follows at once.
+\end{proof}
+
+\begin{remark}
+This already restricts any attempt to modify the near cover in
+\eqref{eq:witness}. In the original coordinates at least 18 even
+columns and 18 even rows are occupied. Counting occurrences gives
+$2g_{00}+19\ge36$, so $g_{00}\ge9$ and $g_{11}\le10$. Of the first
+38 squares in \eqref{eq:witness}, 37 are odd in both coordinates.
+A dominating set of size 38 could therefore retain at most eleven
+of the squares. This necessary condition is
+\file{new_cells_at_least_27} in \file{Retention.lean}.
+\end{remark}
+
+\subsection{Reflected extensions and the fourth-order obstruction}
+
+Return to centred coordinates and take all parities in this frame
+unless otherwise specified. For each axis record the occurrences
+after the first on every occupied line, in a list $r$. If the vacant
+set $U$ on that axis is enlarged by reflection, append each new point
+to $r$ once. With $Q$ the list of queen coordinates on that axis,
+multiset addition gives
+\begin{equation}\label{eq:profile-book}
+ |r|=|U|-37,\quad P(Q)+P(U)=P(r),\quad
+ N(Q)+N(U)=35150+N(r).
+\end{equation}
+An adjoined point need not lie on the board. If $U$ is symmetric
+about $t$ and the corresponding reflection interchanges the labels,
+then $P(Q)=38t$ and $P(r)=(38+|U|)t$.
+We use two consequences.
+
+First, if $m\ge39$ and one row class has 20 elements, the column
+classes both have size at least 19. Reflecting the rows against
+each class gives the same integral centre $b$ and permits closing
+the entire row set. By perimeter this closure has at most 38
+members since $39+39$ would be tight with odd side counts.
+A symmetric 37-set would contain $b$ and hence put all $m$ columns
+into the 38 labels at that row. Thus it has size 38. For $n=37$
+the added row would be $76b$, whose preimage $-74b$ is on the
+board, so $b=0$, making the added point its own reflection.
+For $n=38$ the repeated row is $76b$, again forcing $b=0$.
+In particular for $(m,n)=(40,38)$ the rows and, after horizontal
+centring, the labels are symmetric. Indeed Lemma~\ref{lem:profile-reflect}
+on the whole product gives horizontal symmetry, possibly about a
+half-integer. Formula \eqref{eq:profile-wide} applies with $k=38$.
+The gap $g$ is a positive multiple of $1/2$ and $74g\le148$ by the
+label span. An integral gap would put all columns in one parity
+by \eqref{eq:profile-wide}, impossible. For $g=1/2$ each queen row
+has magnitude at most 18, and for $g=3/2$ each is divisible by three,
+by adding the two labels. In either case row 37 is vacant, forcing
+$B\ge37$ while $B<A\le37$.
+
+Second, suppose the rows split $19+19$ and one column class has
+size 20. Reflecting it against each row class gives the same integral
+centre $t$. Let $M$ be the size of the full column closure. It is
+at most 40, and the selected 20 columns are unchanged. For $M<40$
+equation \eqref{eq:profile-book} forces $t=0$. Indeed each of the
+$M-37$ entries of $r$ is in $[-37,37]$ or reflects into it.
+For $M=39$ with two added points and $|t|=1$ the sum $77t$
+is impossible by their common parity, and the other bounds follow
+by absolute values. For odd $M$ column zero forces the common label
+list to be exactly the 38 vacant rows. The extreme rows $\pm37$
+must be vacant since a queen row is a midpoint of two such labels.
+For each selected column $x$, necessarily nonzero, the extreme
+rows give $\operatorname{sgn}(x)37-x$ as a vacant row.
+If 37 is absent from the closure this injects 20 columns into one
+class of 19 rows. If 37 is present, applying the cover at that
+column to the new rows forces $-x$ to be vacant for $|x|<37$,
+and $\pm37$ already are. This gives the same contradiction.
+For $M=38$ the correction is zero, so the single entry of $r$ is
+a true repeat. This leaves $m=38$ and the repeated column is zero.
+
+\begin{lemma}\label{lem:profile-quartic}
+The case $M=40$ in the second construction is impossible, including
+a grid of 40 original vacant columns.
+\end{lemma}
+\begin{proof}
+Write $U_i,V_j$ for the column and row classes after translating
+columns by $-t$, retaining parity indices from before translation.
+Let $L_{i+j}$ be the common list covering $U_i\times V_j$.
+Both column sizes are 20 by perimeter on the parity rectangles
+and tight parity. Put
+\[
+ (a,b,c,d)=(P(V_0),P(V_1),P(L_0),P(L_1)),\quad
+ z=a-b,\quad w=c-d,\quad q=19N(V_0)-a^2 .
+\]
+The first-order identity on the tight full rectangle gives
+$a+b=c+d=v$, say. The repeated row is $2v$, so $|v|\le18$, and
+$v$ is odd from the row split. The three entries of $r$ have
+sum $78t$. By the board bounds on each entry or its preimage,
+$|t|\le1$ and $0\le R=N(r)-78t^2\le4300$.
+For instance at $t=1$ they lie in $[0,39]$ and their squares
+sum to at most $39\cdot78$.
+
+For each small rectangle, \eqref{eq:interpolation} at order two
+gives
+\begin{equation}\label{eq:prof-local}
+ 19N(U_i)=19N(V_j)-P(V_j)^2+20(P(L_{i+j})-P(V_j))^2 .
+\end{equation}
+Thus $19N(V_1)-b^2=q$, giving $19\mid zv$ and $19\mid z$.
+The same identity modulo 19 gives $19\mid cd$. Write
+$X=\sum N(U_i)$, $Y=\sum N(V_j)$, $L=\sum N(L_i)$.
+Summing and using the full order-two identity and
+\eqref{eq:profile-book} gives
+\begin{align*}
+ 19X&=2q+10(w^2+z^2),&38Y&=4q+v^2+z^2,\\
+ 20L&=703X-740Y+20v^2,& X+Y+L&=70300+R+4v^2 .
+\end{align*}
+Elimination yields
+\begin{equation}\label{eq:profile-aggregate}
+ 6q+7230w^2+6870z^2=380(70300+R)+1500v^2 .
+\end{equation}
+Since $0\le q\le19^2\cdot37^2<500000$, these identities give
+$5\mid q$, $|z|\in\{19,57\}$, $|w|\le73$,
+$v\equiv\pm w\pmod{38}$ and $4q+w^2\equiv0\pmod{19}$.
+
+The fourth-order relation is
+\begin{equation}\label{eq:profile-quartic}
+ 14300h^2=3(-q+30w^2+90z^2)(331q-55530w^2+15810z^2),
+\end{equation}
+where $h=19(N(L_0)-N(L_1))-vw$.
+We specify the elimination for reproducibility. Rescale by
+$x\mapsto38x$, $y\mapsto38y-v$, $\ell\mapsto38\ell-v$.
+The column square sums are $76q+380(w\mp z)^2$ and both row square
+sums are $76q+19z^2$. The label square sums $u,p$ satisfy
+$5(u+p)=-1406q+133570w^2+126540z^2$ and $u-p=76h$.
+In \eqref{eq:interpolation} use the pairs
+$(r,|U|-1-i)=(3,18),(4,16),(4,18)$ on each small product
+and $(4,36),(4,38)$ on the full product.
+Substitute the displayed moments, zero odd column moments and
+the scaled first moments $\pm19z,\pm19w$ for rows and labels.
+These 14 equations are linear in the remaining third and fourth
+power sums. Eliminating them gives \eqref{eq:profile-quartic}.
+The coefficient expansion is checked in \texttt{HighMoments},
+the polynomial cancellation in \texttt{Eliminate}, and its application
+to extended products in \texttt{AbstractQuartic}.
+
+For completeness, \texttt{QuarticEnd} first bounds the left side of
+\eqref{eq:profile-aggregate} between $380\cdot70300$ and
+$380\cdot76300$. With $w$ odd and $19\nmid w$, the pairs
+$(|z|,|w|)$ are confined to
+\[
+ (19,55),(19,59),\qquad (57,j)\quad
+ (j=15,17,21,23,25,27,29).
+\]
+Modulo 11 and 13 at least one of the two factors in
+\eqref{eq:profile-quartic} must vanish. Together with the congruences
+modulo 5 and 19 this gives at most four classes of $q$ modulo 13585.
+For each, test its least nonnegative representative plus $13585i$,
+$0\le i\le36$, against the preceding bounds and require the right
+side divided by 14300 to be a nonnegative integer and a square
+modulo $81,143,31$. The only possible triples $(|w|,q,|v|)$ are
+$(23,145080,15),(25,153720,13),(27,163080,11)$, all at $|z|=57$.
+Equation \eqref{eq:profile-aggregate} gives $R=-94,2090,4406$,
+respectively. In the middle case subtract $26t$ from each entry of
+$r$. The resulting zero-sum triple has square sum
+$2090-1950t^2\equiv15\pmod{25}$, impossible by the same argument
+modulo 5 as in Lemma~\ref{lem:profile-orthodox}.
+\end{proof}
+
+\subsection{Deleting one row from a square}
+
+The next argument is used twice. Suppose $Z$ is a symmetric set of
+20 even columns of magnitude at most 36, $R$ has 19 rows of one
+parity and a common set $H$ of 19 labels covers $Z\times R$.
+Both column residues modulo four have positive even sizes, by the
+diameter and symmetry. Against a fixed row residue the two column
+residues use complementary parts of $H$. Adding their perimeter
+bounds gives at most eleven rows in that residue, and equality would
+require tightness on two odd-sided rectangles. Thus the rows split
+$10+9$. Choose the column residue served on the ten rows by at most
+nine labels. Its size is at most ten. The other column residue,
+served on the nine rows by the same labels, has size at most eleven,
+hence at most ten. Both sizes are ten and this part of $H$ has
+size nine.
+
+Apply Lemma~\ref{lem:profile-reflect} on the ten-row square.
+After subtracting its row centre $q$, the nine labels are symmetric.
+The other nine rows can now be closed under reflection using those
+same labels. The closure has size at most ten and excludes zero,
+since that would require ten labels. Thus it too gives a square.
+After translating all rows and labels by $-q$ we obtain
+$R=Z\setminus\{h\}$, with $q$ of the original row parity.
+
+There is no presumption that the translated $H$ is symmetric.
+Put $B=H\cap(-H)$. First $0\in H$, since otherwise $H=2R$
+by the cells $(r,r)$. All labels would then be divisible by four,
+whereas a row and column of different residues would require a
+label congruent to two. For $x,y\in Z\setminus\{\pm h\}$, the four tests at
+$(x,\pm y),(y,\pm x)$ force one of $y-x,y+x$ into $B$.
+Thus $|B|\ge17$. If $B$ covers the square then $B=H$.
+Otherwise take a failure at $(h,x)$, necessarily $x\ne\pm h$.
+The tests at $(h,\pm x),(x,-h)$ force $x-h,-x-h\in H\setminus B$.
+This exhausts the two remaining spaces, so every failure involves
+the same pair of radii. Adjoining either label and its negative to
+$B$ gives a full square cover.
+
+Consequently Lemma~\ref{lem:profile-radii} supplies a finite list of
+triples $(Z,h,H)$. For each even $Z$ take each symmetric solution
+and all choices $h\in Z$. For an ordered pair of solutions
+$K,K'$ on that $Z$, take $u\in K\setminus K'$ and
+$v\in K'\setminus K$ with $u<v$, and include
+\[
+ h=-(u+v)/2,\qquad H=(K\setminus\{-u\})\cup\{v\}.
+\]
+This list of 528 entries may overcount. Its completeness follows
+from the two completions just proved (\texttt{FortySym},
+\texttt{FortyH}, \texttt{LiftRectangle}).
+
+\begin{lemma}\label{lem:profile-mixed}
+A split $19+19$ on one axis precludes a class of size 20 on the
+other.
+\end{lemma}
+\begin{proof}
+By the reflection and fourth-order arguments we need only treat
+38 actual columns symmetric about zero and the repeat at zero.
+The two colours each have zero column sum and thus even numbers
+of queens in odd columns. If these even numbers are $a,b$ for
+colours 0 and 1, the number in odd rows is $a+19-b$, either 19
+or 20. Thus $a=b$. Since the repeated column is even, $a+b$ is
+18 or 20, so $a=b=10$. Thus the even vacant
+columns $Z$ have size 20, the odd ones $W$ size 18. Apply the
+deletion argument separately to the two row classes. Denote their
+centres by $q,p$, the deleted rows by $h,k$ and the shifted label
+sets by $H,J$. Write $d=p-q$, so $d$ is odd and $|d|\le73$
+since each centre lies in $[-37,37]$.
+
+For the repeated row $r$ put $s=p+q$. Summing the row and label
+sums gives $r$. Expanding their squares in
+\eqref{eq:profile-book} and discarding $r^2-sr+19s^2\ge0$ yields
+\begin{align*}
+70300\le{}&3N(Z)+N(W)+N(H)+N(J)-h^2-k^2\\
+          &+19d^2+d\big((P(J)-k)-(P(H)-h)\big).
+\end{align*}
+For each positive radius $w$ of $W$ the two cross products require
+\[
+ \{z+d\pm w\}\cap H\ne\varnothing\quad(z\in Z\setminus\{k\}),
+ \qquad
+ \{z-d\pm w\}\cap J\ne\varnothing\quad(z\in Z\setminus\{h\}).
+\]
+For each pair of triples sharing $Z$ and each odd $d$ in the
+range, retain the passing odd $w$ from 1 to 37. Reject fewer than
+nine radii, or any two surviving rows more than 74 apart.
+Twice the sum of the nine largest remaining squares bounds $N(W)$.
+Every remaining choice fails the displayed inequality.
+The check in \texttt{LiftTest} groups equal label sets, first
+permitting one unspecified failure in each test and replacing
+$-h^2-k^2+d(h-k)$ by $d^2$. Only failures of this weaker exclusion
+require the specified deletions. The implications for the actual
+radii and energy are proved in \texttt{LiftMasks} and
+\texttt{LiftMass}, and \texttt{LiftBoth} checks all grouped pairs.
+\end{proof}
+
+\subsection{The two cases with three repetitions}
+
+We state one exclusion for abstract sets, since it will also apply
+to a product enlarged by a reflected column.
+
+\begin{lemma}\label{lem:profile-forty}
+Let $Z,W,R,T$ be sets in $[-37,37]$ of respective sizes
+$20,20,19,18$ and parities even, odd, odd, even, with $Z,W$
+symmetric. Let $H,J$ be sets of 19 odd and 19 even labels,
+respectively, in $[-75,75]$. Suppose $H$ covers $Z\times R$ and
+$W\times T$, and $J$ covers $W\times R$ and $Z\times T$, each
+using the same set in both directions. Then one cannot have both
+\[
+ P(R)+P(T)+P(H)+P(J)=0,\qquad
+ \sum_{U\in(Z,W,R,T,H,J)}N(U)\ge70300 .
+\]
+\end{lemma}
+\begin{proof}
+Translate $R,T,H,J$ by $-q$ using the deletion argument on
+$Z\times R$, and keep their names for the translated sets.
+Now $q$ is odd, $R=Z\setminus\{h\}$ and $(Z,h,H)$ is on the
+528-entry list. The square-sum lower bound increases by $75q^2$.
+Put $u=P(J)+h$ and $s=P(H)$, $t=P(T)$. The local equation
+\eqref{eq:prof-local} on $W\times R$ and the sum condition give
+\[
+ 19N(W)=19N(Z)+20(u^2-h^2),\qquad 75q=2h-s-u-t .
+\]
+The order-two equation on the entire $40$ by $37$ product
+eliminates $N(J)$ from the lower bound. In the normalization
+of \texttt{FortyMoment} and \texttt{FortyK}, the result is
+\begin{align*}
+ 20(70300+75q^2)\le{}&
+ 3N(Z)+723N(W)+720h^2-720N(T)\\
+ &-740(s+u-t)^2+20(s+u-h)^2 .
+\end{align*}
+
+For reproducibility, take the largest magnitude $m_*$ on $W,T$,
+an odd integer from 19 to 73. If a row $v=\pm m_*$ attains it,
+the ten positive column radii must come from $|v-\ell|$ for
+$\ell\in H$. Otherwise a column of magnitude $m_*$ must cover
+all 18 rows strictly inside this radius. Zero cannot serve, and
+each nonzero $\ell\in H$ gives only the row
+$\ell-\operatorname{sgn}(\ell)m_*$. Since $0\in H$, all 18 such
+rows are necessary. In both alternatives retain ten odd radii at
+most $\min(37,m_*)$ consistent with the required rows. Take every
+odd row of magnitude at most 73 covered at all ten radii by $H$.
+The limits follow from $|q|\le36$ since 19 shifted rows occupy
+both signs of $Z$ apart from one deletion. This proves coverage
+of the options tested by \texttt{FortyExtreme}.
+
+Test both integral square roots for $u$ in the first identity, all
+18-subsets of the allowed rows, the congruence
+$2h-s-u-t\equiv75\pmod{150}$, and the preceding inequality.
+The bounded routines in \texttt{FortyFinalDefs} return no certificate
+on an unhandled size. The remaining patterns belong to the 30-entry
+table in \texttt{FortyPatterns}. Each cell $(x,y)$ of either product
+served by $J$ requires one of $y-x,y+x$. A collection of disjoint
+such pairs requires as many distinct labels. A label is forced if
+forbidding it and deleting it from the pairs would exceed the
+remaining budget. In 28 patterns the matching certificates exceed
+19, and in two they force 19 labels with sum different from $u-h$.
+The checks of the pairs in \texttt{FortyMatching} are separate from
+the covering of all arithmetic alternatives by the four
+\texttt{FortyPass} modules.
+\end{proof}
+
+\paragraph{Forty columns and 37 rows.}
+By the row extension argument this has split $(20+20)\times(19+18)$.
+Let $a,b$ be the column centres supplied by the 19 rows $R$ and
+let $T$ denote the other 18 rows. The full reflection is about
+$(a+b)/2$. If $a+b$ is even, it preserves each column class, so
+$a=b$. If it is odd, it exchanges them. The two separately centred
+column classes then coincide. To see that the shifted labels
+also coincide, denote the difference and sum lists for the two
+products with $R$ by $D_i,S_i$. The full reflection gives
+$S_{1-i}=D_i+(a+b)$ since the two original label parities differ.
+Together with $S_0=D_0+2a$ and $S_1=D_1+2b$ this gives a common
+shifted set $H$. For the products with $T$ the shifts are
+interchanged. The union of the two resulting column sets has size
+at least 21, since each has size 20 and their means are $a-b,b-a$.
+Thus $H$ serves both the common 20 columns against $R$ and at least
+21 columns against $T$, and \eqref{eq:profile-book} gives
+$P(R)+P(T)+2P(H)=0$.
+
+Reflect the 18 rows against 21 columns. For this particular dimension
+the proof of Lemma~\ref{lem:profile-reflect} works with $a=18$,
+$k=19$, $1\le r\le19$ in its rank test. Use $Q_0$ at order one,
+even orders and order 19, except $Q_2$ at order four. Use the
+two-row determinant at all remaining orders (\texttt{FortyShort}).
+Thus $T,H$ are symmetric about a common centre $c$, integral since
+$|H|=19$. Now $P(R)=-56c$. Reflecting $R$ can add at most one
+row by perimeter. If a new row $2c-y$ is added, then
+$-56c+2c-y=20c$, so $y=-74c$, forcing $c=0$ and $y=0$,
+which was already present. Without a new row we have $19c=-56c$,
+so again $c=0$. Now $0\in R$ puts all 20 columns in the symmetric
+set $H$, impossible.
+
+We therefore have $a=b$. The three repeated column occurrences
+sum to $78a$, so $|a|\le1$. The queen column sum $38a$ is even.
+Since the total coordinate sum has parity $g_1\bmod2$, and the
+rows have no repeats, the 19 vacant rows are odd. Centre the columns
+at $a$ and order them by their new parity. The two lists have
+no internal repetitions by perimeter on the $20$ by $19$
+rectangles, since each is common to both directions after shifting. Equation \eqref{eq:profile-book} gives the sum condition
+of Lemma~\ref{lem:profile-forty}. The square sums of the common
+label sets equal the total queen coordinate energy by the
+parallelogram identity. The full translated board axes cost at
+least $70300$, and the repeated entries add nonnegative squares.
+This contradicts that lemma.
+
+\paragraph{Thirty-nine columns and 38 rows.}
+The only split by Lemma~\ref{lem:profile-mixed} is
+$(20+19)\times(20+18)$. The row extension argument puts the repeated
+row at zero. Centre the 20 columns and use the sign convention
+$x-y,x+y$ in this paragraph. The two classes of size 20 become
+a common set $Z$ by Lemma~\ref{lem:profile-reflect}. Denote the
+other 19 columns by $T$ and the other 18 rows by $R$. The latter
+are symmetric. A symmetric label set $K$ serves $Z\times Z$ and
+$T\times R$, and a second set $H$ serves $T\times Z$ and
+$Z\times R$. Both have 19 distinct entries. The energy bound is
+\[
+ 2N(Z)+N(T)+N(R)+N(K)+N(H)\ge70300 .
+\]
+Indeed the two label sets again count the queen coordinate energy
+and the two repeated column occurrences contribute nonnegative
+squares after translation.
+
+For each of the 88 choices of $(Z,K)$ put $M=\max_{t\in T}|t|$.
+We have $18\le M\le55$ by parity spacing and diameter, since
+$\max Z\ge19$. If any row magnitude exceeded $M$, the nine positive
+label magnitudes in $K$ would have to serve at least ten distinct
+column magnitudes, each label serving at most one. Thus the nine
+positive row radii occur in the ten-entry list
+$(|M-k|)_{k\in K,\ k\ge0}$. Delete one occurrence in every possible
+way, retaining nine distinct positive radii at most $\min(M,37)$.
+The candidates for $T$ now have parity opposite $Z$, magnitude at
+most $\min(M,74-\max Z)$ and must meet every row of $R$ using $K$.
+
+The certificate check in \texttt{NineteenFilter} rejects insufficient
+column magnitudes and tests disjoint pairs of required magnitudes for
+$H$. Ten pairs with disjoint nonzero magnitudes require twenty
+distinct signed labels, using both signs of $Z$. The remaining
+possibilities are contained in a list of 72 entries, before the
+diameter restriction. On each entry the proof trees of
+\texttt{NineteenHProof} test disjoint pairs and forced choices as
+above, or check both branches of an uncovered pair $\{z-r,z+r\}$.
+With 18 labels selected, the $19$ by $20$ product cannot yet be
+covered by perimeter. For each possible column inspect its first
+uncovered cell, if any. The union of these two-element requirements
+contains the last label of any actual solution. For each completion
+keep the columns covered at every $z\in Z$. If at least 19 remain,
+bound $N(T)$ by the 19 largest squares among them. Equivalently for
+any threshold $c$ use
+\[
+ N(T)\le 19c^2+\sum_{\text{remaining }t}\max(0,t^2-c^2)
+\]
+with $c$ the nineteenth largest magnitude. All terminal cases fail
+the count or energy test, as checked in \texttt{NineteenCheck},
+\texttt{NineteenTails} and \texttt{NineteenEnd}.
+
+\begin{proposition}\label{prop:profile-nine}
+Up to transposition and writing the larger parity count first on
+each axis, the vacancy profile must be one of the following nine.
+\[
+\begin{array}{ccl}
+\toprule
+ m+n & (m,n)&\text{Column and row profiles}\\
+\midrule
+76 &(39,37)&((20,19),(19,18))\\
+   &(38,38)&((20,18),(20,18)),\quad ((19,19),(19,19))\\
+75 &(38,37)&((20,18),(20,17)),\quad ((20,18),(19,18)),\\
+   &&((19,19),(19,18))\\
+74 &(37,37)&((20,17),(20,17)),\quad ((20,17),(19,18)),\\
+   &&((19,18),(19,18))\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+A total of 78 requires even side counts, so only $(40,38)$
+could occur by Proposition~\ref{prop:profile-balance}. We have
+excluded this and both possibilities at 77. At 76, a $39$ by
+$37$ product cannot have 20 rows of one parity by the row extension
+argument. At 76 and 75, Lemma~\ref{lem:profile-mixed} excludes
+$19+19$ opposite a class of 20. The entries now follow by listing
+the splits with both parts between 17 and 20. In particular the
+total number of repetitions, $m+n-74$, is at most two.
+This is the implication formalized in \texttt{nine\_cases}.
+\end{proof}

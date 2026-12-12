@@ -1,0 +1,128 @@
+\section{Integer inequalities for the last two profiles}\label{sec:dual}
+We now exclude the configurations of Sections~\ref{sec:four}
+and~\ref{sec:unequal}. The argument uses a single inequality for
+the four rectangles. Linear programming can be used to find its
+coefficients. For the proof it suffices to supply integer values
+that satisfy the stated inequalities and to show that the
+certificates cover all configurations.
+
+\subsection{The four rectangles}
+Recall the sets and the two diagonal lists in translated coordinates,
+\[
+\begin{aligned}
+ Z_A&=\pm[A-18,A]_2,& K&=[-16,16]_2,\\
+ X&=Z_A\setminus\{m\},&Y&=Z_A\setminus\{n\},\\
+ D&=K\sqcup E_D,&S&=K\sqcup E_S .
+\end{aligned}
+\]
+Here $A$ is in $[24,36]_2$ or $[23,37]_2$, and each extra list has
+length two. Call the colour with even translated labels the first
+colour. Its two lists $D,S$ cover $X\times Y$ and $T\times R$.
+In this section $D',S'$ denote the lists of the other colour, covering $T\times Y$ and
+$X\times R$. All four lists have length 19. The complementary
+vacancy sets $T,R$ have parity opposite to $A$, sizes $18$ or $19$,
+and $|T|+|R|\le37$.
+
+On each selected axis one of $A,A-2$ and one of $-A,-A+2$ survive.
+The whole translated board therefore has coordinate magnitudes at
+most $M_A=76-A$, and $T,R$ have magnitudes at most $75-A$ by parity.
+If the two deletions have magnitude $A-18$, the surviving outer
+endpoints improve the latter bound to $73-A$.
+
+\subsection{A necessary inequality}
+For a price function $f$ on nonnegative integers put
+$f[U]=\sum_{u\in U} f(|u|)$, with multiplicities. Fix a nonnegative
+coordinate price $F\le H$ and two label prices $U,V$ which may
+take either sign. Require
+\begin{equation}\label{eq:charge}
+ \begin{aligned}
+ U(|y-x|)+U(|y+x|)&\le F(|x|)+F(|y|) &&\text{for the first colour},\\
+ V(|y-x|)+V(|y+x|)&\le F(|x|)+F(|y|) &&\text{for the other colour}
+ \end{aligned}
+\end{equation}
+at every possible queen of the indicated colour. It suffices to
+test ordered magnitudes $0\le l\le r\le M_A$, since the unordered
+label magnitudes are $r-l,r+l$. The second inequality only requires
+$l,r$ of opposite parity.
+
+Choose finitely supported weights $w_{tz}\ge0$, with $t\ge0$ and
+$z\in[A-18,A]_2$. Define
+\begin{equation}\label{eq:price}
+ W(t)=\sum_z w_{tz},\quad J(z)=\sum_t w_{tz},\quad
+ V(b)=\sum_{\substack{t,z\\ b\in\{|t-z|,t+z\}}}w_{tz}-C
+\end{equation}
+for a constant $C$. Finally take $h_T,h_R\ge H$ and set
+\[
+ \Delta_T(t)=\max\{0,h_T-F(t)-W(t)\},
+ \quad
+ \Delta_R(t)=\max\{0,h_R-F(t)-W(t)\}.
+\]
+
+\begin{lemma}\label{lem:dual}
+With $I=[-55,55]\cap\mathbb Z$, a certificate satisfying
+\eqref{eq:charge}--\eqref{eq:price} rules out the configuration if
+\begin{equation}\label{eq:target}
+\begin{aligned}
+ U[D]+U[S]+2F[Z_A]+18(h_T+h_R)
+ &> 2F[I]+38C+\Delta_T[T]+\Delta_R[R]\\
+ &\quad+F(|m|)+J(|m|)+F(|n|)+J(|n|).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\rho=|T|+|R|-36$. On the first axis there are exactly
+$38-(75-19-|T|)=|T|-18$ occurrences of occupied coordinates
+beyond their first occurrences. Each costs at most $H$. The distinct
+occupied lines and the vacant lines give the full interval on that
+axis, which lies in $I$. Because $F$ is nonnegative we may extend
+the sum over that interval to $I$. Adding the analogous estimate for
+the second axis and summing \eqref{eq:charge} over all queens gives
+\begin{equation}\label{eq:expense}
+\begin{aligned}
+ &U[D]+U[S]+V[D']+V[S']+F[T]+F[R]+2F[Z_A]\\
+ &\hspace{35mm}\le 2F[I]+\rho H+F(|m|)+F(|n|).
+\end{aligned}
+\end{equation}
+
+Fix $t,z$ from \eqref{eq:price}. Let $N_T(t)$ count signed elements
+of $T$ of magnitude $t$, and let $b(t,z)$ count occurrences in
+$D',S'$ whose magnitude is in $\{|t-z|,t+z\}$. At fixed magnitudes
+of opposite parity each signed label in a given direction covers
+at most one point. Indeed two distinct points on one diagonal
+would require both signs reversed and the two magnitudes equal.
+When $t=0$ the candidate label magnitudes coincide and are counted
+only once. Thus
+\[
+ 2N_T(t)\le b(t,z)+2\mathbf1_{z=|n|},\qquad
+ 2N_R(t)\le b(t,z)+2\mathbf1_{z=|m|}.
+\]
+These estimates also hold trivially when $t$ has the wrong parity.
+The indicators allow for the deletion of one sign in $Y$ or $X$,
+which removes at most two points in either product. Average the two
+bounds before multiplying by $w_{tz}$ and summing. There are $38$
+label occurrences of the other colour, so
+\[
+ V[D']+V[S']\ge W[T]+W[R]-J(|m|)-J(|n|)-38C .
+\]
+The threshold inequalities give
+\[
+ F[T]+W[T]+F[R]+W[R]
+ \ge18(h_T+h_R)+\rho H-\Delta_T[T]-\Delta_R[R].
+\]
+Substitution into \eqref{eq:expense} cancels $\rho H$ and contradicts
+\eqref{eq:target}.
+\end{proof}
+
+The proof is implemented in \file{FourthLPCharge},
+\file{FourthLPDual}, \file{FourthLPSound} and their variants for
+the exceptional entries. The certificates store three integers
+$P_F,P_U,P_V$ encoding arrays by
+$d(P,i)=\lfloor P/2^{32i}\rfloor\bmod 2^{32}$. The checker reads
+\[
+ F(i)=\min\{H,d(P_F,i)\},\qquad
+ U(i)=d(P_U,i)-10^9,\qquad \widehat V(i)=d(P_V,i)-C.
+\]
+It checks $V(i)\le\widehat V(i)$ for $0\le i\le2M_A$ and uses
+$\widehat V$ in the second inequality of \eqref{eq:charge}.
+This gives the required inequality for $V$. All computations use
+unbounded integers.

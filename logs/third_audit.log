@@ -1,0 +1,18 @@
+Checked coefficient tests and all 88 square-table rows.
+Subset counts 92378 18478 776 22 14
+  A certs pairs split min-margin
+ 28    12   120     0      63258
+ 30     9   105     0       3386
+ 32    15    91     0    1633551
+ 34    22    78     1     190615
+ 36    14    66     2     190613
+ 21     1   190     0     260315
+ 23     8   171     0     193681
+ 25     9   153     0    2022341
+ 27    10   136     0     968035
+ 29     9   120     0    2166750
+ 31     9   105     0     144648
+ 33    18    91     1    2097146
+ 35    14    78     2     190605
+ 37     8    66     1    2455917
+Verified the exact pivots and degree-four identity.

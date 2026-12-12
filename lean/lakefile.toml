@@ -1,0 +1,6 @@
+name = "queen75"
+version = "0.4.0"
+defaultTargets = ["Queen75"]
+
+[[lean_lib]]
+name = "Queen75"

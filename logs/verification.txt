@@ -1,0 +1,488 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+$ lake env lean Check.lean
+def Queen75.HasCover : Nat → Nat → Prop :=
+fun n k => ∃ qs, Queen75.Legal n qs ∧ qs.length = k ∧ Queen75.Dominates n qs
+def Queen75.IsDominationNumber : Nat → Nat → Prop :=
+fun n k => Queen75.HasCover n k ∧ ∀ (j : Nat), Queen75.HasCover n j → k ≤ j
+Queen75.upper39 : Queen75.HasCover 75 39
+Queen75.lower37 {k : Nat} (h : Queen75.HasCover 75 k) : 37 ≤ k
+Queen75.exact_iff_no38 : Queen75.IsDominationNumber 75 39 ↔ ¬Queen75.HasCover 75 38
+Queen75.colour_alternatives {qs : List Queen75.Cell} (dom : Queen75.Dominates 75 qs) (hk : qs.length = 38) :
+  let x := fun i => (Queen75.byParity id (Queen75.vacant 75 (List.map Prod.fst qs)) i).length;
+  let y := fun j => (Queen75.byParity id (Queen75.vacant 75 (List.map Prod.snd qs)) j).length;
+  let g := fun c => (Queen75.byParity Queen75.squareSum qs c).length;
+  (x 0 = 0 ∨ x 1 = 0) ∧ (y 0 = 0 ∨ y 1 = 0) ∨
+    18 ≤ g 0 ∧
+      18 ≤ g 1 ∧
+        g 0 ≤ 20 ∧ g 1 ≤ 20 ∧ 16 ≤ x 0 ∧ x 0 ≤ 21 ∧ 16 ≤ x 1 ∧ x 1 ≤ 21 ∧ 16 ≤ y 0 ∧ y 0 ≤ 21 ∧ 16 ≤ y 1 ∧ y 1 ≤ 21
+Queen75.Even.exceptional_odd_odd {qs : List Queen75.Cell} {q : Queen75.Cell} (hb : Queen75.Legal 75 (q :: qs))
+  (hf : Queen75.Dominates 75 (q :: qs)) (hlen : qs.length = 37)
+  (hc : Queen75.Even.Core (List.map Queen75.Even.centre qs)) :
+  (Queen75.Even.centre q).fst % 2 = 1 ∧ (Queen75.Even.centre q).snd % 2 = 1
+Queen75.Spacing.board_mod_three {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (dist : (List.map Prod.snd qs).Nodup) (c0 : (Queen75.Spacing.colour qs 0).length = 19)
+  (c1 : (Queen75.Spacing.colour qs 1).length = 19)
+  (cx : ∀ (i : Nat), i ≤ 1 → 17 ≤ (Queen75.Spacing.linesOf (List.map Prod.fst qs) i).length)
+  (cy : ∀ (i : Nat), i ≤ 1 → 17 ≤ (Queen75.Spacing.linesOf (List.map Prod.snd qs) i).length) (a b : Int) :
+  Queen75.Spacing.score qs 0 a b ≤ 33 ∧ Queen75.Spacing.score qs 1 a b ≤ 33
+'Queen75.upper39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.two_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.lower37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.extend_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.exact_iff_no38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.vacancies_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.grid_bound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.colour_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.no_strict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.no_mixed_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.exceptional_odd_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.core_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.mandatory_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.at_least_one_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Even.gap_identity' depends on axioms: [propext, Quot.sound]
+'Queen75.Even.no_exchange' depends on axioms: [propext, Quot.sound]
+'Queen75.Even.two_changes' depends on axioms: [propext, Quot.sound]
+'Queen75.Even.final_congruence' depends on axioms: [propext, Quot.sound]
+'Queen75.accounting_row' depends on axioms: [propext, Quot.sound]
+'Queen75.short_span_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.corrected_moment' depends on axioms: [propext, Quot.sound]
+'Queen75.short_span_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_vacant_multiples_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.radius_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Spacing.no_spacing_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Spacing.no_residue_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Spacing.board_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Queen75.Legal : Nat → List Queen75.Cell → Prop :=
+fun n qs => qs.Nodup ∧ ∀ (q : Queen75.Cell), q ∈ qs → Queen75.OnBoard n q
+def Queen75.Attacks : Queen75.Cell → Queen75.Cell → Prop :=
+fun q p => q.fst = p.fst ∨ q.snd = p.snd ∨ q.fst + p.snd = p.fst + q.snd ∨ q.fst + q.snd = p.fst + p.snd
+def Queen75.Dominates : Nat → List Queen75.Cell → Prop :=
+fun n qs => ∀ (p : Queen75.Cell), Queen75.OnBoard n p → Queen75.Covers qs p
+def Queen75.Balanced19 : List Queen75.Cell → Prop :=
+fun qs =>
+  (Queen75.byParity Queen75.squareSum qs 0).length = 19 ∧
+    (Queen75.byParity Queen75.squareSum qs 1).length = 19 ∧
+      17 ≤ Queen75.vc qs 0 ∧
+        Queen75.vc qs 0 ≤ 20 ∧
+          17 ≤ Queen75.vc qs 1 ∧
+            Queen75.vc qs 1 ≤ 20 ∧
+              17 ≤ Queen75.vr qs 0 ∧
+                Queen75.vr qs 0 ≤ 20 ∧
+                  17 ≤ Queen75.vr qs 1 ∧
+                    Queen75.vr qs 1 ≤ 20 ∧
+                      (Queen75.vc qs 0 + Queen75.vc qs 1 + Queen75.vr qs 0 + Queen75.vr qs 1 ≤ 77 ∨
+                        Queen75.vc qs 0 + Queen75.vc qs 1 = 40 ∧ Queen75.vr qs 0 + Queen75.vr qs 1 = 38 ∨
+                          Queen75.vc qs 0 + Queen75.vc qs 1 = 38 ∧ Queen75.vr qs 0 + Queen75.vr qs 1 = 40)
+def Queen75.Exceptional18 : List Queen75.Cell → Prop :=
+fun qs =>
+  (Queen75.byParity Queen75.squareSum qs 0).length = 18 ∧
+    (Queen75.byParity Queen75.squareSum qs 1).length = 20 ∧
+      (Queen75.cellGroup qs 1 1).length = 8 ∧
+        (Queen75.cellGroup qs 0 0).length = 10 ∧
+          (Queen75.vc qs 1 = 20 ∧
+              Queen75.vr qs 1 = 18 ∧
+                (Queen75.cellGroup qs 1 0).length = 9 ∧
+                  (Queen75.cellGroup qs 0 1).length = 11 ∧
+                    17 ≤ Queen75.vc qs 0 ∧ Queen75.vc qs 0 ≤ 18 ∧ 19 ≤ Queen75.vr qs 0 ∧ Queen75.vr qs 0 ≤ 20 ∨
+            Queen75.vc qs 1 = 18 ∧
+              Queen75.vr qs 1 = 20 ∧
+                (Queen75.cellGroup qs 1 0).length = 11 ∧
+                  (Queen75.cellGroup qs 0 1).length = 9 ∧
+                    19 ≤ Queen75.vc qs 0 ∧ Queen75.vc qs 0 ≤ 20 ∧ 17 ≤ Queen75.vr qs 0 ∧ Queen75.vr qs 0 ≤ 18)
+def Queen75.Three : List Queen75.Cell → Prop :=
+fun qs =>
+  Queen75.nCols qs = 40 ∧ Queen75.nRows qs = 37 ∧ ¬Queen75.has20y qs ∨
+    Queen75.nCols qs = 39 ∧ Queen75.nRows qs = 38 ∧ Queen75.has20y qs ∨
+      Queen75.nRows qs = 40 ∧ Queen75.nCols qs = 37 ∧ ¬Queen75.has20x qs ∨
+        Queen75.nRows qs = 39 ∧ Queen75.nCols qs = 38 ∧ Queen75.has20x qs
+def Queen75.SmallCase : List Queen75.Cell → Prop :=
+fun qs =>
+  ∃ i j a b,
+    Queen75.SelectedGrid qs i j ∧
+      Queen75.Four.Split qs i j a b ∧
+        ((∃ p q, Queen75.Large.Nine qs i j a b p q) ∨
+          (∃ p q, Queen75.Large.Ten qs i j a b p q) ∨
+            (List.map Prod.fst qs).Nodup ∧
+              (List.map Prod.snd qs).Nodup ∧
+                ((Queen75.Large.D qs a b).length = 9 ∧ (Queen75.Large.S qs a b).length = 11 ∨
+                  (Queen75.Large.D qs a b).length = 11 ∧ (Queen75.Large.S qs a b).length = 9))
+def Queen75.Branch : List Queen75.Cell → Prop :=
+fun qs =>
+  (Queen75.Exceptional18 qs ∧
+      ∃ ts a,
+        (ts = qs ∨ ts = List.map Prod.swap qs) ∧
+          Queen75.Legal 75 ts ∧ Queen75.Dominates 75 ts ∧ ts.length = 38 ∧ Queen75.Imbalance.FirstAxis ts a) ∨
+    Queen75.Balanced19 qs ∧
+      (Queen75.nCols qs + Queen75.nRows qs = 77 ∧ Queen75.Three qs ∨
+        Queen75.nCols qs + Queen75.nRows qs = 76 ∨
+          74 ≤ Queen75.nCols qs + Queen75.nRows qs ∧
+            Queen75.nCols qs + Queen75.nRows qs ≤ 75 ∧
+              (∀ (a b : Int), Queen75.Spacing.score qs 0 a b ≤ 33 ∧ Queen75.Spacing.score qs 1 a b ≤ 33) ∧
+                (Queen75.nCols qs + Queen75.nRows qs = 75 →
+                    (Queen75.nCols qs = 37 → Queen75.has20x qs → Queen75.has20y qs) ∧
+                      (Queen75.nRows qs = 37 → Queen75.has20y qs → Queen75.has20x qs)) ∧
+                  ((Queen75.has20x qs ∨ Queen75.has20y qs) ∨
+                    ¬Queen75.has20x qs ∧ ¬Queen75.has20y qs ∧ Queen75.SmallCase qs))
+def Queen75.Remaining : Prop :=
+∀ (qs : List Queen75.Cell), Queen75.Legal 75 qs → qs.length = 38 → Queen75.Dominates 75 qs → Queen75.Branch qs → False
+Queen75.no37 : ¬Queen75.HasCover 75 37
+Queen75.lower38 {k : Nat} (h : Queen75.HasCover 75 k) : 38 ≤ k
+Queen75.exact_alternatives : Queen75.IsDominationNumber 75 38 ∨ Queen75.IsDominationNumber 75 39
+Queen75.no_even_core {qs : List Queen75.Cell} {q : Queen75.Cell} (hb : Queen75.Legal 75 (q :: qs))
+  (hf : Queen75.Dominates 75 (q :: qs)) (hlen : qs.length = 37)
+  (hc : Queen75.Even.Core (List.map Queen75.Even.centre qs)) : False
+Queen75.profile38 {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : Queen75.Balanced19 qs ∨ Queen75.Exceptional18 qs
+Queen75.at_most_ten {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : (Queen75.cellGroup qs 1 1).length ≤ 10
+Queen75.new_cells_at_least_27 {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : 27 ≤ (List.filter (fun q => !Queen75.near.contains q) qs).length
+Queen75.at_most_three_repeats {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) :
+  (Queen75.vacant 75 (List.map Prod.fst qs)).length + (Queen75.vacant 75 (List.map Prod.snd qs)).length ≤ 77
+Queen75.no_40_by_38 {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (nx : (Queen75.vacant 75 (List.map Prod.fst qs)).length = 40)
+  (ny : (Queen75.vacant 75 (List.map Prod.snd qs)).length = 38) : False
+Queen75.at_three {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (h : Queen75.nCols qs + Queen75.nRows qs = 77) : Queen75.Balanced19 qs ∧ Queen75.Three qs
+Queen75.Lift.no_lift {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (bal : Queen75.Balanced19 qs) (r0 : Queen75.vr qs 0 = 19) (r1 : Queen75.vr qs 1 = 19)
+  (x20 : Queen75.vc qs 0 = 20 ∨ Queen75.vc qs 1 = 20)
+  (actual : (Queen75.Full.cols qs).length = 37 ∨ (Queen75.Full.cols qs).length = 39) : False
+Queen75.Full.no_virtual_row {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (bal : Queen75.Balanced19 qs) (hk : qs.length = 38) (x0 : Queen75.vc qs 0 = 20) (x1 : Queen75.vc qs 1 = 20)
+  (ny : (Queen75.Full.rows qs).length = 37) (j : Nat) (hj : Queen75.vr qs j = 20) : False
+Queen75.frontier {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : Queen75.Branch qs
+Queen75.remaining_iff : Queen75.IsDominationNumber 75 39 ↔ Queen75.Remaining
+'Queen75.Interp.even_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Interp.mean_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Interp.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Interp.cov18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.lower38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.exact_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_mixed_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_even_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_orthodox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.profile38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.at_most_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.retained_le_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.new_cells_at_least_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Unpaired.tight_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Unpaired.strict_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.symmetric_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.wide_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.wide_energy20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.odd_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.extra_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.W_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.B3_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.B4_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.B4r_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.G4_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ZI.G4r_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.eliminate' depends on axioms: [propext, Quot.sound]
+'Queen75.Full.quartic_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.full_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.Data.equation_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.Data.only_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.Data.variance_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.no_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.AbstractGrid.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.lift_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Base.count_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Base.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.no_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.no_virtual_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.BoardReflection.board_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.BoardReflection.board_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.BoardReflection.board_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Imbalance.orient_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.mod_three_one_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.select_final_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Four.selected_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Four.repeated_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Large.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Large.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Large.Nine.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.small_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.balanced_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.at_most_three_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_40_by_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Queen75.repeats : List Queen75.Cell → Nat :=
+fun qs => qs.length - Queen75.usedCount (List.map Prod.fst qs) + (qs.length - Queen75.usedCount (List.map Prod.snd qs))
+Queen75.repeats_le_three {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : Queen75.repeats qs ≤ 3
+Queen75.three_profile {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (h : Queen75.repeats qs = 3) : Queen75.Balanced19 qs ∧ Queen75.Three qs
+Queen75.zero_profile {qs : List Queen75.Cell} (hk : qs.length = 38) (h : Queen75.repeats qs = 0)
+  (bal : Queen75.Balanced19 qs) :
+  Queen75.zeroPairs (Queen75.vc qs 1) (Queen75.vr qs 1) ∨ Queen75.zeroPairs (Queen75.vr qs 1) (Queen75.vc qs 1)
+'Queen75.repeat_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.repeats_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.three_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.zero_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Queen75.Reduced : List Queen75.Cell → Prop :=
+fun qs =>
+  Queen75.Balanced19 qs ∧
+    (Queen75.nCols qs = 39 ∧ Queen75.nRows qs = 37 ∧ ¬Queen75.has20y qs ∨
+      Queen75.nCols qs = 38 ∧ Queen75.nRows qs = 38 ∧ (Queen75.has20x qs ↔ Queen75.has20y qs) ∨
+        Queen75.nRows qs = 37 ∧
+          (Queen75.nCols qs = 37 ∨ Queen75.nCols qs = 38) ∧
+            (Queen75.nCols qs = 38 → Queen75.has20y qs → Queen75.has20x qs) ∧
+              (Queen75.nCols qs = 37 →
+                  Queen75.zeroPairs (Queen75.vc qs 1) (Queen75.vr qs 1) ∨
+                    Queen75.zeroPairs (Queen75.vr qs 1) (Queen75.vc qs 1)) ∧
+                (∀ (a b : Int), Queen75.Spacing.score qs 0 a b ≤ 33 ∧ Queen75.Spacing.score qs 1 a b ≤ 33) ∧
+                  (¬Queen75.has20x qs → ¬Queen75.has20y qs → Queen75.SmallCase qs))
+def Queen75.Unresolved : Prop :=
+∀ (qs : List Queen75.Cell), Queen75.Legal 75 qs → qs.length = 38 → Queen75.Dominates 75 qs → Queen75.Reduced qs → False
+Queen75.colour_balance {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) :
+  (Queen75.byParity Queen75.squareSum qs 0).length = 19 ∧ (Queen75.byParity Queen75.squareSum qs 1).length = 19
+Queen75.no_39_by_38 {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (nx : Queen75.nCols qs = 39) (ny : Queen75.nRows qs = 38) : False
+Queen75.no_40_cols {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (hx : Queen75.nCols qs = 40) : False
+Queen75.repeats_le_two {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : Queen75.repeats qs ≤ 2
+Queen75.used_at_least_74 {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : 74 ≤ Queen75.usedCount (List.map Prod.fst qs) + Queen75.usedCount (List.map Prod.snd qs)
+Queen75.no_39_by_37_with_20 {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (nx : Queen75.nCols qs = 39) (ny : Queen75.nRows qs = 37) (y : Queen75.has20y qs) : False
+Queen75.Lift.fixed_board {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (bal : Queen75.Balanced19 qs) (r0 : Queen75.vr qs 0 = 19) (r1 : Queen75.vr qs 1 = 19)
+  (x20 : Queen75.vc qs 0 = 20 ∨ Queen75.vc qs 1 = 20) : Queen75.Lift.Fixed qs
+Queen75.Lift.Fixed.parity {qs : List Queen75.Cell} (d : Queen75.Lift.Fixed qs) :
+  Queen75.vc qs 0 = 18 ∧
+    Queen75.vc qs 1 = 20 ∧
+      (Queen75.cellGroup qs 0 0).length = 10 ∧
+        (Queen75.cellGroup qs 0 1).length = 10 ∧
+          (Queen75.cellGroup qs 1 0).length = 9 ∧ (Queen75.cellGroup qs 1 1).length = 9
+Queen75.orient38 {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) :
+  ∃ ts,
+    (ts = qs ∨ ts = List.map Prod.swap qs) ∧
+      Queen75.Legal 75 ts ∧ ts.length = 38 ∧ Queen75.Dominates 75 ts ∧ Queen75.Reduced ts
+Queen75.exact_iff_unresolved : Queen75.IsDominationNumber 75 39 ↔ Queen75.Unresolved
+'Queen75.no_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.balanced38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.colour_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Imbalance.Shape.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Imbalance.FirstAxis.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.no39_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Full.setup39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Radii.reduce_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Radii.Valid.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Radii.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Radii.count' does not depend on any axioms
+'Queen75.Radii.distinct' does not depend on any axioms
+'Queen75.Nineteen.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Nineteen.Board.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Nineteen.Grid.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Nineteen.Grid.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Nineteen.Grid.rejectH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Nineteen.Grid.finish_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Nineteen.scanned' depends on axioms: [propext]
+'Queen75.Nineteen.certified' depends on axioms: [propext]
+'Queen75.Nineteen.Grid.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Nineteen.Board.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_39_by_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Pair.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Pair.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Grid.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Split.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.almost_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Grid.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Config.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.expand_batches' does not depend on any axioms
+'Queen75.Forty.checked' depends on axioms: [propext]
+'Queen75.Forty.Config.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Forty.Pair.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_40_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.repeats_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.used_at_least_74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_39_by_37_with_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.fixed_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Fixed.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Fixed.row_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Fixed.common_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.reduce_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.orient38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.exact_iff_unresolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Queen75.nine : List Queen75.Pattern :=
+[((20, 19), 19, 18), ((20, 18), 20, 18), ((19, 19), 19, 19), ((20, 18), 20, 17), ((20, 18), 19, 18), ((19, 19), 19, 18),
+  ((20, 17), 20, 17), ((20, 17), 19, 18), ((19, 18), 19, 18)]
+def Queen75.ExcludePattern : Queen75.Pattern → Prop :=
+fun p =>
+  ∀ (qs : List Queen75.Cell), Queen75.Legal 75 qs → qs.length = 38 → Queen75.profile qs = p → ¬Queen75.Dominates 75 qs
+Queen75.Lift.Grid.variance {Z W Y R H J : List Int} (g : Queen75.Lift.Grid Z W Y R H J) {h k q p : Int}
+  {hs js : List Int} (y : Z.Perm (h :: List.map (fun x => x - q) Y)) (r : Z.Perm (k :: List.map (fun x => x - p) R))
+  (a : (List.map (fun x => x - q) H).Perm hs) (b : (List.map (fun x => x - p) J).Perm js) :
+  70300 ≤
+    3 * Queen75.Even.sq Z + Queen75.Even.sq W + Queen75.Even.sq hs + Queen75.Even.sq js - h * h - k * k +
+        19 * (p - q) * (p - q) +
+      (p - q) * (js.sum - k - (hs.sum - h))
+Queen75.no_twenty_by_nineteens {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) (r0 : Queen75.vr qs 0 = 19) (r1 : Queen75.vr qs 1 = 19)
+  (tw : Queen75.vc qs 0 = 20 ∨ Queen75.vc qs 1 = 20) : False
+Queen75.nine_cases {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (dom : Queen75.Dominates 75 qs)
+  (hk : qs.length = 38) : Queen75.profile qs ∈ Queen75.nine ∨ Prod.swap (Queen75.profile qs) ∈ Queen75.nine
+Queen75.exact_iff_nine :
+  Queen75.IsDominationNumber 75 39 ↔ ∀ (p : Queen75.Pattern), p ∈ Queen75.nine → Queen75.ExcludePattern p
+'Queen75.Lift.Fixed.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.split_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.rectangle_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Grid.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Grid.duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.mem_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.compatible' does not depend on any axioms
+'Queen75.Lift.complete_test' depends on axioms: [propext]
+'Queen75.Lift.Duo.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Lift.Grid.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no_twenty_by_nineteens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.nine_distinct' does not depend on any axioms
+'Queen75.Reduced.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.nine_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.exact_iff_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Queen75.Attacks : Queen75.Cell → Queen75.Cell → Prop :=
+fun q p => q.fst = p.fst ∨ q.snd = p.snd ∨ q.fst + p.snd = p.fst + q.snd ∨ q.fst + q.snd = p.fst + p.snd
+def Queen75.Dominates : Nat → List Queen75.Cell → Prop :=
+fun n qs => ∀ (p : Queen75.Cell), Queen75.OnBoard n p → Queen75.Covers qs p
+def Queen75.Legal : Nat → List Queen75.Cell → Prop :=
+fun n qs => qs.Nodup ∧ ∀ (q : Queen75.Cell), q ∈ qs → Queen75.OnBoard n q
+def Queen75.Standard.absDiff : Nat → Nat → Nat :=
+fun a b => a - b + (b - a)
+def Queen75.Standard.Attacks : Queen75.Standard.Square → Queen75.Standard.Square → Prop :=
+fun q p =>
+  q.fst = p.fst ∨ q.snd = p.snd ∨ Queen75.Standard.absDiff ↑q.fst ↑p.fst = Queen75.Standard.absDiff ↑q.snd ↑p.snd
+def Queen75.Standard.Dominates : {k : Nat} → (Fin k → Queen75.Standard.Square) → Prop :=
+fun {k} f => ∀ (p : Queen75.Standard.Square), ∃ i, Queen75.Standard.Attacks (f i) p
+def Queen75.Standard.Exact : Nat → Prop :=
+fun n =>
+  (∃ f, Queen75.Standard.Dominates f) ∧
+    ∀ (k : Nat) (f : Fin k → Queen75.Standard.Square), Queen75.Standard.Dominates f → n ≤ k
+Queen75.no38_of_checks (same : ∀ (a : Nat), a ∈ Queen75.Large.bandEnds → Queen75.FourthLP.Complete a)
+  (even : ∀ (a : Nat), a ∈ Queen75.Large.bandEnds → Queen75.FourthLP.Restricted.Complete a)
+  (odd : ∀ (a : Nat), a ∈ Queen75.OddLP.oddEnds → Queen75.OddLP.Complete a) : ¬Queen75.HasCover 75 38
+Queen75.no38 : ¬Queen75.HasCover 75 38
+Queen75.uncovered {qs : List Queen75.Cell} (ok : Queen75.Legal 75 qs) (len : qs.length = 38) :
+  ∃ p, Queen75.OnBoard 75 p ∧ ∀ (q : Queen75.Cell), q ∈ qs → ¬Queen75.Attacks q p
+Queen75.lower39 {k : Nat} (h : Queen75.HasCover 75 k) : 39 ≤ k
+Queen75.exact39 : Queen75.IsDominationNumber 75 39
+Queen75.Standard.every_38_misses (f : Fin 38 → Fin 75 × Fin 75) :
+  ∃ p,
+    ∀ (i : Fin 38),
+      (f i).fst ≠ p.fst ∧
+        (f i).snd ≠ p.snd ∧ Queen75.Standard.absDiff ↑(f i).fst ↑p.fst ≠ Queen75.Standard.absDiff ↑(f i).snd ↑p.snd
+Queen75.Standard.upper : Queen75.Standard.Dominates Queen75.Standard.queens39
+Queen75.Standard.exact39 : Queen75.Standard.Exact 39
+'Queen75.ReviewEdges.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ReviewEdges.large_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ReviewEdges.large_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.ReviewB.signs' depends on axioms: [propext, Quot.sound]
+'Queen75.ReviewB.align' depends on axioms: [propext, Quot.sound]
+'Queen75.last_two_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Unequal.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Unequal.Placed.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no38_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.FourthLP.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.FourthLP.Restricted.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.OddLP.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.no38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.lower39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.exact39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Standard.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Standard.no38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Standard.every_38_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queen75.Standard.exact39' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queen75.queen_domination_75 (k : Nat) :
+  (∃ f,
+      ∀ (a b : Fin 75), ∃ i, (f i).fst = a ∨ (f i).snd = b ∨ (↑↑(f i).fst - ↑↑a).natAbs = (↑↑(f i).snd - ↑↑b).natAbs) ↔
+    39 ≤ k
+'Queen75.queen_domination_75' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env lean AuditPath.lean
+Dependency confirmed: Queen75.upper39
+Dependency confirmed: Queen75.no38
+Dependency confirmed: Queen75.nine_cases
+Dependency confirmed: Queen75.last_two_cases
+Dependency confirmed: Queen75.Unequal.strips
+Dependency confirmed: Queen75.no38_of_checks
+Dependency confirmed: Queen75.FourthLP.complete
+Dependency confirmed: Queen75.FourthLP.Restricted.complete
+Dependency confirmed: Queen75.OddLP.complete
+Queen75.exact39 depends on 18102 project declarations in 516 modules.
+$ lake env lean Audit.lean
+Audited 20278 project declarations in 526 declaring modules.
+Of 16153 theorems, 8945 were private and 7208 non-private.
+Axioms in the combined dependency closure: [propext, Quot.sound, Classical.choice]
+No disallowed axioms found.
+$ lake env lean Map.lean
+Queen75.upper39   Queen75.Witness   dependency
+Queen75.frame_bound   Queen75.Frame   dependency
+Queen75.Unpaired.tight_coeff   Queen75.Unpaired   dependency
+Queen75.ZI.TwoW_zero   Queen75.TwoWeighted   dependency
+Queen75.balanced38   Queen75.ColourBalance   dependency
+Queen75.nine_cases   Queen75.NineCases   dependency
+Queen75.no_double_twenty   Queen75.SixCases   dependency
+Queen75.Rect39.exclude   Queen75.Rect39End   dependency
+Queen75.Eq19.exclude   Queen75.Eq19End   dependency
+Queen75.Third.exclusions   Queen75.ThirdMEnd   dependency
+Queen75.last_two_cases   Queen75.TwoCases   dependency
+Queen75.select_final_grid   Queen75.FinalProfiles   dependency
+Queen75.Four.selected_mod_four   Queen75.FourSplit   dependency
+Queen75.Large.nine   Queen75.LargeSquare   dependency
+Queen75.Large.ten   Queen75.LargeSquare   dependency
+Queen75.Unequal.strips   Queen75.UnequalBounds   dependency
+Queen75.Unequal.Placed.restricted   Queen75.UnequalRestricted   dependency
+Queen75.FourthLP.complete   Queen75.FourthABCComplete   dependency
+Queen75.FourthLP.Restricted.complete   Queen75.UnequalABCComplete   dependency
+Queen75.OddLP.complete   Queen75.OddComplete   dependency
+Queen75.no38   Queen75.Exact   dependency
+Queen75.exact39   Queen75.Exact   dependency
+Queen75.Standard.every_38_misses   Queen75.Exact   related
+Queen75.Standard.attacks_iff   Queen75.Standard   dependency
+Queen75.Standard.to_cover   Queen75.Standard   dependency
+Queen75.Standard.from_cover   Queen75.Standard   related
+Queen75.new_cells_at_least_27   Queen75.Retention   related
+Queen75.no38_of_checks   Queen75.Finish   dependency
+Queen75.exact_iff_no38   Queen75.Reduction   dependency
+Queen75.queen_domination_75   Queen75.Problem   dependency
+The indexed theorem reaches 518 project modules.
+Neither ReviewB nor ReviewEdges occurs in its proof dependencies.
+Axioms: [propext, Quot.sound, Classical.choice]
+$ lake env lean BoardCheck.lean
+boardCheck (k : Nat) :
+  (∃ x y,
+      (∀ (i : Fin k), 1 ≤ x i ∧ x i ≤ 75 ∧ 1 ≤ y i ∧ y i ≤ 75) ∧
+        ∀ (a b : Nat),
+          1 ≤ a → a ≤ 75 → 1 ≤ b → b ≤ 75 → ∃ i, x i = a ∨ y i = b ∨ x i + b = y i + a ∨ x i + y i = a + b) ↔
+    39 ≤ k
+'boardCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env lean Distinct.lean
+DistinctBoard.distinct_queens (k : Nat) :
+  (∃ f,
+      (∀ (i j : Fin k), f i = f j → i = j) ∧
+        ∀ (a b : Fin 75),
+          ∃ i, (f i).fst = a ∨ (f i).snd = b ∨ (↑↑(f i).fst - ↑↑a).natAbs = (↑↑(f i).snd - ↑↑b).natAbs) ↔
+    39 ≤ k ∧ k ≤ 5625
+'DistinctBoard.distinct_queens' depends on axioms: [propext, Classical.choice, Quot.sound]

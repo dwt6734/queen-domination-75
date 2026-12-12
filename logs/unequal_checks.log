@@ -1,0 +1,5 @@
+Verified 20 interpolation rows, determinants, residuals and both branches.
+Large axes: 286 sets, 752 pairs, 27 after matching, 25 after fourth moments.
+Small axes: 76 roots, 31 records, 30 moment vectors, 57 ordered quadruples.
+Verified 38 strip cases, 3 short cases and 16 cases modulo three.
+Verified all 112 choices of endpoints, shifts and signs.

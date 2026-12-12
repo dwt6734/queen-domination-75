@@ -1,0 +1,478 @@
+\section{The two remaining profiles with a 20 by 19 rectangle}\label{sec:third}
+
+\begin{proposition}\label{prop:third}
+Neither $((20,17),(19,18))$ nor $((20,18),(19,18))$ is the
+vacancy profile of a dominating set of 38 queens.
+\end{proposition}
+
+We first prove a restriction that also applies to the smaller profiles.
+All counts of diagonal labels in this section include multiplicities
+unless distinctness has been established.
+
+\begin{lemma}\label{lem:modthree}
+Suppose a dominating set has 19 queens of each colour, at least 17
+vacancies in each parity class on each axis, and at most 75 vacant
+lines in total. In any integral translate of the coordinates, at most
+33 of the 38 labels of either colour are divisible by three.
+\end{lemma}
+\begin{proof}
+One axis has exactly 37 vacancies, since each has at least 37.
+By transposition take the queen rows to be distinct. Suppose the
+first colour has at least 34 labels divisible by three. Each parity
+class of vacant lines contains a nonmultiple, since a residue modulo
+six occurs at most 13 times on the board. If one such class contained
+a multiple as well, take these two lines and the opposite vacancy
+class with which they form a rectangle of the first colour. Each
+opposite line must meet one of the two in a cell where neither label
+is divisible by three. Four exceptional labels cover at most eight
+such intersections. Thus none of the four classes contains a multiple.
+
+At least 15 first-colour queens supply two multiples and hence lie in
+rows divisible by three. Only 25 rows are divisible by three, so for
+the second colour the counts $d_i,s_i$ of labels of residue $i$
+satisfy $d_0+s_0\le 19+10=29$. On either rectangle of this colour
+write $a_i,b_i$ for the axis counts of residue $i$. Each of the two
+nonzero residues occurs at least $17-13=4$ times on each axis.
+The four rectangle bounds give
+\[
+ a_i+b_j\le d_{j-i}+s_{j+i}+2\qquad (i,j\in\{1,2\}),
+\]
+with subscripts modulo three. Summing the two with $i=j$ and the
+two with $i\ne j$ separately bounds the sum of the side lengths by
+$\min(2d_0-s_0,2s_0-d_0)+23\le37$. The two rectangles together account for at least 74 lines, so each
+has side sum 37. Thus $2d_0-s_0,2s_0-d_0\ge14$. If, for instance,
+$d_0>s_0$, then $s_0\ge15$ and $d_0+s_0\ge31$, impossible. Hence
+$d_0=s_0=14$. Both summed bounds are now sharp, so all four
+rectangle inequalities are equalities on each product. Subtracting the two equations
+with $j=1$ shows that $a_1-a_2$ is the same on both rectangles.
+Their column counts therefore have the same parity, yet sum to 37.
+\end{proof}
+
+\subsection{Centring and the two parity alternatives}
+
+Choose $i,j$ with $|X_i|=20$ and $|Y_j|=19$. Translate columns
+by subtracting the mean of $X_i$ and rows by subtracting $37+j$.
+Denote the translated $X_i,X_{1-i},Y_j,Y_{1-j}$ by $X,T,Y,R$,
+respectively. Thus $Y$ is odd and $R$ even. By
+Lemma~\ref{lem:profile-reflect}, $X=-X\subset[-37,37]$, the
+column centre is integral and is also the mean column of the 19
+queens of colour $i+j$. Indeed the translated lists of this colour
+coincide, so the sum of the translated queen columns is zero.
+Their common list $H$ has 19 distinct entries, since a repetition
+would leave at most 36 distinct labels across both directions,
+whereas $20+19-2=37$ are required. Call the other lists $D,S$.
+The products
+$X\times Y,T\times R$ use $H$ in both directions, and
+$X\times R,T\times Y$ use $D,S$. Lemma~\ref{lem:modthree} allows
+at most 16 members of $H$ in any one residue modulo three, by
+translating the rows.
+
+Put $p=g_{ij}$. All queen rows are distinct. In the order
+$i,1-i$ for column parity and $j,1-j$ for row parity, the counts are
+\[
+ \begin{pmatrix}p&p+j\\19-p-j&19-p\end{pmatrix},
+ \qquad 18-i\le 2p+j\le18-i+(|T|-17).
+\]
+The bounds count occupied columns, allowing one repetition if
+$|T|=18$. Thus $p=8$ or $9$. Reducing the mean-column identity
+modulo two gives the parity of $X$ as $1-p\bmod 2$.
+For even $X$ we have $p=9$. For odd $X$ we have $p=8$ and
+$i=j=1$.
+
+For later use, a $10$ by $9$, $10$ by $11$, or $11$ by $9$
+rectangle requires at least $18,20,19$ labels, respectively.
+Also, on a $10$ by $10$ rectangle covered by 18 labels, the two
+direction counts must be odd. Indeed equality in the elementary
+bound for side lengths $a,b$ and direction counts $l,m$ requires
+\[
+ [t^{a-1}](1-t)^l(1+t)^m=0,\qquad l+m=a+b-2.
+\]
+For the first three pairs substitution of $l=0,\ldots,a+b-2$
+gives no zeros, and for the square the coefficient is nonzero at
+every even $l$. These short tests are in \texttt{ThirdOdd}.
+
+In particular $X$ cannot have ten elements of residue 1 modulo three.
+Otherwise write $y_k,h_k$ for the residue counts of $Y,H$. The ten
+columns against the $y_k$ rows have only $19-h_k$ available labels.
+Hence $y_k\le10$, $y_k+h_k\le11$ when $y_k>0$, and $h_k\le1$ when
+$y_k\ge9$. Three positive $y_k$ would give $38\le33$, while two
+positive $y_k$ require the third $h_k$ to be at least 17.
+
+\subsection{Odd columns and two rectangles with the same labels}
+
+For this subsection $X$ is odd. Reduce all coordinates modulo four,
+writing $U[r]$ for the part of a list $U$ in residue $r$. The two
+parts of $X$ are negatives of one another and have size ten. Each
+part of $Y$ sees just 19 labels against either part of $X$, since
+the two residues used in $H$ are complementary. Thus the parts of
+$Y$ have sizes 10 and 9.
+
+Put $u=|D[1]|$, $v=|S[1]|$. Among the queens supplying these
+lists, precisely the nine counted by $g_{10}$ have their two labels
+in opposite residues modulo four. Thus $u+v$ is odd. On $X\times R$ the two available
+totals are $19\pm(u-v)$. Against the larger part of $R$, both are
+at least 18, and they cannot both be at least 20. Hence $|u-v|=1$
+and the row sizes are $10,8$ or $9,9$.
+
+On $T\times Y$ the totals are $w=u+v$ and $38-w$. Each part of $T$
+has size at most ten, since size 11 requires at least $20+19$
+labels against the two parts of $Y$. Both parts are therefore
+nonempty. Each total is used on two products with combined side
+counts $|T|+19$, so each is at least $(|T|+19-4)/2$.
+Thus $w\in\{17,19,21\}$. If $|T|=18$, either a part of $T$ has
+size ten or both have size nine. In both cases each total is at
+least 18, forcing $w=19$.
+
+Take the two products in $X\times R$ with total 18, writing them as
+$Z\times J$ and $(-Z)\times K$ with $|J|\ge|K|$. They use the
+\emph{same} lists $L,M$, since changing both residues by two
+preserves their sum and difference modulo four. The possible
+direction counts are $(9,9)$ if $w=19$ and $(10,8)$ or $(8,10)$
+otherwise. The latter require $|J|=|K|=9$ by the square test.
+Conversely, with nine labels each and two nine-row parts,
+Lemma~\ref{lem:profile-reflect} would translate $L$ onto $M$ by
+twice the column mean on each product. The translation is unique.
+The two means are negatives, so $P(Z)=0$, whereas ten entries in
+one odd residue give $P(Z)\equiv2\pmod4$. This leaves two cases.
+
+\paragraph{Nine labels in each direction.}
+Now $|J|=10$ and $|K|=8$. The square conclusion of
+Lemma~\ref{lem:profile-reflect} gives centres $a,b$ with
+$W=Z-a=J-b$ symmetric and $L-(b-a)=M-(b+a)$. Reflection within
+one residue modulo four makes $a$ odd and $b$ even. Put $g=|a|$.
+Then $X=(W-g)\cup(W+g)$ and $|w|\le37-g$ for $w\in W$.
+In the translated second rectangle the columns are $W-2a$.
+Since the two translated label lists coincide, we may adjoin the
+negatives of these columns without adding labels. Thus
+\[
+ |(W-2g)\cup(W+2g)|+8\le20.
+\]
+This union has size ten plus the number of $w\in W$ with
+$w+4g\notin W$. Hence $W$ consists of at most two maximal
+progressions of step $4g$. One has length at least five and
+$16g\le2(37-g)$, giving $g=1$ or $3$.
+
+If $g=3$, the ten elements of $W$ cannot all be multiples of three,
+since they would lie in one residue modulo 12 in $[-34,34]$.
+Symmetry then supplies progressions in both nonzero residues, leaving
+no multiple. The same holds for $X$, contrary to the restriction
+modulo three. For $g=1$, the five positive elements of $W$ are
+consecutive at step four. A gap between consecutive positive elements $w,w'$ with
+$w'>w+4$ would give
+three distinct ends $w,-w',\max W$. Hence
+\begin{equation}\label{eq:third-band}
+ X=B_A:=\{\pm(A-2i):0\le i\le9\},
+ \qquad 19\le A\le37,\quad A\ \text{odd}.
+\end{equation}
+Here $A=1+\max W$, and $\min(W\cap\mathbb Z_{>0})\ge2$.
+
+\paragraph{Ten labels in one direction and eight in the other.}
+Negating the columns on both products exchanges the directions,
+so take $|L|=10$, $|M|=8$. We give the elimination explicitly
+because the shared labels on the two products are essential.
+
+Write $x_r,y_r,t_r$ for the complete homogeneous polynomials of
+degree $r$ in $Z,J,K$, respectively. Write $d_r,s_r$ for the
+coefficients of $z^r$ in $\prod_{\ell\in L}(1-\ell z)$ and
+$\prod_{\ell\in M}(1-\ell z)$. For $1\le r\le4$ and
+$10-r\le k\le9$, the two interpolation equations are
+$P_{rk}=Q_{rk}=0$, where
+\[
+ P_{rk}=\sum_{m+n+i+j=r}d_m s_n x_i y_j
+ [z^{k+i}](1-z)^{10-m}(1+z)^{8-n}
+\]
+and $Q_{rk}$ replaces $x_i,y_j$ by $(-1)^i x_i,t_j$.
+The test monomials are $x^{9-k}y^{r+k-10}$. At order one,
+\[
+ x_1-10y_1=5(d_1+s_1),\qquad -x_1-10t_1=5(d_1+s_1).
+\]
+Thus $x_1=10g$ with $g=(y_1-t_1)/2$ integral, since the rows are
+even. The residue of $x_1$ modulo four makes $g$ odd. Put
+$B=4d_1-5s_1$, $h=x_2$, $k_4=x_4$. We claim
+\begin{align}
+ \sum_{z\in Z}(z-g)^3&=0, \label{eq:third-cubic}\\
+ (3300g^2-15h)B^2&=-9424800g^4+85420g^2h-177h^2-25k_4.
+ \label{eq:third-four}
+\end{align}
+
+To verify the arithmetic, add $(d_1+s_1)/18$ to all rows and
+labels, using the pre-translation values. The interpolation
+identities over $\mathbb Q$ are unchanged in form. Now
+$d_1=-s_1=b=B/9$, $y_1=g$, $t_1=-g$. In the following array
+solve each equation for the indicated variable and substitute
+in every remaining equation. The third line gives the coefficient
+at the time of elimination.
+\[
+\begin{array}{c|rrrrrrrr}
+ &P_{29}&Q_{29}&P_{28}&P_{37}&Q_{37}&P_{38}&Q_{38}&P_{39}\\
+ \text{variable}&y_2&t_2&d_2&y_3&t_3&d_3&x_3&s_2\\
+ \text{coefficient}&-140&-140&70&112&112&315/8&-441/2&4g/7
+\end{array}
+\]
+The last two substitutions give
+$10s_2=7(-455b^2-15960g^2+72h)$ and
+$x_3=12gh-440g^3$, the latter equivalent to
+\eqref{eq:third-cubic} by Newton's identities. Now
+$P_{47}-Q_{47}+4(P_{46}-Q_{46})$ reduces to
+\[
+ 8g(10s_3-7175b^3-246330bg^2+1134bh).
+\]
+Solve for $s_3$ and put $U_j=P_{4j}+Q_{4j}$. Expanding
+$-48U_6+25U_7+64U_8+36U_9$ gives $-672/5$ times the difference
+between the two sides of \eqref{eq:third-four}, with $B=9b$.
+Both cancellations of $g$ are legitimate. The integer calculation
+in \texttt{ThirdMElim} keeps the original row origin.
+
+The scalar tests are invariant under $Z\mapsto-Z$ with $g\mapsto-g$
+and $B$ held fixed. Thus we can test the residue $1\bmod4$.
+Take the ten-element subsets of
+$\{-35,-31,\ldots,37\}$ in increasing order. Retain integral
+means $g$ and impose \eqref{eq:third-cubic}. Write $N_4$ for
+the right side of \eqref{eq:third-four} and $D_4=3300g^2-15h$.
+Require $D_4\mid N_4$, then require $N_4/D_4$ to be nonnegative
+and different from $2\bmod3$. For $D_4=0$ retain precisely
+$N_4=0$ and omit the quotient test. The successive counts are
+\[
+ 92378,\qquad18478,\qquad776,\qquad22,\qquad14.
+\]
+The finite check in \texttt{ThirdMCheck}--\texttt{ThirdMTable}
+branches on including or excluding each element, pruning only
+when too few remain. Of the fourteen sets, four contain no
+multiple of three, impossible for $X=Z\cup(-Z)$. In the remaining
+ten, $X=B_A$ for $A=19,21,\ldots,37$, one set per radius.
+This proves \eqref{eq:third-band} throughout the odd case.
+
+\subsection{Recovering the nineteen rows}
+
+We show in both parity cases that for some integer $q$ and $h\in X$,
+\begin{equation}\label{eq:third-lift}
+ Y-q=X\setminus\{h\}.
+\end{equation}
+For even $X$, the two classes modulo four are symmetric of positive
+even size, since $0\notin X$ and one residue contains at most 19
+possible coordinates. Against any one nonempty row class the two
+column classes use complementary parts of $H$, the same part in
+both directions on each product. If that row class had size at
+least 11, the two bounds would demand at least 40 labels in total
+by rounding each requirement for 11 rows up to an even number.
+Hence $Y$ splits as $10+9$. Choose a part of $H$ of size at most
+nine. It serves the ten-row class and the nine-row class against
+opposite parts of $X$. Their sizes are at most ten and eleven,
+respectively, hence both ten by evenness. The chosen part of $H$
+has exactly nine labels.
+
+On the ten-row product the square lemma translates the rows onto the
+columns by subtraction of an integer $q$ and makes the nine labels
+symmetric after the same shift. Adjoin the negatives of the nine
+translated rows of the other product. They remain covered.
+Zero cannot occur among these rows, as it would require ten
+different labels from a symmetric set of nine. The resulting
+symmetric row set has even size at least nine and at most ten
+by the rectangle bound. The centred square lemma identifies it
+with the other ten columns. This proves \eqref{eq:third-lift}.
+
+For odd $X=B_A$, let $\alpha=\min Y$ and $\beta=\max Y$.
+Every row $y$ needs at least ten members of $H\cap(y+X)$.
+If $\beta-\alpha\ge2A$, the two extreme rows must share a label,
+which forces equality and the unique shared label $\alpha+A$.
+Their two label sets exhaust $H$. For an interior row $y$, a
+covering label $y-A$ must come from $\alpha+X$, or a covering
+label $y+A$ from $\beta+X$. Thus $Y-(\alpha+A)\subset X$.
+
+Otherwise choose for each $y$ a covering label $y-A$ or $y+A$.
+These two ranges are disjoint and the 19 chosen labels exhaust $H$.
+The 18 columns other than $\pm A$ at row $\alpha$ can only use
+the lower range, and at row $\beta$ only the upper. Each range
+therefore has at least nine labels, giving $P(H)-P(Y)=\pm A$.
+The order-two interpolation equation on $X\times Y$ with test
+monomial $x$ and $P(X)=0$ gives
+\[
+ 19N(X)=19N(Y)-P(Y)^2+20(P(H)-P(Y))^2.
+\]
+Translate $Y$ to the even set $V=Y-\alpha+1-A\subset[1-A,A-1]$.
+Put $r=A-19$ and $E=\{\pm(r+2i):1\le i\le9\}$. By the identity
+and direct summation,
+\[
+ 19N(V)\ \ge\ 19N(B_A)-20A^2=19N(E)+18r^2.
+\]
+The largest possible $N(V)$ is $N(E)+r^2$. Omitting one element
+of $E$ loses at least $(r+2)^2-r^2$, and using an extra point
+strictly inside $[-r,r]$ loses at least $r^2-(r-2)^2$ when $r>0$.
+Both exceed the allowance $r^2/19$ for even $0\le r\le18$
+where applicable. Thus $V=E\cup\{\epsilon r\}$ for some
+$\epsilon=\pm1$ and $V+\epsilon\subset B_A$. This establishes
+\eqref{eq:third-lift} also in the narrow case.
+
+\subsection{Completing the square and bounding the outer radius}
+
+Subtract $q$ from all row coordinates and labels, retaining the
+letters $Y,R,H,D,S$ in this new frame. Now $Y=X\setminus\{h\}$
+and $H$ is even. In fact $0\in H$, since otherwise the cells
+$(y,y)$ force $H=2Y$. For even $X$ this precludes coverage
+between opposite classes modulo four. For odd $X$ all labels
+would be $2\bmod4$, whereas for any $t\in T$ there is an $r\in R$
+congruent to $t\bmod4$, by the row split proved above.
+
+Put $C=H\cap(-H)$. For $x,y\in X\setminus\{h,-h\}$, the cells
+$(x,\pm y),(y,\pm x)$ imply that at least one of $y-x,y+x$
+belongs to $C$. Indeed the four tests require each of the four
+sign choices on the pair to have a member in $H$. Thus $C$ covers
+the inner square of side 18, so $|C|\ge17$. If $C$ covers the
+whole square then $C=H$ by the same bound. Otherwise, using
+symmetry under signs and interchange for coverage by $C$, choose
+an uncovered $(h,x)$ with $x\ne\pm h$. Write
+$\lambda=x-h$ and $\mu=-x-h$. The three cells
+$(h,x),(h,-x),(x,-h)$ require a member of $H$ in each of
+\[
+ \{\lambda,-\mu\},\qquad\{\mu,-\lambda\},\qquad\{\mu,\lambda\}.
+\]
+Neither $\lambda$ nor $\mu$ is in $C$, so both lie in $H\setminus C$.
+They are distinct and exhaust that difference. Any other uncovered
+$(h,x')$ forces the same pair, hence $x'=\pm x$. Therefore both
+$C\cup\{\pm\lambda\}$ and $C\cup\{\pm\mu\}$ cover the full square.
+Their intersection is $C$ since $h,x\ne0$.
+
+Let
+\[
+ C_0=\{0,\pm2,\ldots,\pm16\},\qquad
+ L_A=2A-18,\qquad I_A=C_0\cup\{\pm18,\pm L_A\}.
+\]
+The following are the precise table tests on the symmetric square
+covers $(X,H')$ in Lemma~\ref{lem:profile-radii}.
+\begin{enumerate}
+\item For even $X$, either $H'$ has at least 17 multiples of
+three or $X=B_A$ for even $20\le A\le36$ with
+$C_0\subseteq H'\subseteq I_A$. No entry with such a $B_A$
+has more than 16 multiples of three.
+\item For odd $X=B_A$, $21\le A\le37$, the same inclusions hold.
+For $A=19$, all $d,s\in H'$ with $s-d\equiv2\pmod4$ satisfy
+$|s-d|\le34$.
+\end{enumerate}
+These tests are evaluated in \texttt{ThirdShape} and
+\texttt{ThirdRegLabelsTable}. In the even case the number of
+multiples of three in $H$ is the average of the two completion
+counts, or the single count when $H$ is symmetric. It is at most 16.
+Thus the first test determines $X=B_A$ and then applies to
+\emph{both} completions. The inclusions pass to $H$ by intersection
+for the lower inclusion and union for the upper.
+
+For $A=19$, choose one completion. It omits at most one label
+of $H$. Each of the eight queens counted by $g_{ij}$ has odd
+column $x$ in this frame. If both labels are in the completion
+then $|2x|=|s-d|\le34$, placing it in a vacant column of $B_{19}$.
+At most two queens can use the omitted label since both direction
+maps are injective. This excludes $A=19$.
+
+For even $A$ we also have $A\ge28$. Indeed the nine queens counted
+by $g_{ij}$ have both coordinates even. One label of magnitude
+$L_A$ paired with one of magnitude at most 18 would give
+$A-18\le|x|\le A$, again a vacant column. Two large labels give
+$(\pm L_A,0)$ or $(0,\pm L_A)$, and these two types cannot coexist
+since they share a signed label in one direction. The remaining
+queens of this group have $|x|,|y|\le18$. If $A\le26$ their columns
+must lie in $\{0,\pm2,\pm4,\pm6\}$ and their rows in this set
+augmented by $h$. Unless the first type occurs, seven columns
+must serve nine queens despite at most one repetition. If the first
+type occurs, eight rows must serve nine queens with distinct rows.
+This proves the bound.
+
+\subsection{Integer inequalities for the remaining radii}
+
+We now have $X=B_A$, $Y=B_A\setminus\{h\}$ and
+$C_0\subseteq H\subseteq I_A$. We give the certificate test in
+full. It allows all pairings of the two large and small labels
+consistent with the bounds. The column and row origins are at most
+$37-A$ and $39-A$ from the board centre, respectively, by using
+the extreme two points on each side of $B_A$. Consequently all
+coordinates have magnitude at most $n=48$ for even $A$ and $n=55$
+for odd $A$. The sets $T,R$ have parity opposite to $A$.
+
+A certificate specifies supersets $T',R'$ of the possible $T,R$,
+integers $F,e,c,h_T,h_R$ with $h_T\le F$, even functions $f,u$
+on signed integers, and finitely many nonnegative weights $w_{az}$
+at $a\ge0$,
+$z\in B_A$ positive. Here an even function has equal values at
+opposite arguments. Require $0\le f\le F$ everywhere and $f(z)\le e$
+on $B_A$. Set
+\[
+ W(a)=\sum_z w_{az},\qquad
+ v(l)=-c+\sum_{\substack{a,z\\|l|\in\{a+z,|a-z|\}}} w_{az}.
+\]
+For $0\le x\le y\le n$, except when both are in $B_A$, verify
+\begin{align*}
+ u(y-x)+u(y+x)&\le f(x)+f(y) &&(y-x,y+x\in I_A),\\
+ v(y-x)+v(y+x)&\le f(x)+f(y) &&(x+y\text{ odd}).
+\end{align*}
+Changing signs or interchanging coordinates preserves these tests.
+The exception cannot contain a queen since its column is vacant.
+Write $f[U]=\sum_{t\in U}f(t)$ and $I=[-55,55]\cap\mathbb Z$. Summation over
+the queens, charging the possible repeated column at most $F$, gives
+\[
+\begin{split}
+ 2u[H]+v[D]+v[S]+f[T]+f[R]+2f[B_A]
+ \ \le\ 2f[I]+(|T|-17)F+e .
+\end{split}
+\]
+The last term pays for the missing row $h$.
+
+For each $a,z$, the rows of $R$ of magnitude $a$ against the
+columns $\pm z$ give two cells per row. A given signed label in
+one direction reaches at most one such cell, since $a,z$ have
+opposite parity whenever such a row exists. Multiplying these
+counts by $w_{az}$ and summing gives
+$v[D]+v[S]+38c\ge2\sum_{r\in R}W(|r|)$. Set
+\[
+ b=u[C_0]+2\min(u(18),u(L_A)),\quad
+ \delta_T(t)=(h_T-f(t))_+,\quad
+ \delta_R(r)=(h_R-f(r)-2W(|r|))_+,
+\]
+where $a_+=\max(a,0)$. Since $u[H]\ge b$, $|R|=18$ and
+$|T|\in\{17,18\}$, a contradiction follows if
+\begin{equation}\label{eq:third-margin}
+\begin{split}
+ 2b+2f[B_A]+18(h_T+h_R)-\delta_T[T']-\delta_R[R']\\
+ {}>2f[I]+38c+F+e .
+\end{split}
+\end{equation}
+Indeed $|T|h_T-(|T|-17)F\ge18h_T-F$.
+
+For coverage, take $m,M$ to be the extreme magnitudes in $T$.
+Loop over all $0\le m\le M\le74-A$ of the required parity with
+$M-m\ge16$, necessary for 17 distinct coordinates. Allow both
+signs throughout this interval at step two. For $R$ allow the
+required parity up to magnitude $76-A$, retaining $r$ only if
+$\{r-a,r+a\}$ meets $I_A$ for each $a=m,M$. This follows from
+coverage of $T\times R$. A row pool smaller than 18 is impossible.
+Otherwise a certificate must contain both pools. If this test fails,
+repeat it for each deletion of one label in $\{18,L_A,-L_A\}$
+from $I_A$ when forming the row pool. At least one of the three
+is absent from $H$.
+
+The following counts give the number of certificates, the number
+of pairs $(m,M)$, the number requiring the deletion test, and the
+smallest strict margin in \eqref{eq:third-margin}. The two blocks
+use \texttt{ThirdEvenData} and \texttt{ThirdOpenData}, respectively.
+\[
+\begin{array}{r@{\quad}rrrr@{\qquad}r@{\quad}rrrr}
+ A&\text{cert.}&\text{pairs}&\text{split}&\text{margin}&
+ A&\text{cert.}&\text{pairs}&\text{split}&\text{margin}\\ \midrule
+ 28&12&120&0&63258 &21&1&190&0&260315\\
+ 30&9&105&0&3386 &23&8&171&0&193681\\
+ 32&15&91&0&1633551 &25&9&153&0&2022341\\
+ 34&22&78&1&190615 &27&10&136&0&968035\\
+ 36&14&66&2&190613 &29&9&120&0&2166750\\
+ &&&& &31&9&105&0&144648\\
+ &&&& &33&18&91&1&2097146\\
+ &&&& &35&14&78&2&190605\\
+ &&&& &37&8&66&1&2455917
+\end{array}
+\]
+Every pair passes, completing the proof of
+Proposition~\ref{prop:third}. This presentation uses the
+column-only hypothesis of \texttt{Start.reject\_chain} for both odd
+cases. The formal proof of \texttt{Third.exclusions} uses the more
+specific row classification in \texttt{ThirdRows} and a separate
+certificate per radius for the nine-label case. The general test
+above also covers that case without prescribing $R$. The program
+\texttt{tools/third\_audit.py} repeats the finite tests and, with
+\texttt{--algebra}, the elimination.

@@ -1,0 +1,136 @@
+\section{Formal verification and reproducibility}\label{sec:verify}
+
+\subsection{The assertion checked}
+The file \file{Queen75/Problem.lean} proves the following statement
+with no project-defined predicates in its type. The only argument
+is the number of indices.
+\begin{quote}\small\ttfamily\raggedright
+theorem queen\_domination\_75 (k : Nat) :\\
+\quad ($\exists$ f : Fin k $\to$ Fin 75 $\times$ Fin 75, $\forall$ a b : Fin 75, $\exists$ i : Fin k,\\
+\qquad (f i).1 = a $\lor$ (f i).2 = b $\lor$\\
+\qquad ((f i).1.val - (a.val : Int)).natAbs =\\
+\qquad ((f i).2.val - (b.val : Int)).natAbs) $\leftrightarrow$ 39 $\le$ k
+\end{quote}
+The subtractions take place in $\mathbb Z$. In the underlying list
+model, \file{Board.lean} uses natural coordinates and rewrites the
+two diagonal equalities using addition. A legal list has no repeated
+square and lies in the board. Theorem \file{Standard.attacks_iff}
+identifies the two attack relations. The transformations
+\file{Standard.to_cover} and \file{Standard.from_cover} take
+supports and index lists, respectively.
+
+The supplementary file \file{Distinct.lean} proves the injective
+formulation in Theorem~\ref{thm:main}. It enumerates the board by
+quotient and remainder upon division by $75$ to prove the cardinality
+bound and the existence of a fresh square at each extension step.
+The file \file{BoardCheck.lean} proves the version with coordinates
+$1,\dots,75$ using only addition and equality for each diagonal.
+Both corollaries use the main proof.
+
+\subsection{Proof dependencies}
+Table~\ref{tab:proof} lists entry points in namespace \file{Queen75}.
+The theorem \file{no38_of_checks} has three families of finite
+inequalities as hypotheses. Its application in \file{Exact.lean}
+supplies proofs of all three. The proof of \file{exact39} combines
+this unconditional exclusion with \file{upper39} by
+\file{exact_iff_no38}.
+
+\begin{table}[ht]
+\centering
+\caption{Selected declarations in the formal proof.}\label{tab:proof}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declaration\\
+\midrule
+Witness and perimeter & \file{upper39}, \file{frame_bound}\\
+Coefficient tests & \file{Unpaired.tight_coeff}, \file{ZI.TwoW_zero}\\
+Colour balance and profiles & \file{balanced38}, \file{nine_cases}\\
+Two classes of size twenty & \file{no_double_twenty}\\
+Two excess occurrences & \file{Rect39.exclude}, \file{Eq19.exclude}\\
+One remaining class of size twenty & \file{Third.exclusions}, \file{last_two_cases}\\
+Selection and split & \file{select_final_grid}, \file{Four.selected_mod_four}\\
+Equal counts & \file{Large.nine}, \file{Large.ten}\\
+Unequal counts & \file{Unequal.strips}, \file{Unequal.Placed.restricted}\\
+Three completeness theorems & \file{FourthLP.complete}, \file{FourthLP.Restricted.complete},\\
+ & \file{OddLP.complete}\\
+Conclusion & \file{no38}, \file{exact39}, \file{Standard.every_38_misses}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rebuilding the proof}
+Use the Lean~4.19.0 toolchain specified in \file{lean-toolchain}.
+No additional Lean package is needed. From the \file{lean}
+directory of the distribution run
+\begin{verbatim}
+  LEAN_NUM_THREADS=2 lake build
+  lake env lean Check.lean
+  lake env lean AuditPath.lean
+  lake env lean Audit.lean
+  lake env lean Map.lean
+  lake env lean BoardCheck.lean
+  lake env lean Distinct.lean
+\end{verbatim}
+A lower thread count reduces peak memory use. The library build
+includes the integer data. Arithmetic certificates are verified by
+proof terms checked by the Lean kernel, including reductions of
+closed Boolean tests. A search program that proposed the weights
+has no role in accepting them.
+
+The dependency traversal in \file{AuditPath.lean} reaches $18\,102$
+project declarations in $516$ modules from \file{Queen75.exact39}.
+It checks for the presence of the initial and final profile
+reductions, the three completeness theorems and the upper bound.
+The broader pass in \file{Audit.lean} starts with all project
+theorems and other safe declarations in the library, including
+private names. It covers $20\,278$ declarations in $526$ declaring
+modules, of which $16\,153$ declarations are theorems.
+The dependencies on axioms are confined to \file{propext},
+\file{Classical.choice} and \file{Quot.sound}. The two supplementary
+corollaries print their own axiom dependencies separately.
+The file \file{Map.lean} also identifies the declaring module of
+each entry in Table~\ref{tab:proof} and tests its membership in
+the dependency closure of the indexed theorem. For example,
+\file{Standard.every_38_misses} is a separate consequence of the
+lower bound.
+
+\subsection{Independent arithmetic checks}
+The supplementary programs under \file{tools/} permit smaller
+parts of the calculation to be reproduced without a Lean installation.
+They are arithmetic cross-checks. In particular the logical step
+from an arbitrary placement to the input of a finite test is part
+of the Lean proof. The programs do not establish that step on their own.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Program & Examples of checks\\
+\midrule
+\file{first_checks.py} & Reflection ranks, 88 squares, 528 deletions, energy bounds\\
+\file{check_middle.py} & 221 certificates, polynomial ranks and 10\,800 scalar trials\\
+\file{third_audit.py} & 92\,378 subsets, 158 certificates and 1\,570 pairs of extrema\\
+\file{four_audit.py} & Residue counts, paired squares and endpoint table\\
+\file{unequal_checks.py} & Moment equations, 57 quadruples and 112 endpoint tests\\
+\file{fourth_audit.py} & 240 common-pair certificates and 957 cases\\
+\file{recheck.py} & The witness and 193 certificates for 5\,570 signed triples\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts refer to different tests and include no enumeration of
+placements of $38$ queens. Some programs read the integer data from
+the source. Others regenerate finite sets directly. The run commands,
+dependencies and transcripts are included with the distribution.
+
+\subsection*{Scope and provenance}
+The formal result is the board theorem. The exposition sometimes
+combines deductions or uses a stronger intermediate lemma in place of
+two special cases, as indicated in Section~\ref{sec:third}. The
+finite proof terms and data are part of the supplementary material.
+The result concerns ordinary domination. The construction uses two
+queens in the same column and gives no matching upper bound for
+independent domination.
+
+OpenAI's ChatGPT and Codex were used extensively in developing
+the mathematical arguments, writing the formal proofs, preparing
+the arithmetic checks and drafting the manuscript.

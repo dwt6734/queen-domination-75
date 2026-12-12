@@ -1,0 +1,18 @@
+PDF pages 42
+Internal section titles 47
+Embedded fonts 26
+Links 171
+Every page contains text. All extracted words fit inside the page.
+No overfull boxes, unresolved references or missing characters reported.
+Section starts
+1 1. Introduction
+3 2. Diagonal covers and interpolation
+4 3. Reduction to nine vacancy profiles
+15 4. The common square and two excess occurrences
+21 5. The two remaining profiles with a 20 by 19 rectangle
+27 6. The last profiles and the equal diagonal counts
+32 7. The unequal split
+36 8. Integer inequalities for the last two profiles
+41 9. Formal verification and reproducibility
+42 References
+A fresh pdfLaTeX build from the 15 source files gave identical extracted text.

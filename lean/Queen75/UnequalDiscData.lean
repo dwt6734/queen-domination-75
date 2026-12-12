@@ -1,0 +1,92 @@
+import Queen75.UnequalSurvivors
+
+/-! Nonnegative integer roots retained by the quadratic test in Part IV.3.
+The first component of each row gives the zero-based index in survivors. -/
+namespace Queen75.Unequal
+
+private def roots : List (Nat × Bool × Nat × Int) :=
+  [(0, false, 0, 50568),
+   (0, false, 0, 168),
+   (0, false, 7, 24864),
+   (0, false, 9, 672),
+   (0, false, 10, 168),
+   (0, false, 11, 672),
+   (0, true, 0, 50568),
+   (0, true, 0, 168),
+   (0, true, 7, 9380),
+   (0, true, 7, 980),
+   (0, true, 8, 200),
+   (0, true, 9, 996),
+   (0, true, 15, 2868),
+   (0, true, 32, 12680),
+   (1, false, 1, 168),
+   (1, false, 11, 4648),
+   (1, false, 11, 168),
+   (2, false, 2, 168),
+   (2, false, 12, 168),
+   (3, false, 5, 672),
+   (3, false, 12, 3528),
+   (3, false, 15, 672),
+   (3, false, 86, 36456),
+   (4, false, 3, 168),
+   (4, false, 13, 168),
+   (5, false, 4, 168),
+   (5, false, 14, 34888),
+   (5, false, 14, 168),
+   (6, false, 5, 168),
+   (6, false, 15, 168),
+   (7, false, 6, 168),
+   (7, false, 16, 168),
+   (8, false, 19, 2688),
+   (8, false, 21, 2688),
+   (9, false, 7, 168),
+   (9, false, 17, 168),
+   (10, false, 8, 238728),
+   (10, false, 8, 168),
+   (10, false, 18, 168),
+   (10, false, 22, 27048),
+   (10, false, 25, 7392),
+   (10, false, 35, 7392),
+   (11, false, 9, 168),
+   (11, false, 19, 168),
+   (13, false, 3, 672),
+   (13, false, 6, 105000),
+   (13, false, 6, 840),
+   (13, false, 17, 672),
+   (18, false, 1, 672),
+   (18, false, 19, 672),
+   (20, false, 14, 1512),
+   (20, false, 16, 1512),
+   (21, false, 10, 1512),
+   (21, false, 20, 1512),
+   (22, false, 7, 672),
+   (22, false, 13, 672),
+   (22, false, 99, 48160),
+   (24, false, 13, 1512),
+   (24, false, 17, 1512),
+   (25, false, 0, 202272),
+   (25, false, 0, 672),
+   (25, false, 14, 99456),
+   (25, false, 18, 2688),
+   (25, false, 20, 672),
+   (25, false, 22, 2688),
+   (25, true, 0, 202272),
+   (25, true, 0, 672),
+   (25, true, 14, 37520),
+   (25, true, 14, 3920),
+   (25, true, 16, 800),
+   (25, true, 18, 3984),
+   (25, true, 30, 11472),
+   (25, true, 64, 50720),
+   (26, false, 11, 70952),
+   (26, false, 11, 1512),
+   (26, false, 19, 1512)]
+
+def smallCandidates : List (List Int × List Int × Bool × Nat × Int) :=
+  roots.map fun e =>
+    let p := survivors[e.1]?.getD ([],[])
+    (p.1,p.2,e.2)
+
+theorem candidates_count : smallCandidates.length = 76 := by decide +kernel
+
+end Queen75.Unequal

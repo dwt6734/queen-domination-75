@@ -1,0 +1,16 @@
+Lean 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94
+Input distribution for the main proof
+Queen75_Lean_v4.zip
+SHA-256 18e40bb64ee48e77036ffcfaf69d70717532abd4dde6fbbc58e8f1529fbe9f4c
+The archive checksum list was checked before building in a fresh directory.
+All 530 original Lean sources and all 3 original build files were compared
+byte for byte with the input archive. The two standalone corollaries and
+the declaration map are additional files, outside the library target.
+The full build was started with no .lake directory and LEAN_PATH unset.
+Command used for the recorded build
+  LEAN_NUM_THREADS=5 lake build
+To limit peak memory, the reproduction guide suggests two threads.
+The build log is build.txt. The inspection transcript is verification.txt.
+The supplementary numerical tests used Python 3.12.16 and SymPy 1.14.0.
+The indexed theorem and its two reformulations share their lower-bound proof.
+The mathematical source of the upper placement is credited in Section 1.

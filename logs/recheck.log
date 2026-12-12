@@ -1,0 +1,28 @@
+38 queens, 5623 dominated, missed [(16, 0), (58, 0)]
+39 queens, 5625 dominated, missed []
+Worked example c24_0 (169999948, 192152116, 269195076, 431932412, 95000076, 3038029, 1259154, 20589920, 9973020) 65257346 [-8244725, 1927635, -5064268] 57012621
+FourthABCData24         3 certificates   334 marks  minimum slack 24661074
+FourthABCData26         3 certificates   314 marks  minimum slack 29883392
+FourthABCData28         3 certificates   294 marks  minimum slack 9380352
+FourthABCData30         4 certificates   274 marks  minimum slack 413317
+FourthABCData32        21 certificates   254 marks  minimum slack 208292
+FourthABCData34        33 certificates   234 marks  minimum slack 310375
+FourthABCData36        23 certificates   214 marks  minimum slack 421583
+Summary FourthABC 2268 1918 90 208292
+UnequalABCData24        3 certificates   268 marks  minimum slack 26720781
+UnequalABCData26        3 certificates   252 marks  minimum slack 32511876
+UnequalABCData28        3 certificates   236 marks  minimum slack 17683601
+UnequalABCData30        4 certificates   220 marks  minimum slack 8751074
+UnequalABCData32       15 certificates   204 marks  minimum slack 698478
+UnequalABCData34       26 certificates   188 marks  minimum slack 757659
+UnequalABCData36       17 certificates   172 marks  minimum slack 152263
+Summary UnequalABC 2268 1540 71 152263
+OddData23               3 certificates   334 marks  minimum slack 35161206
+OddData25               3 certificates   314 marks  minimum slack 38684270
+OddData27               3 certificates   294 marks  minimum slack 28422113
+OddData29               3 certificates   274 marks  minimum slack 12426116
+OddData31               4 certificates   254 marks  minimum slack 5253789
+OddData33               6 certificates   234 marks  minimum slack 76298
+OddData35               6 certificates   214 marks  minimum slack 174042
+OddData37               4 certificates   194 marks  minimum slack 5320235
+Summary Odd 2496 2112 32 76298

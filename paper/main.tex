@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,enumitem,needspace}
+\usepackage[a4paper,textwidth=158mm,top=26mm,bottom=27mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,bookmarksnumbered=true,bookmarksdepth=2,hidelinks,
+ pdftitle={The domination number of the 75 by 75 queen graph},
+ pdfsubject={Graph domination, polynomial interpolation and formal verification}]{hyperref}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{1.6em}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt,leftmargin=2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Q}{Q_{75}}
+\makeatletter
+\def\leftmark{\expandafter\@firstoftwo\botmark{}{}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {1.05\baselineskip \@plus .15\baselineskip}{.36\baselineskip}
+  {\normalfont\bfseries\raggedright}}
+\def\l@section{\@tocline{1}{0pt}{0pt}{2.1em}{\normalfont}}
+\makeatother
+\title[Domination of the $75\times75$ queen graph]{The domination number of the $75\times75$ queen graph}
+\input{author}
+\date{12 December 2026}
+\subjclass[2020]{05C69, 68V15}
+\keywords{Queen graph, domination, diagonal cover, polynomial interpolation, formal verification}
+\begin{document}
+\begin{abstract}
+We prove that the domination number of the $75\times75$ queen graph
+is $39$. A putative placement of $38$ queens leaves a product of
+vacant columns and rows to be covered by diagonals alone. Perimeter
+counts and interpolation on its parity classes reduce the problem
+to nine profiles of vacant lines. In the two profiles that survive
+the first exclusions, a second split modulo four forces signed
+arithmetic progressions with a single deletion on each axis. We
+exclude these configurations by assigning integer weights to
+coordinates and diagonal labels, accounting for repeated lines and
+deleted coordinates. The proof, including the finite classifications
+and all certificate inequalities, is formalized in Lean~4.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{tools}
+\input{first}
+\input{middle}
+\input{third}
+\input{four}
+\input{unequal}
+\input{dual}
+\input{verification}
+\input{references}
+\end{document}

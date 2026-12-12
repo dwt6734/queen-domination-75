@@ -1,0 +1,162 @@
+\subsection{Signed extreme points}
+For all remaining cases reflect the two axes independently so that
+$m=n=N>0$. Here $N=A$ or $A-18$. Transposing the board preserves
+each normalized alternative of Lemma~\ref{lem:chart4} and
+Proposition~\ref{prop:unequal-band}, since the prescribed difference
+pairs are either symmetric or free within a residue class stable
+under negation. Exchange the two thresholds along with the axes.
+
+\begin{lemma}\label{lem:tops}
+Choose $x\in T,y\in R$ of largest absolute value on each axis and
+order the axes so that $p=|x|\ge q=|y|$. Then
+\[
+ 17\le q\le p\le q+4,\qquad
+ |t|\ge p-24\ (t\in T),\qquad |r|\ge q-24\ (r\in R).
+\]
+If $p=q+4$, then $-y\in R$. This conclusion holds also in the
+unequal split with even $A$ if $p=q+2$ and $x\equiv y\pmod4$.
+\end{lemma}
+\begin{proof}
+There are at most $17$ integers of either fixed parity in $[-16,16]$.
+For the fixed column $x$, at most four rows can be covered by the
+four extra entries. At least fourteen rows thus have magnitude in
+$[p-16,q]$. A gap $p-q\ge6$ gives at most six radii in this interval
+and at most twelve rows. The gap is even. When it is four, all
+fourteen signs of the seven possible radii must occur.
+
+Fix $t\in T$ and discard rows using extra labels against either
+$x$ or $t$. At least ten remain. Their magnitudes lie between
+$p-16$ and $|t|+16$. A spread $p-|t|\ge26$ allows at most four
+radii of the required parity. This proves the assertion about $T$,
+and interchanging the roles proves the one about $R$.
+
+In the last case of the lemma, at least eight elements $r\in R$
+are congruent to $-y$ modulo four by the residue bound for the
+unequal split. Now $r-x\equiv2$ and $r+x\equiv0$ modulo four.
+The extra differences are divisible by four and the extra sums
+are $2$ modulo four. Hence each such $r$ has to use $K$. Its
+magnitude lies in $[q-14,q]$. Each of the eight odd radii in this
+interval admits just one sign in the prescribed residue class.
+All must be present, in particular $-y$.
+\end{proof}
+
+For fixed $A$, the finite index of a test is the triple $(N,x,y)$.
+Run over both choices of $N$ and both signs of all magnitudes
+of parity opposite to $A$ satisfying
+\[
+ 17\le q\le p\le\min(q+4,75-A),\qquad
+ N=A-18\ \Longrightarrow\ p\le73-A .
+\]
+A triple can be tested with $-y$ replacing $y$ precisely in the
+two situations allowed by Lemma~\ref{lem:tops} in our check.
+No claim about availability of a sign in other situations is needed.
+
+\subsection{Charging the extra entries}
+For fixed $x,y$ define
+\[
+ I_T=2\sum_{i\in[q-16,p]_2}\Delta_T(i),\qquad
+ I_R=2\sum_{i\in[p-16,q]_2}\Delta_R(i).
+\]
+The lower endpoints are positive. Let $P_T(t)$ equal
+$\Delta_T(|t|)$ when $p-24\le|t|<q-16$ and zero otherwise. Define
+$P_R(r)$ analogously with $p,q$ exchanged and $\Delta_R$ in place
+of $\Delta_T$. Put
+\[
+ d(z)=U(|z|)-P_T(y-z)-P_R(x+z),\qquad
+ s(z)=U(|z|)-P_T(z-y)-P_R(z-x).
+\]
+Indeed a $t\in T$ missed by the inner sum must use an extra label
+at $(t,y)$, so $t=y-z$ for a difference or $t=z-y$ for a sum.
+At $(x,r)$ the corresponding possibilities are $r=x+z$ or $r=z-x$.
+Thus charging the two possible penalties to every extra entry
+accounts for all deficits outside the inner sums. Multiple charges
+only weaken the resulting lower bound.
+
+Define the base value
+\begin{align*}
+ b={}&2U[K]+2F[Z_A]+18(h_T+h_R)-2F[I]-38C\\
+     &-2\bigl(F(N)+J(N)\bigr)-I_T-I_R.
+\end{align*}
+A sufficient condition for \eqref{eq:target} is now
+\[
+ b+\sum_{z\in E_D}d(z)+\sum_{z\in E_S}s(z)>0.
+\]
+Let $d_j,s_j$ denote the respective minima over the signed
+integers $z\equiv j\bmod4$ with $|z|\le2M_A$. For
+$u=-18$ if $N=A$ and $u=18$ otherwise, put $L=2A-18$ and
+\[
+\begin{aligned}
+ a_j&=2d_j+s(u)+s(-L),\\
+ b_2&=d(18)+d(-18)+s(u)+s_2,\\
+ c_2&=d(L)+d(-L)+s(-L)+s_2 .
+\end{aligned}
+\]
+The three expressions minimize independently over the free slots
+in the three rows of Lemma~\ref{lem:chart4}. The two restrictions
+in Proposition~\ref{prop:unequal-band} leave only the first row
+with free differences divisible by four, or only the third row
+with a free sum congruent to two. In particular we may minimize
+twice at the same entry even if extra geometric constraints would
+forbid that coincidence.
+
+\begin{table}[ht]
+\centering
+\caption{Tests on exceptional entries. A row passes if $b$ plus the
+quantity in the second column is positive.}\label{tab:marks}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Split and $A$ & Added quantity & Triples & Tested & Certificates & Least surplus\\
+\midrule
+Equal, even & $\min(a_2,b_2,c_2)$ & 2268 & 1918 & 90 & 208292\\
+Unequal, even & $a_0$ & 2268 & 1540 & 71 & 152263\\
+Unequal, odd & $c_2$ & 2496 & 2112 & 32 & 76298\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:marks}, triples are counted separately for each
+radius and split. The tested column counts distinct stored triples.
+For each triple in the specified range, the test finds either the
+triple itself or an allowed change of sign among the stored triples.
+Each stored triple is supplied with a certificate that satisfies
+the coordinate tests and the indicated strict inequality. A single
+certificate can serve many triples. The surplus is in integer units
+of the certificate.
+
+For example, take $A=N=24$ and $(x,y)=(23,19)$ in the first row.
+The trial \file{c24_0} in \file{FourthABCData24} uses
+\[
+ (H,C,h_T,h_R)=(5\,000\,000,2\,500\,002,7\,332\,453,7\,622\,829).
+\]
+In the order of the terms defining $b$ we obtain
+\begin{align*}
+ b={}&169999948+192152116+269195076-431932412-95000076\\
+     &-2(3038029+1259154)-20589920-9973020=65257346 .
+\end{align*}
+The adjusted minima $d_2,s_2$ are both $-6638206$. The three
+possible contributions are $-8244725,1927635,-5064268$, so even the
+smallest gives a surplus of $57012621$. The other trials are checked
+by the same integer operations in \file{FourthABCComplete},
+\file{UnequalABCComplete} and \file{OddComplete}, using their
+respective data modules. The selection theorems apply the sign and
+axis transformations before invoking the bound. The arithmetic and
+the coverage of the triples can also be tested by \file{recheck.py}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A dominating set of $38$ squares must give one of the profiles in
+Table~\ref{tab:cases}. Sections~\ref{sec:middle} and~\ref{sec:third}
+exclude the first seven. For either remaining profile,
+Lemma~\ref{lem:split4} gives the split modulo four. For equal counts,
+Proposition~\ref{prop:band4} and Lemma~\ref{lem:chart4} give either
+the common pairs excluded in Section~\ref{sec:common4} or the first
+row of Table~\ref{tab:marks}. For unequal counts,
+Proposition~\ref{prop:unequal-band} gives the second or third row.
+In every row the strict inequality of Lemma~\ref{lem:dual} holds,
+a contradiction. Taking supports and extending smaller sets as in
+Section~\ref{sec:intro} proves the lower bound for every indexed
+placement. The distinct squares in \eqref{eq:witness} give equality.
+Adding unused squares gives each size through $75^2$, the largest
+possible size of an injective placement. Allowing repetitions gives
+an indexed family for every $k>39$.
+\end{proof}
