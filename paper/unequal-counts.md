@@ -286,21 +286,23 @@ If $8\in\mathcal D$, use this origin and put $`A=A_0`$. The omissions are $h=2c$
 If $8\notin\mathcal D$, subtract one from the doubled column coordinates and add one to the doubled row coordinates. This increases differences by two and leaves sums fixed. Put
 
 ```math
-A=A_0+\operatorname{sgn}(c),\qquad
+A=A_0+\mathrm{sgn}(c),\qquad
 h=\begin{cases}A& c>0,\\ -(A-18)& c<0.\end{cases}
 ```
 
 The two signs in this formula follow directly from the endpoints. For $c=k+1$, the positive column magnitudes now run from $2k+3$ to $2k+19$ in steps of two and the negative magnitudes from $2k+3$ to $2k+21$. For $c=-k-10$, the corresponding ranges are $2k+1$ to $2k+19$ and $2k+3$ to $2k+19$. The rows are the negatives of the columns. Thus the omissions are again $h,-h$.
 
-The shifted differences contain $K$ from $[-9,7]$ and the entry $4c+20=\operatorname{sgn}(c)L$. The sums contain $K$ and both $L,-L$ by the last assertion of Lemma [7.3](#lem-unequal-strip). Of the 19 entries of $\mathcal D$, ten are odd. Hence ten shifted differences are divisible by four. Nine lie in the specified copy of $K$ and one is $\operatorname{sgn}(c)L$. The remaining entry has residue two modulo four. In both cases all counts remove just one copy of each specified entry, allowing repetitions in the original lists.
+The shifted differences contain $K$ from $[-9,7]$ and the entry $4c+20=\mathrm{sgn}(c)L$. The sums contain $K$ and both $L,-L$ by the last assertion of Lemma [7.3](#lem-unequal-strip). Of the 19 entries of $\mathcal D$, ten are odd. Hence ten shifted differences are divisible by four. Nine lie in the specified copy of $K$ and one is $\mathrm{sgn}(c)L$. The remaining entry has residue two modulo four. In both cases all counts remove just one copy of each specified entry, allowing repetitions in the original lists.
 
-Finally negate the first coordinate to make both omissions $-h$, then negate both coordinates if $`h>0`$. This interchanges the two lists and multiplies both by $-\operatorname{sgn}(h)$, giving the table. Equivalently the unnormalized alternatives are obtained by the two independent sign choices on the axes. More explicitly let $\sigma=\pm1$ denote the initial column sign and $e=\pm1$ the simultaneous sign of Lemma [7.3](#lem-unequal-strip). With $\tau=0$ in the first case and $\tau=1$ in the second, the final origin in the original board is
+Finally negate the first coordinate to make both omissions $-h$, then negate both coordinates if $`h>0`$. This interchanges the two lists and multiplies both by $-\mathrm{sgn}(h)$, giving the table. Equivalently the unnormalized alternatives are obtained by the two independent sign choices on the axes. More explicitly let $\sigma=\pm1$ denote the initial column sign and $e=\pm1$ the simultaneous sign of Lemma [7.3](#lem-unequal-strip). With $\tau=0$ in the first case and $\tau=1$ in the second, the final origin in the original board is
 
 ```math
 \bigl(\sigma(p+e\tau),\,q-e\tau\bigr).
 ```
 
 Indeed the coordinates before the last reflections are $e(\sigma v-p)-\tau$ and $e(w-q)+\tau$ for an original square $(v,w)$. Thus the unit shift toggles both origin parities. The assertions for $T,R$ now follow from Lemma [6.1](equal-counts.md#lem-split4). On each selected axis at least one point of each sign has magnitude at least $A-2$. A board interval of diameter 74 containing such points lies in $[-(76-A),76-A]$. ∎
+
+The two Lean steps used in the [final reduction](../lean/Queen75/Finish.lean) are [`Unequal.strips`](../lean/Queen75/UnequalBounds.lean), which recovers the pattern of vacant coordinates, and [`Unequal.Placed.restricted`](../lean/Queen75/UnequalRestricted.lean), which gives the restrictions needed for the integer inequalities. The [supplementary calculation](../lean/tools/unequal_checks.py) checks the finite lists and the moment equations.
 
 ---
 

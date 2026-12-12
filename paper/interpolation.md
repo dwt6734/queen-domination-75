@@ -23,7 +23,7 @@ More generally, a pair of lists $D,S$ *covers* a product $X\times Y$ if the anal
 **Lemma 2.1 (Perimeter bound).** If $X,Y$ are nonempty and $D,S$ cover $X\times Y$, then
 
 ```math
-|X|+|Y|\le |\operatorname{supp}D|+|\operatorname{supp}S|+2
+|X|+|Y|\le |\mathrm{supp}\,D|+|\mathrm{supp}\,S|+2
 \le |D|+|S|+2 .
 ```
 

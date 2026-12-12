@@ -18,7 +18,7 @@ An adjoined point need not lie on the board. If $U$ is symmetric about $t$ and t
 
 First, if $m\ge39$ and one row class has 20 elements, the column classes both have size at least 19. Reflecting the rows against each class gives the same integral centre $b$ and permits closing the entire row set. By perimeter this closure has at most 38 members since $39+39$ would be tight with odd side counts. A symmetric 37-set would contain $b$ and hence put all $m$ columns into the 38 labels at that row. Thus it has size 38. For $n=37$ the added row would be $76b$, whose preimage $-74b$ is on the board, so $b=0$, making the added point its own reflection. For $n=38$ the repeated row is $76b$, again forcing $b=0$. In particular for $(m,n)=(40,38)$ the rows and, after horizontal centring, the labels are symmetric. Indeed Lemma [3.2](colour-balance.md#lem-profile-reflect) on the whole product gives horizontal symmetry, possibly about a half-integer. Formula [(3.5)](colour-balance.md#eq-profile-wide) applies with $k=38$. The gap $g$ is a positive multiple of $1/2$ and $74g\le148$ by the label span. An integral gap would put all columns in one parity by [(3.5)](colour-balance.md#eq-profile-wide), impossible. For $g=1/2$ each queen row has magnitude at most 18, and for $g=3/2$ each is divisible by three, by adding the two labels. In either case row 37 is vacant, forcing $B\ge37$ while $`B<A\le37`$.
 
-Second, suppose the rows split $19+19$ and one column class has size 20. Reflecting it against each row class gives the same integral centre $t$. Let $M$ be the size of the full column closure. It is at most 40, and the selected 20 columns are unchanged. For $`M<40`$ equation [(3.6)](#eq-profile-book) forces $t=0$. Indeed each of the $M-37$ entries of $r$ is in $[-37,37]$ or reflects into it. For $M=39$ with two added points and $\vert t\vert =1$ the sum $77t$ is impossible by their common parity, and the other bounds follow by absolute values. For odd $M$ column zero forces the common label list to be exactly the 38 vacant rows. The extreme rows $\pm37$ must be vacant since a queen row is a midpoint of two such labels. For each selected column $x$, necessarily nonzero, the extreme rows give $\operatorname{sgn}(x)37-x$ as a vacant row. If 37 is absent from the closure this injects 20 columns into one class of 19 rows. If 37 is present, applying the cover at that column to the new rows forces $-x$ to be vacant for $`\vert x\vert <37`$, and $\pm37$ already are. This gives the same contradiction. For $M=38$ the correction is zero, so the single entry of $r$ is a true repeat. This leaves $m=38$ and the repeated column is zero.
+Second, suppose the rows split $19+19$ and one column class has size 20. Reflecting it against each row class gives the same integral centre $t$. Let $M$ be the size of the full column closure. It is at most 40, and the selected 20 columns are unchanged. For $`M<40`$ equation [(3.6)](#eq-profile-book) forces $t=0$. Indeed each of the $M-37$ entries of $r$ is in $[-37,37]$ or reflects into it. For $M=39$ with two added points and $\vert t\vert =1$ the sum $77t$ is impossible by their common parity, and the other bounds follow by absolute values. For odd $M$ column zero forces the common label list to be exactly the 38 vacant rows. The extreme rows $\pm37$ must be vacant since a queen row is a midpoint of two such labels. For each selected column $x$, necessarily nonzero, the extreme rows give $\mathrm{sgn}(x)37-x$ as a vacant row. If 37 is absent from the closure this injects 20 columns into one class of 19 rows. If 37 is present, applying the cover at that column to the new rows forces $-x$ to be vacant for $`\vert x\vert <37`$, and $\pm37$ already are. This gives the same contradiction. For $M=38$ the correction is zero, so the single entry of $r$ is a true repeat. This leaves $m=38$ and the repeated column is zero.
 
 <a name="lem-profile-quartic"></a>
 
@@ -152,7 +152,7 @@ The order-two equation on the entire $40$ by $37$ product eliminates $N(J)$ from
 \end{aligned}
 ```
 
-For reproducibility, take the largest magnitude $`m_*`$ on $W,T$, an odd integer from 19 to 73. If a row $`v=\pm m_*`$ attains it, the ten positive column radii must come from $\vert v-\ell\vert$ for $\ell\in H$. Otherwise a column of magnitude $`m_*`$ must cover all 18 rows strictly inside this radius. Zero cannot serve, and each nonzero $\ell\in H$ gives only the row $`\ell-\operatorname{sgn}(\ell)m_*`$. Since $0\in H$, all 18 such rows are necessary. In both alternatives retain ten odd radii at most $`\min(37,m_*)`$ consistent with the required rows. Take every odd row of magnitude at most 73 covered at all ten radii by $H$. The limits follow from $\vert q\vert \le36$ since 19 shifted rows occupy both signs of $Z$ apart from one deletion. This proves coverage of the options tested by [`FortyExtreme`](../lean/Queen75/FortyExtreme.lean).
+For reproducibility, take the largest magnitude $`m_*`$ on $W,T$, an odd integer from 19 to 73. If a row $`v=\pm m_*`$ attains it, the ten positive column radii must come from $\vert v-\ell\vert$ for $\ell\in H$. Otherwise a column of magnitude $`m_*`$ must cover all 18 rows strictly inside this radius. Zero cannot serve, and each nonzero $\ell\in H$ gives only the row $`\ell-\mathrm{sgn}(\ell)m_*`$. Since $0\in H$, all 18 such rows are necessary. In both alternatives retain ten odd radii at most $`\min(37,m_*)`$ consistent with the required rows. Take every odd row of magnitude at most 73 covered at all ten radii by $H$. The limits follow from $\vert q\vert \le36$ since 19 shifted rows occupy both signs of $Z$ apart from one deletion. This proves coverage of the options tested by [`FortyExtreme`](../lean/Queen75/FortyExtreme.lean).
 
 Test both integral square roots for $u$ in the first identity, all 18-subsets of the allowed rows, the congruence $2h-s-u-t\equiv75\pmod{150}$, and the preceding inequality. The bounded routines in [`FortyFinalDefs`](../lean/Queen75/FortyFinalDefs.lean) return no certificate on an unhandled size. The remaining patterns belong to the 30-entry table in [`FortyPatterns`](../lean/Queen75/FortyPatterns.lean). Each cell $(x,y)$ of either product served by $J$ requires one of $y-x,y+x$. A collection of disjoint such pairs requires as many distinct labels. A label is forced if forbidding it and deleting it from the pairs would exceed the remaining budget. In 28 patterns the matching certificates exceed 19, and in two they force 19 labels with sum different from $u-h$. The checks of the pairs in [`FortyMatching`](../lean/Queen75/FortyMatching.lean) are separate from the covering of all arithmetic alternatives by the four `FortyPass` modules. ∎
 
@@ -188,18 +188,17 @@ with $c$ the nineteenth largest magnitude. All terminal cases fail the count or 
 
 **Proposition 3.9.** Up to transposition and writing the larger parity count first on each axis, the vacancy profile must be one of the following nine.
 
-```math
-\begin{array}{ccl}
-m+n & (m,n)&\text{Column and row profiles}\\
-\hline
-76 &(39,37)&((20,19),(19,18))\\
-&(38,38)&((20,18),(20,18)),\quad ((19,19),(19,19))\\
-75 &(38,37)&((20,18),(20,17)),\quad ((20,18),(19,18)),\\
-&&((19,19),(19,18))\\
-74 &(37,37)&((20,17),(20,17)),\quad ((20,17),(19,18)),\\
-&&((19,18),(19,18))\\
-\end{array}
-```
+| $m+n$ | Vacant columns | Vacant rows | Exclusion |
+| ---: | :---: | :---: | :--- |
+| 76 | $(20, 19)$ | $(19, 18)$ | [§4.2](excess-occurrences.md#prop-middle-rect) |
+| 76 | $(20, 18)$ | $(20, 18)$ | [§4.1](excess-occurrences.md#prop-middle-double) |
+| 76 | $(19, 19)$ | $(19, 19)$ | [§4.3](excess-occurrences.md#prop-middle-equal) |
+| 75 | $(20, 18)$ | $(20, 17)$ | [§4.1](excess-occurrences.md#prop-middle-double) |
+| 75 | $(20, 18)$ | $(19, 18)$ | [§5](twenty-by-nineteen.md#prop-third) |
+| 75 | $(19, 19)$ | $(19, 18)$ | [§§6–8](equal-counts.md) |
+| 74 | $(20, 17)$ | $(20, 17)$ | [§4.1](excess-occurrences.md#prop-middle-double) |
+| 74 | $(20, 17)$ | $(19, 18)$ | [§5](twenty-by-nineteen.md#prop-third) |
+| 74 | $(19, 18)$ | $(19, 18)$ | [§§6–8](equal-counts.md) |
 
 **Proof.** A total of 78 requires even side counts, so only $(40,38)$ could occur by Proposition [3.4](colour-balance.md#prop-profile-balance). We have excluded this and both possibilities at 77. At 76, a $39$ by $37$ product cannot have 20 rows of one parity by the row extension argument. At 76 and 75, Lemma [3.7](#lem-profile-mixed) excludes $19+19$ opposite a class of 20. The entries now follow by listing the splits with both parts between 17 and 20. In particular the total number of repetitions, $m+n-74$, is at most two. This is the implication formalized in [`nine_cases`](../lean/Queen75/NineCases.lean). ∎
 
