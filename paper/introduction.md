@@ -33,15 +33,17 @@ In coordinates starting at zero, the placement of [[5, p. 12]](README.md#ref-5) 
 <a name="eq-witness"></a>**(1.1)** *A cover by 39 queens*
 
 ```math
-\begin{array}{rrrrr}
-(1,23)&(3,45)&(5,59)&(7,37)&(9,17)\\
-(11,57)&(13,7)&(15,25)&(17,15)&(19,69)\\
-(21,55)&(23,5)&(25,49)&(27,43)&(29,67)\\
-(31,21)&(33,3)&(35,31)&(37,63)&(39,51)\\
-(41,41)&(43,61)&(45,33)&(47,39)&(49,13)\\
-(51,9)&(53,27)&(54,58)&(55,1)&(57,71)\\
-(59,65)&(61,11)&(63,29)&(65,19)&(67,53)\\
-(69,47)&(71,73)&(73,35)&\mathbf{(37,0)}&
+\begin{array}{rrrr}
+(1,23)&(3,45)&(5,59)&(7,37)\\
+(9,17)&(11,57)&(13,7)&(15,25)\\
+(17,15)&(19,69)&(21,55)&(23,5)\\
+(25,49)&(27,43)&(29,67)&(31,21)\\
+(33,3)&(35,31)&(37,63)&(39,51)\\
+(41,41)&(43,61)&(45,33)&(47,39)\\
+(49,13)&(51,9)&(53,27)&(54,58)\\
+(55,1)&(57,71)&(59,65)&(61,11)\\
+(63,29)&(65,19)&(67,53)&(69,47)\\
+(71,73)&(73,35)&\mathbf{(37,0)}&
 \end{array}
 ```
 
@@ -68,7 +70,7 @@ A line is *vacant* if it contains no queen. On each axis at least $37$ lines are
 
 **Table 1.** The nine possible pairs of profiles after the initial restrictions.
 
-| Number | Column profile | Row profile | Treatment |
+| Count | Columns | Rows | Proof |
 | --- | --- | --- | --- |
 | 3 | $(20,18)$ or $(20,17)$ | $(20,18)$ or $(20,17)$ | Section [4](excess-occurrences.md#sec-middle), up to transpose |
 | 1 | $(20,19)$ | $(19,18)$ | Section [4](excess-occurrences.md#sec-middle) |

@@ -33,7 +33,8 @@ Put $`p=g_{ij}`$. All queen rows are distinct. In the order $i,1-i$ for column p
 ```math
 \begin{aligned}
 &\begin{pmatrix}p&p+j\\19-p-j&19-p\end{pmatrix},\\
-&18-i\le 2p+j\le18-i+(|T|-17).
+&18-i\le 2p+j\\
+&\qquad\le18-i+(|T|-17).
 \end{aligned}
 ```
 
@@ -141,7 +142,10 @@ To verify the arithmetic, add $`(d_1+s_1)/18`$ to all rows and labels, using the
 The last two substitutions give $`10s_2=7(-455b^2-15960g^2+72h)`$ and $`x_3=12gh-440g^3`$, the latter equivalent to [(5.2)](#eq-third-cubic) by Newton's identities. Now $`P_{47}-Q_{47}+4(P_{46}-Q_{46})`$ reduces to
 
 ```math
-8g(10s_3-7175b^3-246330bg^2+1134bh).
+\begin{aligned}
+&8g\big(10s_3-7175b^3\\
+&\quad{}-246330bg^2+1134bh\big).
+\end{aligned}
 ```
 
 Solve for $`s_3`$ and put $`U_j=P_{4j}+Q_{4j}`$. Expanding $`-48U_6+25U_7+64U_8+36U_9`$ gives $-672/5$ times the difference between the two sides of [(5.3)](#eq-third-four), with $B=9b$. Both cancellations of $g$ are legitimate. The integer calculation in [`ThirdMElim`](../lean/Queen75/ThirdMElim.lean) keeps the original row origin.
@@ -149,7 +153,7 @@ Solve for $`s_3`$ and put $`U_j=P_{4j}+Q_{4j}`$. Expanding $`-48U_6+25U_7+64U_8+
 The scalar tests are invariant under $Z\mapsto-Z$ with $g\mapsto-g$ and $B$ held fixed. Thus we can test the residue $1\bmod4$. Take the ten-element subsets of $`\{-35,-31,\ldots,37\}`$ in increasing order. Retain integral means $g$ and impose [(5.2)](#eq-third-cubic). Write $`N_4`$ for the right side of [(5.3)](#eq-third-four) and $`D_4=3300g^2-15h`$. Require $`D_4\mid N_4`$, then require $`N_4/D_4`$ to be nonnegative and different from $2\bmod3$. For $`D_4=0`$ retain precisely $`N_4=0`$ and omit the quotient test. The successive counts are
 
 ```math
-92378,\qquad18478,\qquad776,\qquad22,\qquad14.
+92378,\quad18478,\quad776,\quad22,\quad14.
 ```
 
 The finite check in [`ThirdMCheck`](../lean/Queen75/ThirdMCheck.lean)–[`ThirdMTable`](../lean/Queen75/ThirdMTable.lean) branches on including or excluding each element, pruning only when too few remain. Of the fourteen sets, four contain no multiple of three, impossible for $X=Z\cup(-Z)$. In the remaining ten, $`X=B_A`$ for $A=19,21,\ldots,37$, one set per radius. This proves [(5.1)](#eq-third-band) throughout the odd case.
@@ -287,7 +291,7 @@ For coverage, take $m,M$ to be the extreme magnitudes in $T$. Loop over all $0\l
 
 The following counts give the number of certificates, the number of pairs $(m,M)$, the number requiring the deletion test, and the smallest strict margin in [(5.5)](#eq-third-margin). Even radii use the [`ThirdEvenData`](../lean/Queen75/ThirdEvenData28.lean) tables and odd radii the [`ThirdOpenData`](../lean/Queen75/ThirdOpenData21.lean) tables.
 
-| Radius $A$ | Certificates | Pairs | Split | Margin |
+| $A$ | Certs. | Pairs | Split | Min. |
 | ---: | ---: | ---: | ---: | ---: |
 | 28 | 12 | 120 | 0 | 63258 |
 | 30 | 9 | 105 | 0 | 3386 |

@@ -11,11 +11,11 @@ We now exclude the configurations of Sections [6](equal-counts.md#sec-four) and 
 Recall the sets and the two diagonal lists in translated coordinates,
 
 ```math
-\begin{aligned}
-Z_A&=\pm[A-18,A]_2,& K&=[-16,16]_2,\\
-X&=Z_A\setminus\{m\},&Y&=Z_A\setminus\{n\},\\
-D&=K\sqcup E_D,&S&=K\sqcup E_S .
-\end{aligned}
+\begin{gathered}
+Z_A=\pm[A-18,A]_2,\quad K=[-16,16]_2,\\
+X=Z_A\setminus\{m\},\quad Y=Z_A\setminus\{n\},\\
+D=K\sqcup E_D,\quad S=K\sqcup E_S .
+\end{gathered}
 ```
 
 Here $A$ is in $`[24,36]_2`$ or $`[23,37]_2`$, and each extra list has length two. Call the colour with even translated labels the first colour. Its two lists $D,S$ cover $X\times Y$ and $T\times R$. In this section $D',S'$ denote the lists of the other colour, covering $T\times Y$ and $X\times R$. All four lists have length 19. The complementary vacancy sets $T,R$ have parity opposite to $A$, sizes $18$ or $19$, and $\vert T\vert +\vert R\vert \le37$.
@@ -30,8 +30,10 @@ For a price function $f$ on nonnegative integers put $`f[U]=\sum_{u\in U} f(\ver
 
 ```math
 \begin{aligned}
-U(|y-x|)+U(|y+x|)&\le F(|x|)+F(|y|),\\
-V(|y-x|)+V(|y+x|)&\le F(|x|)+F(|y|).
+&U(|y-x|)+U(|y+x|)\\
+&\qquad\le F(|x|)+F(|y|),\\
+&V(|y-x|)+V(|y+x|)\\
+&\qquad\le F(|x|)+F(|y|).
 \end{aligned}
 ```
 
@@ -68,7 +70,8 @@ Finally take $`h_T,h_R\ge H`$ and set
 \begin{aligned}
 &U[D]+U[S]+2F[Z_A]+18(h_T+h_R)\\
 &\quad> 2F[I]+38C+\Delta_T[T]+\Delta_R[R]\\
-&\qquad{}+F(|m|)+J(|m|)+F(|n|)+J(|n|).
+&\qquad{}+F(\lvert m\rvert)+J(\lvert m\rvert)\\
+&\qquad{}+F(\lvert n\rvert)+J(\lvert n\rvert).
 \end{aligned}
 ```
 
@@ -80,7 +83,8 @@ Finally take $`h_T,h_R\ge H`$ and set
 \begin{aligned}
 &U[D]+U[S]+V[D']+V[S']\\
 &\quad{}+F[T]+F[R]+2F[Z_A]\\
-&\qquad \le 2F[I]+\rho H+F(|m|)+F(|n|).
+&\quad\le 2F[I]+\rho H\\
+&\qquad{}+F(|m|)+F(|n|).
 \end{aligned}
 ```
 
@@ -107,7 +111,8 @@ The threshold inequalities give
 ```math
 \begin{aligned}
 &F[T]+W[T]+F[R]+W[R]\\
-&\quad\ge18(h_T+h_R)+\rho H-\Delta_T[T]-\Delta_R[R].
+&\quad\ge18(h_T+h_R)+\rho H\\
+&\qquad{}-\Delta_T[T]-\Delta_R[R].
 \end{aligned}
 ```
 
@@ -155,7 +160,7 @@ For each remaining pair of extrema the check finds a certificate with two lists 
 
 Since the deficits are nonnegative, this implies [(8.3)](#eq-target) for the actual lists and every pair of omissions.
 
-| $P$ | Extrema cases | Certificates | Least surplus |
+| $P$ | Cases | Certs. | Min. |
 | --- | ---: | ---: | ---: |
 | $`\{18,-18\}`$ | 294 | 60 | 179100 |
 | $`\{L,-L\}`$ | 205 | 55 | 137748 |
@@ -163,7 +168,7 @@ Since the deficits are nonnegative, this implies [(8.3)](#eq-target) for the act
 | $`\{18,-L\}`$ | 227 | 62 | 1273693 |
 | Total | 957 | 240 | 137748 |
 
-The counts range over the seven even values $24\le A\le36$. A single certificate can contain the required lists for several pairs of extrema. The tests in [`FourthLPCert`](../lean/Queen75/FourthLPCert.lean) and [`FourthLPSupport`](../lean/Queen75/FourthLPSupport.lean) are applied in [`FourthLPApply`](../lean/Queen75/FourthLPApply.lean). The integer margins can also be recomputed directly from the 28 data modules with [`tools/fourth_audit.py`](../lean/tools/fourth_audit.py).
+For each pair, the columns give the number of extrema cases, the number of certificates and the least surplus. The counts range over the seven even values $24\le A\le36$. A single certificate can contain the required lists for several pairs of extrema. The tests in [`FourthLPCert`](../lean/Queen75/FourthLPCert.lean) and [`FourthLPSupport`](../lean/Queen75/FourthLPSupport.lean) are applied in [`FourthLPApply`](../lean/Queen75/FourthLPApply.lean). The integer margins can also be recomputed directly from the 28 data modules with [`tools/fourth_audit.py`](../lean/tools/fourth_audit.py).
 
 ## 8.4 Signed extreme points
 
@@ -215,8 +220,10 @@ The lower endpoints are positive. Let $`P_T(t)`$ equal $`\Delta_T(\vert t\vert )
 
 ```math
 \begin{aligned}
-d(z)&=U(|z|)-P_T(y-z)-P_R(x+z),\\
-s(z)&=U(|z|)-P_T(z-y)-P_R(z-x).
+d(z)&=U(|z|)-P_T(y-z)\\
+&\quad{}-P_R(x+z),\\
+s(z)&=U(|z|)-P_T(z-y)\\
+&\quad{}-P_R(z-x).
 \end{aligned}
 ```
 
@@ -252,30 +259,38 @@ The three expressions minimize independently over the free slots in the three ro
 
 <a name="tab-marks"></a>
 
-**Table 2.** Tests on exceptional entries. A row passes if $b$ plus the quantity in the second column is positive.
+**Table 2.** Tests on exceptional entries. In each case we require $b$ plus the indicated quantity to be positive.
 
-| Split and $A$ | Added quantity | Triples | Tested | Certificates | Least surplus |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Equal, even | $`\min(a_2,b_2,c_2)`$ | 2268 | 1918 | 90 | 208292 |
-| Unequal, even | $`a_0`$ | 2268 | 1540 | 71 | 152263 |
-| Unequal, odd | $`c_2`$ | 2496 | 2112 | 32 | 76298 |
+| Case | Split and $A$ | Add to $b$ |
+| ---: | --- | --- |
+| 1 | Equal, even | $`\min(a_2,b_2,c_2)`$ |
+| 2 | Unequal, even | $`a_0`$ |
+| 3 | Unequal, odd | $`c_2`$ |
 
-In Table [2](#tab-marks), triples are counted separately for each radius and split. The tested column counts distinct stored triples. For each triple in the specified range, the test finds either the triple itself or an allowed change of sign among the stored triples. Each stored triple is supplied with a certificate that satisfies the coordinate tests and the indicated strict inequality. A single certificate can serve many triples. The surplus is in integer units of the certificate.
+| Case | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: |
+| Triples | 2268 | 2268 | 2496 |
+| Tested | 1918 | 1540 | 2112 |
+| Certs. | 90 | 71 | 32 |
+| Min. | 208292 | 152263 | 76298 |
 
-For example, take $A=N=24$ and $(x,y)=(23,19)$ in the first row. The trial [`c24_0`](certificate.md) in [`FourthABCData24`](../lean/Queen75/FourthABCData24.lean) uses
+In Table [2](#tab-marks), triples are counted separately for each radius and split. The row labelled *Tested* counts distinct stored triples. For each triple in the specified range, the test finds either the triple itself or an allowed change of sign among the stored triples. Each stored triple is supplied with a certificate that satisfies the coordinate tests and the indicated strict inequality. A single certificate can serve many triples. The final two rows give the certificate count and the least surplus in integer units of the certificate.
+
+For example, take $A=N=24$ and $(x,y)=(23,19)$ in Case 1. The trial [`c24_0`](certificate.md) in [`FourthABCData24`](../lean/Queen75/FourthABCData24.lean) uses
 
 ```math
-\begin{gathered}
-(H,C,h_T,h_R)=\\
-(5\,000\,000,2\,500\,002,7\,332\,453,7\,622\,829).
-\end{gathered}
+\begin{aligned}
+H&=5\,000\,000,\quad C=2\,500\,002,\\
+h_T&=7\,332\,453,\quad h_R=7\,622\,829.
+\end{aligned}
 ```
 
 In the order of the terms defining $b$ we obtain
 
 ```math
 \begin{aligned}
-b={}&169999948+192152116+269195076\\
+b={}&169999948+192152116\\
+&+269195076\\
 &-431932412-95000076\\
 &-2(3038029+1259154)\\
 &-20589920-9973020\\

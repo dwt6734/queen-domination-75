@@ -101,30 +101,31 @@ In particular $`E_1(v)=-v_1`$. For $1\le l\le4$, take first $(v,w,\epsilon)=(r,y
 
 ```math
 \begin{aligned}
-&\sum_{i+j+c+e=l}\Bigl(\epsilon^i E_i(f)E_j(g)H_c(v)H_e(w)\\
-&\quad{}\cdot[T^{k+c}](1-T)^{10-i}(1+T)^{8-j}\Bigr)=0 .
+&\sum_{i{+}j{+}c{+}e{=}l}\Bigl(\epsilon^i E_i(f)E_j(g)H_c(v)H_e(w)\\
+&{}\cdot[T^{k+c}](1-T)^{10-i}(1+T)^{8-j}\Bigr)=0 .
 \end{aligned}
 ```
 
 Indeed multiply the vanishing polynomial on the rectangle by $V^{9-k}U^{l+k-10}$, with $V$ the first coordinate and $U$ the second. In the interpolation sum a monomial of bidegree $(9+c,8+e)$ contributes $`H_c(v)H_e(w)`$, which gives [(7.3)](#eq-unequal-row). This also yields the uncentred order-one equation above.
 
-After substitution from preceding orders each row is linear in the power sums of the current order. The following table gives the columns to solve for, the row numbers counted from one, and the determinants in the stated order.
+After substitution from preceding orders each row is linear in the power sums of the current order. The following table gives the columns to solve for, the number of rows used starting with the first, and the determinants in the stated order.
 
-| $l$ | Columns | Rows | Determinant |
+| $l$ | Columns | Rows | $\det M$ |
 | ---: | :--- | :--- | ---: |
-| 1 | $`x_1,y_1`$ | $1,2$ | $-19600$ |
-| 2 | $`u_2,x_2`$, $`y_2,f_2`$ | $1,\ldots,4$ | $2160900$ |
-| 3 | $`r_3,u_3`$, $`x_3,y_3`$, $`f_3,g_3`$ | $1,\ldots,6$ | $-94119200/9$ |
-| 4 | $`r_4,u_4`$, $`x_4,y_4`$, $`f_4,g_4`$ | $1,\ldots,6$ | $3241350$ |
+| 1 | $`x_1,y_1`$ | 2 | $-19600$ |
+| 2 | $`u_2,x_2`$, $`y_2,f_2`$ | 4 | $2160900$ |
+| 3 | $`r_3,u_3`$, $`x_3,y_3`$, $`f_3,g_3`$ | 6 | $-94119200/9$ |
+| 4 | $`r_4,u_4`$, $`x_4,y_4`$, $`f_4,g_4`$ | 6 | $3241350$ |
 
 For clarity, a direct way to evaluate the table is to form the left sides $P$ of the indicated rows, put $b=P(0)$ with the listed columns zero, and form column $i$ of $M$ as $`P(e_i)-b`$. Substitute $-M^{-1}b$ into all subsequent rows. With $`F=f_1`$ and $`G=g_1`$ the first two orders give
 
 ```math
 \begin{aligned}
-2y_1&=F+G,\quad 2x_1=G-F,\quad u_2=Q,\\
+2y_1&=F+G,\; 2x_1=G-F,\; u_2=Q,\\
 140 y_2&=35F^2-70FG+55G^2\\
-&\quad{}-20W+112Q,\\
-350 f_2&=35F^2-55G^2+440W+126Q .
+&\;{}-20W+112Q,\\
+350 f_2&=35F^2-55G^2\\
+&\quad{}+440W+126Q .
 \end{aligned}
 ```
 
@@ -159,7 +160,8 @@ For each pair draw the bipartite graph with one edge $(w-v,w+v)$ per $(v,w)\in r
 ```math
 \begin{aligned}
 b'&=42280Q-a_2z,\\
-c'&=a_1z^2-a_3zQ+43806Q^2-367500J .
+c'&=a_1z^2-a_3zQ\\
+&\quad{}+43806Q^2-367500J .
 \end{aligned}
 ```
 
@@ -276,7 +278,7 @@ where $D',S'$ are two-entry lists. With $B=A-18$, $L=2A-18$ we may take $`m=n\in
 | $A$ | $24,26,\ldots,36$ | $23,25,\ldots,37$ |
 | $D'$ | $`\{v,w\}`$ | $`\{L,-L\}`$ |
 | $S'$ | $`\{\delta,-L\}`$ | $`\{v,-L\}`$ |
-| Modulo four | $v,w\equiv0$ | $v\equiv2$ |
+| Mod 4 | $v,w\equiv0$ | $v\equiv2$ |
 
 Here $\delta=-18$ for $n=A$ and $\delta=18$ for $n=B$. In the even case the origin has original parities $(i,j)$, in the odd case $(j,i)$. The complementary sets $T,R$ each have size 18, are of parity opposite to $A$, and have between eight and ten entries in each of their two residue classes modulo four. All translated board coordinates have absolute value at most $76-A$.
 
@@ -287,8 +289,10 @@ If $8\in\mathcal D$, use this origin and put $`A=A_0`$. The omissions are $h=2c$
 If $8\notin\mathcal D$, subtract one from the doubled column coordinates and add one to the doubled row coordinates. This increases differences by two and leaves sums fixed. Put
 
 ```math
-A=A_0+\mathrm{sgn}(c),\qquad
-h=\begin{cases}A& c>0,\\ -(A-18)& c<0.\end{cases}
+\begin{aligned}
+A&=A_0+\mathrm{sgn}(c),\\
+h&=\begin{cases}A& c>0,\\ -(A-18)& c<0.\end{cases}
+\end{aligned}
 ```
 
 The two signs in this formula follow directly from the endpoints. For $c=k+1$, the positive column magnitudes now run from $2k+3$ to $2k+19$ in steps of two and the negative magnitudes from $2k+3$ to $2k+21$. For $c=-k-10$, the corresponding ranges are $2k+1$ to $2k+19$ and $2k+3$ to $2k+19$. The rows are the negatives of the columns. Thus the omissions are again $h,-h$.

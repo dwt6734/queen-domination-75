@@ -11,7 +11,7 @@ The colour of $(x,y)$ is $x+y\bmod 2$. Its two diagonal labels are $d=y-x$ and $
 ```math
 \begin{aligned}
 &(x,y)\in X_i\times Y_j\\
-&\quad\Longrightarrow\quad y-x\in D_{i+j}\quad\text{or}\quad y+x\in S_{i+j}.
+&\;\Longrightarrow\; y-x\in D_{i+j}\;\text{or}\; y+x\in S_{i+j}.
 \end{aligned}
 ```
 
@@ -25,8 +25,9 @@ More generally, a pair of lists $D,S$ *covers* a product $X\times Y$ if the anal
 
 ```math
 \begin{aligned}
-|X|+|Y|&\le |\mathrm{supp}\,D|+|\mathrm{supp}\,S|+2\\
-&\le |D|+|S|+2 .
+&|X|+|Y|\\
+&\quad\le |\mathrm{supp}\,D|+|\mathrm{supp}\,S|+2\\
+&\quad\le |D|+|S|+2 .
 \end{aligned}
 ```
 

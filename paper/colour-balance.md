@@ -23,7 +23,8 @@ For the squares, centring both axes makes them equal and the common labels symme
 ```math
 \begin{aligned}
 P_i&=C_{k,k}(a-1-i+r),\\
-Q_i&=C_{k-r,k}(a-1-i)-C_{k,k-r}(a-1-i).
+Q_i&=C_{k-r,k}(a-1-i)\\
+&\quad{}-C_{k,k-r}(a-1-i).
 \end{aligned}
 ```
 
@@ -78,8 +79,8 @@ For $g=1$, write $B(A,F)$ for the integers $s$ satisfying
 
 ```math
 \begin{cases}
-A-18\le |s|\le A & s\equiv A\pmod{2},\\
-F-17\le |s|\le F-1 & s\not\equiv A\pmod{2} .
+A-18\le |s|\le A & s-A\text{ even},\\
+F-17\le |s|\le F-1 & s-A\text{ odd}.
 \end{cases}
 ```
 
@@ -98,7 +99,8 @@ Let $\mu(l)$ count intervals of radius 18 containing $l$, with centres $\pm(A-F)
 
 ```math
 \begin{aligned}
-c(l)&=l^2\mathbf{1}_{|l|\le18}+800I\mathbf{1}_{|l|=18+|A-F|},\\
+c(l)&=l^2\mathbf{1}_{\lvert l\rvert \le18}\\
+&\quad{}+800I\mathbf{1}_{\lvert l\rvert =18+\lvert A-F\rvert },\\
 e(l)&=\max(0,800\mu(l)-c(l)).
 \end{aligned}
 ```
@@ -113,7 +115,16 @@ The pointwise estimate in [`ExPoint`](../lean/Queen75/ExPoint.lean) is
 \end{aligned}
 ```
 
-One direct finite verification loops over the indicated ranges of $A,F$ with matching parity, and $-74\le s,t\le74$ of matching parity, sufficient for actual queens since the centres lie within the board. The formal proof uses interval inequalities for all integers. The credit sum over distinct even labels in one direction is at most $2280+1600I$. Keeping just one occurrence per label in the nonnegative terms gives $`2C_B+800\cdot70\le20\cdot3200+2(2280+1600I)`$. Thus $`C_R+C_B\le8218+1600I`$, a contradiction.
+One direct finite verification loops over the indicated ranges of $A,F$ with matching parity, and $-74\le s,t\le74$ of matching parity, sufficient for actual queens since the centres lie within the board. The formal proof uses interval inequalities for all integers. The credit sum over distinct even labels in one direction is at most $2280+1600I$. Keeping just one occurrence per label in the nonnegative terms gives
+
+```math
+\begin{aligned}
+&2C_B+800\cdot70\\
+&\quad\le20\cdot3200+2(2280+1600I).
+\end{aligned}
+```
+
+Thus $`C_R+C_B\le8218+1600I`$, a contradiction.
 
 Both colours now have 19 queens. Each vacancy count is at most 21, and equality would force a tight $21$ by $19$ rectangle since the other axis has at least 37 entries. This violates tight parity. The lower bound 17 follows at once. ∎
 

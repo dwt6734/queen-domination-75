@@ -84,7 +84,17 @@ The fourth-order relation is
 \end{aligned}
 ```
 
-where $`h=19(N(L_0)-N(L_1))-vw`$. We specify the elimination for reproducibility. Rescale by $x\mapsto38x$, $y\mapsto38y-v$, $\ell\mapsto38\ell-v$. The column square sums are $76q+380(w\mp z)^2$ and both row square sums are $76q+19z^2$. The label square sums $u,p$ satisfy $5(u+p)=-1406q+133570w^2+126540z^2$ and $u-p=76h$. In [(2.2)](interpolation.md#eq-interpolation) use the pairs $(r,\vert U\vert -1-i)=(3,18),(4,16),(4,18)$ on each small product and $(4,36),(4,38)$ on the full product. Substitute the displayed moments, zero odd column moments and the scaled first moments $\pm19z,\pm19w$ for rows and labels. These 14 equations are linear in the remaining third and fourth power sums. Eliminating them gives [(3.9)](#eq-profile-quartic). The coefficient expansion is checked in [`HighMoments`](../lean/Queen75/HighMoments.lean), the polynomial cancellation in [`Eliminate`](../lean/Queen75/Eliminate.lean), and its application to extended products in [`AbstractQuartic`](../lean/Queen75/AbstractQuartic.lean).
+where $`h=19(N(L_0)-N(L_1))-vw`$. We specify the elimination for reproducibility. Rescale by $x\mapsto38x$, $y\mapsto38y-v$, $\ell\mapsto38\ell-v$. The column square sums are $76q+380(w\mp z)^2$ and both row square sums are $76q+19z^2$. The label square sums $u,p$ satisfy
+
+```math
+\begin{aligned}
+5(u+p)={}&-1406q+133570w^2\\
+&+126540z^2,\\
+u-p={}&76h.
+\end{aligned}
+```
+
+In [(2.2)](interpolation.md#eq-interpolation) use the pairs $(r,\vert U\vert -1-i)=(3,18),(4,16),(4,18)$ on each small product and $(4,36),(4,38)$ on the full product. Substitute the displayed moments, zero odd column moments and the scaled first moments $\pm19z,\pm19w$ for rows and labels. These 14 equations are linear in the remaining third and fourth power sums. Eliminating them gives [(3.9)](#eq-profile-quartic). The coefficient expansion is checked in [`HighMoments`](../lean/Queen75/HighMoments.lean), the polynomial cancellation in [`Eliminate`](../lean/Queen75/Eliminate.lean), and its application to extended products in [`AbstractQuartic`](../lean/Queen75/AbstractQuartic.lean).
 
 For completeness, [`QuarticEnd`](../lean/Queen75/QuarticEnd.lean) first bounds the left side of [(3.8)](#eq-profile-aggregate) between $380\cdot70300$ and $380\cdot76300$. With $w$ odd and $19\nmid w$, the pairs $(\vert z\vert ,\vert w\vert )$ are confined to
 
@@ -108,7 +118,10 @@ There is no presumption that the translated $H$ is symmetric. Put $B=H\cap(-H)$.
 Consequently Lemma [3.3](colour-balance.md#lem-profile-radii) supplies a finite list of triples $(Z,h,H)$. For each even $Z$ take each symmetric solution and all choices $h\in Z$. For an ordered pair of solutions $K,K'$ on that $Z$, take $u\in K\setminus K'$ and $v\in K'\setminus K$ with $`u<v`$, and include
 
 ```math
-h=-(u+v)/2,\qquad H=(K\setminus\{-u\})\cup\{v\}.
+\begin{aligned}
+h&=-(u+v)/2,\\
+H&=(K\setminus\{-u\})\cup\{v\}.
+\end{aligned}
 ```
 
 This list of 528 entries may overcount. Its completeness follows from the two completions just proved ([`FortySym`](../lean/Queen75/FortySym.lean), [`FortyH`](../lean/Queen75/FortyH.lean), [`LiftRectangle`](../lean/Queen75/LiftRectangle.lean)).
@@ -169,8 +182,10 @@ The order-two equation on the entire $40$ by $37$ product eliminates $N(J)$ from
 ```math
 \begin{aligned}
 &20(70300+75q^2)\\
-&\quad\le 3N(Z)+723N(W)+720h^2-720N(T)\\
-&\qquad{}-740(s+u-t)^2+20(s+u-h)^2 .
+&\quad\le 3N(Z)+723N(W)\\
+&\qquad{}+720h^2-720N(T)\\
+&\qquad{}-740(s+u-t)^2\\
+&\qquad{}+20(s+u-h)^2 .
 \end{aligned}
 ```
 
@@ -191,7 +206,10 @@ We therefore have $a=b$. The three repeated column occurrences sum to $78a$, so 
 The only split by Lemma [3.7](#lem-profile-mixed) is $(20+19)\times(20+18)$. The row extension argument puts the repeated row at zero. Centre the 20 columns and use the sign convention $x-y,x+y$ in this paragraph. The two classes of size 20 become a common set $Z$ by Lemma [3.2](colour-balance.md#lem-profile-reflect). Denote the other 19 columns by $T$ and the other 18 rows by $R$. The latter are symmetric. A symmetric label set $K$ serves $Z\times Z$ and $T\times R$, and a second set $H$ serves $T\times Z$ and $Z\times R$. Both have 19 distinct entries. The energy bound is
 
 ```math
-2N(Z)+N(T)+N(R)+N(K)+N(H)\ge70300 .
+\begin{aligned}
+&2N(Z)+N(T)+N(R)\\
+&\quad{}+N(K)+N(H)\ge70300 .
+\end{aligned}
 ```
 
 Indeed the two label sets again count the queen coordinate energy and the two repeated column occurrences contribute nonnegative squares after translation.
@@ -210,7 +228,7 @@ with $c$ the nineteenth largest magnitude. All terminal cases fail the count or 
 
 **Proposition 3.9.** Up to transposition and writing the larger parity count first on each axis, the vacancy profile must be one of the following nine.
 
-| $m+n$ | Vacant columns | Vacant rows | Exclusion |
+| $m+n$ | Columns | Rows | Proof |
 | ---: | :---: | :---: | :--- |
 | 76 | $(20, 19)$ | $(19, 18)$ | [§4.2](excess-occurrences.md#prop-middle-rect) |
 | 76 | $(20, 18)$ | $(20, 18)$ | [§4.1](excess-occurrences.md#prop-middle-double) |

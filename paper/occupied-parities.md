@@ -81,17 +81,19 @@ These pairs represent cells in odd columns and even rows. Split each list by the
 Here are the complete small arithmetic tests for the four remaining entries $a,b,c,d'$ in the indicated order. Put $`B=\sum_{i<p}z_i-\sum_{i<q}z_i`$ and $`E=2(\sum_{i<p}z_i^2+\sum_{i<q}z_i^2)`$. Require
 
 ```math
-\begin{gathered}
-B+a+c=T,\qquad -B+b+d'=uT,\\
-E+a^2+b^2+c^2+(d')^2=70300+2uT^2.
-\end{gathered}
+\begin{aligned}
+&B+a+c=T,\qquad -B+b+d'=uT,\\
+&E+a^2+b^2+c^2+(d')^2\\
+&\qquad=70300+2uT^2.
+\end{aligned}
 ```
 
 For $\epsilon=0$, the two remaining pairs of indices are $(p,q)$ and $(q,p)$ in their respective signs. Up to exchanging directions this forces $`(a,c)=(z_p,-z_q)`$ or $`(a,d')=(z_p,-z_p)`$. For $\epsilon=1$ each pair has two additional neighbours obtained by increasing one index by one. Their label sums are $74,-74$ in some order, whereas the original sum has smaller magnitude. If $\vert r\vert =37$ the two original pairs each require a label, and the two surviving neighbours force the same direction in both signs. Otherwise both neighbours must be met in each sign, forcing
 
 ```math
 \begin{gathered}
-(a,b,c,d')=(z_{p+i},z_{q+i},-z_{q+j},-z_{p+j}),\\
+a=z_{p+i},\quad b=z_{q+i},\\
+c=-z_{q+j},\quad d'=-z_{p+j},\\
 i,j\in\{0,1\}.
 \end{gathered}
 ```

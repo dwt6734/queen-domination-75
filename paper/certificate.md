@@ -65,7 +65,10 @@ Put $`I=\{-55,\ldots,55\}`$ and $\rho=\vert T\vert +\vert R\vert -36$. There are
 For a fixed pair $(t,z)$ in the support of the weights, a diagonal meets [at most one](../lean/Queen75/FourthLPCharge.lean#L22-L32) of the four sign choices since $t\ne z$. Each element of $T$ of magnitude $t$ therefore requires two labels against $\pm z$ in $Y$, allowing a loss of at most two labels in total when $z=24$. The same count applies to $R$ against $X$. Average these counts before weighting them, since the two products share the same lists. There are 38 label occurrences, so
 
 ```math
-V[D']+V[S']\ge W[T]+W[R]-2J(24)-38C.
+\begin{aligned}
+&V[D']+V[S']\\
+&\quad\ge W[T]+W[R]-2J(24)-38C.
+\end{aligned}
 ```
 
 ### Accounting for the small radii
@@ -75,7 +78,8 @@ Take $`(h_T,h_R)=(7\,332\,453,7\,622\,829)`$ and set $`\Delta_B(i)=\max(0,h_B-F(
 ```math
 \begin{aligned}
 &F[T]+W[T]+F[R]+W[R]\\
-&\quad\ge 18(h_T+h_R)+\rho H-\Delta_T[T]-\Delta_R[R].
+&\quad\ge 18(h_T+h_R)+\rho H\\
+&\qquad{}-\Delta_T[T]-\Delta_R[R].
 \end{aligned}
 ```
 
@@ -101,7 +105,8 @@ where
 b={}&2U[K]+2F[Z]+18(h_T+h_R)\\
 &-2F[I]-38C-2(F(24)+J(24))\\
 &-I_T-I_R\\
-={}&169999948+192152116+269195076\\
+={}&169999948+192152116\\
+&+269195076\\
 &-431932412-95000076\\
 &-2(3038029+1259154)\\
 &-20589920-9973020\\
@@ -115,16 +120,18 @@ A residual column of magnitude 1 must use an extra label against row $19$, since
 
 ```math
 \begin{aligned}
-d(z)&=U(|z|)-P_T(|19-z|)-P_R(|23+z|),\\
-s(z)&=U(|z|)-P_T(|19-z|)-P_R(|23-z|).
+d(z)&=U(\lvert z\rvert)-P_T(\lvert 19-z\rvert)\\
+&\quad{}-P_R(\lvert 23+z\rvert),\\
+s(z)&=U(\lvert z\rvert)-P_T(\lvert 19-z\rvert)\\
+&\quad{}-P_R(\lvert 23-z\rvert).
 \end{aligned}
 ```
 
 Any multiple charge decreases the adjusted total. Over the 52 signed candidates $z\equiv2\pmod{4}$, $\vert z\vert \le104$, the minima are $d(-26)=s(26)=-6\,638\,206$. For instance $U(26)=-4\,015\,377$, and the difference $-26$ incurs only the row penalty $`P_R(3)=2\,622\,829`$.
 
-The cells $(-24,6),(6,-24)$ force the sum $-18$ or both differences $\pm30$. The cells $(-24,-6),(-6,-24)$ force the sum $-30$ or both differences $\pm18$. Minimizing every free entry independently gives the three bounds below.
+The cells $(-24,6),(6,-24)$ force the sum $-18$ or both differences $\pm30$. The cells $(-24,-6),(-6,-24)$ force the sum $-30$ or both differences $\pm18$. Minimizing every free entry independently gives the following lower bounds on the adjusted total.
 
-| Extra differences | Extra sums | Lower bound on adjusted total |
+| $`E_D`$ | $`E_S`$ | Lower bound |
 | --- | --- | ---: |
 | Both free | $-18,-30$ | $-8\,244\,725$ |
 | $18,-18$ | $-18$ and one free | $1\,927\,635$ |

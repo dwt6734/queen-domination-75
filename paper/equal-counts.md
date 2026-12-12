@@ -17,10 +17,11 @@ Write the numbers of queens by column and row parity, in that order, as the entr
 There are 38 even and 37 odd lines on either axis. At least 19 even and 18 odd lines are occupied. Hence each of $`a_0+b_0`$ and $`a_0+19-b_0`$ lies between 19 and 20. Adding gives $`a_0=10`$ and then $`b_0\in\{9,10\}`$. Choose the off-diagonal position $(i,j)$ with entry 9. The numbers of queens on the two corresponding classes of lines are precisely $19-i$ and $19-j$. Each attains the lower bound on the number of distinct occupied lines in its class. Consequently
 
 ```math
-\begin{gathered}
-|X_i|=|Y_j|=19,\\
-(|X_j|,|Y_i|)\in\{(18,18),(18,19),(19,18)\}.
-\end{gathered}
+\begin{aligned}
+&|X_i|=|Y_j|=19,\\
+&(|X_j|,|Y_i|)\\
+&\quad\in\{(18,18),(18,19),(19,18)\}.
+\end{aligned}
 ```
 
 The nine queens of type $(i,j)$ have distinct columns and distinct rows. We call them the matching queens. Both $`X_i\times Y_j`$ and $`X_j\times Y_i`$ use colour one.
@@ -54,7 +55,7 @@ d+s\equiv0\pmod{2},\qquad |d-s|\le3.
 \end{gathered}
 ```
 
-The first two columns below list the surviving tuples. To compute the last columns put $`M=\vert X_j\vert`$, $`N=\vert Y_i\vert`$, and let $k,l$ count their parts in residues $a+1,b+1$. For $`1\le k<M`$, $`1\le l<N`$, $0\le u,v\le19$ impose
+The first two columns below list the surviving tuples. To compute the counts put $`M=\vert X_j\vert`$, $`N=\vert Y_i\vert`$, and let $k,l$ count their parts in residues $a+1,b+1$. For $`1\le k<M`$, $`1\le l<N`$, $0\le u,v\le19$ impose
 
 ```math
 \begin{aligned}
@@ -64,13 +65,13 @@ The first two columns below list the surviving tuples. To compute the last colum
 \end{aligned}
 ```
 
-Here $u,v$ are the colour-zero counts for $(a,b+1)$. At $(a+1,b)$ only the difference residue changes. The entries count surviving $(k,l,u,v)$ for each choice of $(M,N)$.
+Here $u,v$ are the colour-zero counts for $(a,b+1)$. At $(a+1,b)$ only the difference residue changes. The entries count surviving $(k,l,u,v)$ for each choice of $(M,N)$. The two choices $(19,18)$ and $(18,19)$ give identical counts in each row, shown in the last column.
 
-| $(x,y)$ | $(d,s)$ | $(18,18)$ | $(19,18)$ | $(18,19)$ |
-| --- | --- | ---: | ---: | ---: |
-| $(10,10)$ | $(9,9)$ or $(10,10)$ | 36 | 24 | 24 |
-| $(10,10)$ | $(9,11)$ or $(11,9)$ | 12 | 0 | 0 |
-| $(11,11)$ | $(9,11)$ or $(11,9)$ | 0 | 0 | 0 |
+| $x=y$ | $(d,s)$ | $M=N=18$ | $M+N=37$ |
+| ---: | --- | ---: | ---: |
+| 10 | $(9,9)$ or $(10,10)$ | 36 | 24 |
+| 10 | $(9,11)$ or $(11,9)$ | 12 | 0 |
+| 11 | $(9,11)$ or $(11,9)$ | 0 | 0 |
 
 Counts are per choice in the second column. In the row with 12, $`k\in\{8,9,10\}`$, $`u,v\in\{9,10\}`$ and $l=18-k$ for $d=9$, $l=k$ for $s=9$. These tests use only the binomial expansion of $P$. They combine the reductions of [`FourSplit`](../lean/Queen75/FourSplit.lean), [`FourRepeat`](../lean/Queen75/FourRepeat.lean) and [`FourUniform`](../lean/Queen75/FourUniform.lean). ∎
 
@@ -82,12 +83,14 @@ Suppose $d=s$. Translate by subtracting centres $p,q$ on the column and row axes
 
 <a name="lem-complete4"></a>
 
-**Lemma 6.2.** There are integers $p\equiv i$, $q\equiv j$ modulo two and a symmetric set $J$ of nine multiples of four, containing zero, with the following properties. The two nine-entry diagonal lists become $J$ in both directions. There is a symmetric ten-point set $W$ of a single even residue modulo four, covered on $W\times W$ by $J,J$. Except for a central case specified below there is a second such set $V$ of the other even residue, covered on $V\times V$ by $J,J$. The vacancy pieces are as follows.
+**Lemma 6.2.** There are integers $p\equiv i$, $q\equiv j$ modulo two and a symmetric set $J$ of nine multiples of four, containing zero, with the following properties. The two nine-entry diagonal lists become $J$ in both directions. There is a symmetric ten-point set $W$ of a single even residue modulo four, covered on $W\times W$ by $J,J$. Except for a central case specified below there is a second such set $V$ of the other even residue, covered on $V\times V$ by $J,J$. The two columns of the table give the vacancy sets for the two choices of $(d,s)$.
 
-| $(d,s)$ | major columns | major rows | minor columns | minor rows |
-| --- | --- | --- | --- | --- |
-| $(9,9)$ | $W$ | $W$ | $`V\setminus\{m\}`$ | $`V\setminus\{n\}`$ |
-| $(10,10)$ | $W$ | $V$ | $`V\setminus\{m\}`$ | $`W\setminus\{n\}`$ |
+| Vacancy set | $(9,9)$ | $(10,10)$ |
+| --- | :---: | :---: |
+| Major columns | $W$ | $W$ |
+| Major rows | $W$ | $V$ |
+| Minor columns | $`V\setminus\{m\}`$ | $`V\setminus\{m\}`$ |
+| Minor rows | $`V\setminus\{n\}`$ | $`W\setminus\{n\}`$ |
 
 In the central case $(d,s)=(9,9)$ and both minor sets equal $J$.
 

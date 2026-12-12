@@ -9,7 +9,7 @@
 On the board $`B=\{0,\ldots,74\}^2`$, a set $A\subseteq B$ dominates if for every $(x,y)\in B$ there is a queen $(u,v)\in A$ such that
 
 ```math
-x=u \quad\text{or}\quad y=v \quad\text{or}\quad |x-u|=|y-v|.
+x=u \;\text{or}\; y=v \;\text{or}\; \lvert x-u\rvert =\lvert y-v\rvert .
 ```
 
 **[Theorem 1.1](introduction.md#thm-main).** There exists a dominating set of $k$ distinct squares if and only if
@@ -43,7 +43,7 @@ Section, theorem and equation numbers agree with the PDF. Section 3 is divided i
 Let $X_i,Y_j$ denote the vacant columns and rows of parities $i,j$. Let $D_c,S_c$ be the multisets of differences $v-u$ and sums $v+u$ of the queens of colour $c$. For each colour form the polynomial
 
 ```math
-P_c(x,y)=\prod_{d\in D_c}(y-x-d)\prod_{s\in S_c}(y+x-s).
+P_c(x,y)=\!\prod_{d\in D_c}(y-x-d)\!\prod_{s\in S_c}(y+x-s).
 ```
 
 Since diagonals preserve colour, $P_0$ vanishes on both $X_0\times Y_0$ and $X_1\times Y_1$, while $P_1$ vanishes on both $X_0\times Y_1$ and $X_1\times Y_0$. Each pair of rectangles thus imposes simultaneous conditions on a single polynomial.

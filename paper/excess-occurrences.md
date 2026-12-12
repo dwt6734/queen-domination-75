@@ -56,8 +56,9 @@ Choose integer functions $f,u$ with $0\le f\le F$, and a constant $c$. For $0\le
 
 ```math
 \begin{aligned}
-u(y-x)+u(y+x)&\le f(x)+f(y),\\
-B(y-x)+B(y+x)-2c&\le f(x)+f(y).
+&u(y-x)+u(y+x)\le f(x)+f(y),\\
+&B(y-x)+B(y+x)-2c\\
+&\qquad\le f(x)+f(y).
 \end{aligned}
 ```
 
@@ -65,8 +66,10 @@ Impose the first inequality when $`y-x,y+x\in Q_0`$ and the second when $x\not\e
 
 ```math
 \begin{aligned}
-&2u[K]+2f[Z]+(f+w)[T]+(f+w)[R]\\
-&\quad\le 2f[I]+38c+(|T|+|R|-34)F.
+&2u[K]+2f[Z]\\
+&\quad{}+(f+w)[T]+(f+w)[R]\\
+&\quad\le 2f[I]+38c\\
+&\qquad{}+(|T|+|R|-34)F.
 \end{aligned}
 ```
 
@@ -254,16 +257,16 @@ Here are reproducible row operations for these assertions and the two calculatio
 \end{aligned}
 ```
 
-Express each row in power sums of the seven lists, taking $`X_1=X_3=0`$. Add power sums on concatenation. After the indicated substitutions, give each power sum weight equal to its order. For a target of weight $w$, multiply each row of order $r\le w$ by every monomial of weight $w-r$ in the remaining variables. Use the coefficient vectors of these products as rows over $\mathbb Q$. The ranks in the last column are unchanged by adjoining the asserted polynomials as further rows. In the first four tests the first-order variables start as $A,B,S,D,U,V$. Eliminate $B$ when $g=0$ or $l=0$, and $A$ when specified. Use the power sums of orders two through four of $X,T,Y,R,H,J,K$, omitting $`X_3`$. Substitute in both the source and the target before forming products with monomials in the remaining variables. In the last test $`h=H_2`$ is the sole independent variable of weight two.
+Express each row in power sums of the seven lists, taking $`X_1=X_3=0`$. Add power sums on concatenation. After the indicated substitutions, give each power sum weight equal to its order. For a target of weight $w$, multiply each row of order $r\le w$ by every monomial of weight $w-r$ in the remaining variables. Use the coefficient vectors of these products as rows over $\mathbb Q$. The final column gives the number of rows and the rank, in that order. The ranks are unchanged by adjoining the asserted polynomials as further rows. In the first four tests the first-order variables start as $A,B,S,D,U,V$. Eliminate $B$ when $g=0$ or $l=0$, and $A$ when specified. Use the power sums of orders two through four of $X,T,Y,R,H,J,K$, omitting $`X_3`$. Substitute in both the source and the target before forming products with monomials in the remaining variables. In the last test $`h=H_2`$ is the sole independent variable of weight two.
 
-| Substitution | Source | $w$ | Rows | Rank |
-| --- | --- | ---: | ---: | ---: |
-| None, for [(4.3)](#eq-middle-factors) | $\mathcal P$ | 4 | 157 | 151 |
-| $g=0$, first identity | $\mathcal Q\cup\mathcal C$ | 3 | 27 | 27 |
-| $g=0$, second identity | $\mathcal P$ | 5 | 473 | 405 |
-| $l=0$, either sign | $\mathcal P$ | 5 | 347 | 287 |
-| Aligned, for [(4.4)](#eq-middle-cubics) | $\mathcal Q\cup\mathcal C$ | 3 | 19 | 19 |
-| Aligned, for [(4.5)](#eq-middle-quartic) | $\mathcal P'$ | 4 | 25 | 25 |
+| Case | Source | $w$ | Rows, rank |
+| --- | --- | ---: | ---: |
+| None, for [(4.3)](#eq-middle-factors) | $\mathcal P$ | 4 | 157, 151 |
+| $g=0$, first identity | $\mathcal Q\cup\mathcal C$ | 3 | 27, 27 |
+| $g=0$, second identity | $\mathcal P$ | 5 | 473, 405 |
+| $l=0$, either sign | $\mathcal P$ | 5 | 347, 287 |
+| Aligned, for [(4.4)](#eq-middle-cubics) | $\mathcal Q\cup\mathcal C$ | 3 | 19, 19 |
+| Aligned, for [(4.5)](#eq-middle-quartic) | $\mathcal P'$ | 4 | 25, 25 |
 
 The modules [`Rect39Factors`](../lean/Queen75/Rect39Factors.lean), [`Rect39Residual`](../lean/Queen75/Rect39Residual.lean) and [`Rect39Branches`](../lean/Queen75/Rect39Branches.lean) give exact polynomial identities for the first four tests. The weight-five tests simply retain factors that can be cancelled under the branch hypotheses.
 
@@ -443,7 +446,11 @@ Consider the product $`X_1\times Y_0`$ in the frame $`(p_0,q)`$. Both coordinate
 Write $`t=p_1-p_0`$ and $b=2n\ge4$. These columns are $Z+t$ with one omission. If $t\ge5$, among the pairs
 
 ```math
-(b+18,-b),\quad (b+16,-b),\quad (b+18,-b-2)
+\begin{gathered}
+(b+18,-b),\\
+(b+16,-b),\\
+(b+18,-b-2)
+\end{gathered}
 ```
 
 at least one survives the omission. After adding $t$, each pair has magnitude difference at least $24$. Negation treats $t\le-5$. Since $t$ is odd, $\vert t\vert \le3$.
@@ -462,7 +469,10 @@ Q(y)&=\min\{196,(y-q)^2\}.
 For a queen with translated labels $d,s$ in its own colour frame,
 
 ```math
-2(P(x)+Q(y))\le\min(784,d^2)+\min(784,s^2).
+\begin{aligned}
+&2(P(x)+Q(y))\\
+&\quad\le\min(784,d^2)+\min(784,s^2).
+\end{aligned}
 ```
 
 If either square reaches the cap it alone suffices. Otherwise the parallelogram identity applies. Each list costs at most $`\sum_{z\in K}z^2+2\cdot784=3200`$, giving a total coordinate cost at most $6400$.
@@ -471,9 +481,8 @@ On the other hand the deficit from $196$ on distinct columns sums to at most
 
 ```math
 \begin{aligned}
-&\max_{|t|\le3}\sum_{j=-16}^{16}
-\big(196-\min\{196,j^2,(j-t)^2\}\big)\\
-&\quad=4240.
+&\max_{\lvert t\rvert \le3}\sum_{j=-16}^{16}\Bigl(196\\
+&\quad{}-\min\{196,j^2,(j-t)^2\}\Bigr)=4240.
 \end{aligned}
 ```
 
